@@ -117,3 +117,120 @@
   [data-focus-variant="store-list"] .focus-card, [data-focus-variant="affiliate-guide"] .focus-card { grid-template-columns: 1fr; }
   [data-focus-variant="media-network"] .focus-card { grid-template-columns: 1fr; }
 }
+
+/* Structured content shared by campaign, commerce and portfolio pages. */
+.focus-page .focus-item-facts { display: flex; flex-wrap: wrap; gap: .65rem 1.4rem; margin-top: .8rem; }
+.focus-item-facts dt { color: var(--showcase-muted); font-size: .76rem; }
+.focus-item-facts dd { font-weight: 780; }
+.focus-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: var(--showcase-card);
+  font-size: .9rem;
+}
+.focus-table th, .focus-table td { padding: clamp(.65rem, 2.2cqi, 1.45rem); vertical-align: top; overflow-wrap: anywhere; }
+.focus-table th { width: 33%; text-align: start; color: var(--showcase-fg); }
+.focus-table td { color: var(--showcase-muted); }
+.focus-table small { display: block; margin-top: .4rem; color: var(--showcase-muted); font-weight: 650; }
+.focus-table tr + tr { border-top: 1px solid var(--showcase-border); }
+.focus-table tr:nth-child(odd) { background: var(--showcase-tint); }
+
+.focus-items[data-items-display="rows"] { grid-template-columns: minmax(0, 1fr); }
+[data-items-display="rows"] .focus-card { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); align-items: center; }
+[data-items-display="rows"] .focus-card:has(.focus-card-copy:only-child) { grid-template-columns: minmax(0, 1fr); }
+.focus-items[data-items-display="timeline"] { grid-template-columns: minmax(0, 1fr); list-style: none; padding-inline-start: 18px; border-inline-start: 2px solid var(--showcase-accent); }
+[data-items-display="timeline"] .focus-card { overflow: visible; position: relative; align-items: start; }
+[data-items-display="timeline"] .focus-card::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -25px;
+  top: 1.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--showcase-accent);
+  outline: 3px solid var(--showcase-card);
+}
+[data-items-display="timeline"] .focus-meta { display: inline-block; background: var(--showcase-tint); padding: .15rem .52rem; border-radius: 4px; }
+[data-items-display="timeline"] .template-photo { border-radius: inherit; width: 100%; }
+.focus-items[data-items-display="details"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+[data-focus-variant="fan-birthday"] .focus-hero { grid-template-columns: .8fr 1fr; }
+[data-focus-variant="fan-birthday"] .focus-cover { grid-column: 1; grid-row: 1; border-radius: 40% 40% 10px 10px; border: 3px solid var(--showcase-accent); }
+[data-focus-variant="fan-birthday"] .focus-intro h1 { font-family: Georgia, serif; }
+[data-focus-variant="vehicle-route"] .focus-hero { grid-template-columns: .85fr 1.15fr; }
+[data-focus-variant="vehicle-route"] .focus-cover { border-radius: 4px; }
+[data-focus-variant="vehicle-route"] .focus-items .focus-card { grid-template-columns: 1fr 1fr; border-inline-start: 5px solid var(--showcase-accent); }
+[data-focus-variant="vehicle-route"] .focus-items .focus-card:nth-child(even) .template-photo { order: 1; }
+[data-focus-variant="brand-brief"] .focus-hero { grid-template-columns: 1.25fr .75fr; }
+[data-focus-variant="brand-brief"] .focus-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="brand-brief"] .focus-steps li { border-radius: 8px; }
+[data-focus-variant="venue-directory"] .focus-cover { border: 8px solid var(--showcase-card); box-shadow: 0 0 0 1px var(--showcase-border); }
+[data-focus-variant="venue-directory"] .focus-card { border-radius: 18px; }
+[data-focus-variant="venue-directory"] .focus-meta { color: var(--showcase-fg); }
+[data-focus-variant="market-compare"] .focus-hero { grid-template-columns: 1.25fr .75fr; border-bottom: 3px solid var(--showcase-accent); }
+[data-focus-variant="market-compare"] .focus-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="market-compare"] [data-items-display="rows"] .focus-card { display: flex; align-items: stretch; border-radius: 2px; }
+[data-focus-variant="launch-sequence"] .focus-hero { grid-template-columns: 1fr; text-align: center; }
+[data-focus-variant="launch-sequence"] .focus-intro :is(h1,p) { margin-inline: auto; }
+[data-focus-variant="launch-sequence"] .focus-actions { justify-content: center; }
+[data-focus-variant="launch-sequence"] .focus-cover { width: min(100%, 680px); justify-self: center; }
+[data-focus-variant="launch-sequence"] .focus-card:has(.template-photo) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+[data-focus-variant="proof-ledger"] .focus-header, [data-focus-variant="proof-ledger"] .focus-table { border-top: 5px solid var(--showcase-accent); }
+[data-focus-variant="proof-ledger"] .focus-table th { font-family: ui-monospace, monospace; }
+[data-focus-variant="proof-ledger"] .focus-hero { grid-template-columns: 1.3fr .7fr; }
+[data-focus-variant="city-network"] .focus-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+[data-focus-variant="city-network"] .focus-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="city-network"] .focus-cover { border-radius: 4px 30px 4px 30px; }
+[data-focus-variant="fan-checkin"] .focus-hero { grid-template-columns: 1.2fr .8fr; }
+[data-focus-variant="fan-checkin"] .focus-steps ol { grid-template-columns: minmax(0, 1fr); }
+[data-focus-variant="fan-checkin"] .focus-steps li { border-top: 0; border-inline-start: 4px solid var(--showcase-accent); border-radius: 10px; }
+[data-focus-variant="fan-checkin"] .focus-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="media-night"] .focus-card:has(.template-photo) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+[data-focus-variant="media-planning"] .focus-table th { border-inline-start: 3px solid var(--showcase-accent); }
+
+[data-focus-variant="live-sale"] .focus-hero { grid-template-columns: .9fr 1.1fr; }
+[data-focus-variant="live-sale"] .focus-portrait { border: 3px solid var(--showcase-accent); border-radius: 16px; }
+[data-focus-variant="live-sale"] .focus-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="live-sale"] .focus-steps li { border-radius: 12px; background: var(--showcase-tint); }
+[data-focus-variant="shop-bundles"] .focus-portrait { grid-row: 1; grid-column: 1; border-radius: 7px; }
+[data-focus-variant="shop-bundles"] .focus-card-copy { display: flex; flex: 1; flex-direction: column; }
+[data-focus-variant="shop-bundles"] .focus-product-links { margin-top: auto; padding-top: .9rem; }
+[data-focus-variant="shop-bundles"] .focus-meta { font-variant-numeric: tabular-nums; color: var(--showcase-fg); }
+[data-focus-variant="affiliate-checklist"] .focus-table th { border-inline-end: 1px solid var(--showcase-border); }
+[data-focus-variant="affiliate-checklist"] .focus-portrait { border-radius: 4px; }
+[data-focus-variant="editor-picks"] .focus-intro :is(h1,.focus-profile-line), [data-focus-variant="editor-picks"] h2 { font-family: Georgia, serif; }
+[data-focus-variant="editor-picks"] .focus-portrait { border-radius: 45% 45% 0 0; }
+[data-focus-variant="editor-picks"] [data-items-display="rows"] .focus-card { border: 0; border-bottom: 1px solid var(--showcase-border); border-radius: 0; background: transparent; }
+[data-focus-variant="seller-story"] .focus-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+[data-focus-variant="seller-story"] .focus-intro :is(h1,p) { margin-inline: auto; }
+[data-focus-variant="seller-story"] .focus-actions { justify-content: center; }
+[data-focus-variant="seller-story"] .focus-portrait { width: min(100%, 480px); grid-row: 1; border-radius: 8px; }
+[data-focus-variant="seller-story"] .focus-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+[data-focus-variant="property-casebook"] .focus-hero { grid-template-columns: .9fr 1.1fr; border-bottom: 1px solid var(--showcase-border); }
+[data-focus-variant="property-casebook"] .focus-card details { border-top: 1px solid var(--showcase-border); padding-block: .65rem; }
+[data-focus-variant="beauty-editorial"] .focus-portrait { grid-column: 1; grid-row: 1; border-radius: 40% 4px 4px 4px; }
+[data-focus-variant="beauty-editorial"] .focus-card:nth-child(even) .template-photo { order: 1; }
+[data-focus-variant="maker-journal"] .focus-portrait { border-radius: 4px; }
+[data-focus-variant="maker-journal"] .focus-items { grid-template-columns: minmax(0, 1fr); }
+[data-focus-variant="maker-journal"] .focus-card { display: grid; grid-template-columns: .9fr 1fr; align-items: center; border-inline-start: 4px solid var(--showcase-accent); }
+[data-focus-variant="maker-journal"] .focus-meta { font-family: ui-monospace, monospace; }
+[data-focus-variant="teacher-curriculum"] .focus-hero { grid-template-columns: 1.3fr .7fr; }
+[data-focus-variant="teacher-curriculum"] .focus-steps ol { grid-template-columns: minmax(0, 1fr); }
+[data-focus-variant="teacher-curriculum"] .focus-steps li { border: 1px solid var(--showcase-border); border-radius: 8px; }
+[data-focus-variant="baker-commission"] .focus-portrait { grid-row: 1; grid-column: 1; border-radius: 26px 26px 5px 5px; }
+[data-focus-variant="baker-commission"] .focus-steps ol, [data-focus-variant="baker-commission"] .focus-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-focus-variant="baker-commission"] .focus-steps li { background: var(--showcase-tint); border-radius: 10px; }
+
+@container (max-width: 650px) {
+  .focus-page .focus-hero, .focus-page .focus-items[data-items-display] { grid-template-columns: minmax(0, 1fr); }
+  .focus-page [data-items-display] .focus-card { grid-template-columns: minmax(0, 1fr); }
+  .focus-page .focus-steps ol { grid-template-columns: minmax(0, 1fr); }
+  [data-focus-variant="vehicle-route"] .focus-items .focus-card:nth-child(even) .template-photo,
+  [data-focus-variant="beauty-editorial"] .focus-card:nth-child(even) .template-photo { order: initial; }
+  .focus-table :is(tbody,tr,th,td) { display: block; width: 100%; }
+  .focus-table td { padding-top: 0; }
+  [data-focus-variant="affiliate-checklist"] .focus-table th { border-inline-end: 0; }
+}

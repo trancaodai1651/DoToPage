@@ -1,27 +1,32 @@
 import { localize as t } from '../../data/localized';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
+import { circleReference } from '../shared/doohSource';
 
 export default defineShowcaseTemplate({
-  id: "doto-dooh-stories", brandName: "DoToDOOH Stories", industry: "dooh-media",
-  designStyle: "studio-portfolio", defaultTheme: "paper-warm", accentHex: "#565d31", secondaryHex: '#496457',
-  tags: ["Từ brief đến chiến dịch ngoài trời","From brief to outdoor campaign","LED","Fandom","DOOH"],
-  heroHeadline: t("Từ brief đến chiến dịch ngoài trời", "From brief to outdoor campaign", "要件から屋外広告キャンペーンへ", "브리프부터 옥외 광고 캠페인까지"),
-  heroSubheadline: t("Hồ sơ năng lực tập trung vào mục tiêu, vai trò, định dạng hiển thị và nghiệm thu của từng chiến dịch.", "An agency portfolio organized around the objective, role, format and reporting for each campaign.", "目的・担当・媒体・成果報告を軸にした屋外広告事例集です。", "목표, 역할, 매체와 결과 보고 중심의 옥외 광고 사례집입니다."),
+  id: 'doto-dooh-stories', brandName: "DoToDOOH Stories", industry: 'dooh-media',
+  designStyle: 'cinematic', defaultTheme: 'paper-warm', accentHex: '#2c7473', secondaryHex: '#426970',
+  tags: ["case study","báo cáo chiến dịch","nghệ sĩ"],
+  heroHeadline: t("Nhật ký hiện trường DOOH", "DOOH field notes", "DOOH現場の記録", "DOOH 현장 기록"),
+  heroSubheadline: t("Hai ca minh họa giúp khách hình dung cách xử lý thay đổi tại hiện trường và bàn giao tư liệu.", "Two sample cases show how crews handle on-site changes and deliver the media record.", "現場変更への対応と素材の納品を二つの事例で紹介します。", "현장 변경 대응과 자료 전달을 두 가지 사례로 보여 줍니다."),
 }, {
-  variant: "media-case",
-  intro: "roadshow",
+  variant: 'media-case',
+  intro: 'media-proof',
   facts: [],
-  itemsTitle: t("Chiến dịch minh họa", "Example campaigns", "キャンペーン例", "캠페인 예시"),
+  itemsTitle: t("Hồ sơ dự án minh họa", "Illustrative project files", "事例資料（サンプル）", "프로젝트 사례 자료"),
+  itemsDisplay: 'details', sectionOrder: ["items","steps","links"],
   socials: [socials.facebook, socials.email],
+  source: circleReference(21),
   items: [
     {
-      title: t("Ra mắt sản phẩm ở trung tâm thành phố", "Downtown product launch", "都心での商品ローンチ", "도심 제품 출시"), meta: t("LED · Nhận diện", "LED · Awareness", "LED · Awareness", "LED · Awareness"),
-      description: t("Chuẩn bị phiên bản video theo tỷ lệ màn, thử độ đọc và bàn giao ảnh ghi nhận.", "Produced screen-specific edits, checked readability and planned photo reporting.", "Produced screen-specific edits, checked readability and planned photo reporting.", "Produced screen-specific edits, checked readability and planned photo reporting."), photo: "city-led",
+      title: t("Dời suất chiếu vì mưa", "Reschedule a slot after rain", "雨天で放映枠を変更", "우천으로 송출 시간 변경"), meta: t("01 · LED", "01 · LED", "01 · LED", "01 · LED"),
+      description: t("Ca tối dời 45 phút. Nhóm gửi lịch cập nhật, quay trọn vòng phát ở khung mới và ghi thời gian thực vào báo cáo.", "The evening slot moved by 45 minutes. The team issued an update, filmed a complete loop and logged the actual time.", "夜の枠を45分変更。更新案内、全編撮影、実際の放映時刻を記録しました。", "저녁 편성을 45분 변경했습니다. 변경 공지 후 전체 영상을 촬영하고 실제 시간을 기록했습니다."),
+      photo: 'intersection-led',
     },
     {
-      title: t("Phủ nhận diện dọc tuyến roadshow", "Roadshow route coverage", "ロードショー沿線の展開", "로드쇼 경로 노출"), meta: t("Roadshow · Đa điểm", "Roadshow · Multiple sites", "Roadshow · Multiple sites", "Roadshow · Multiple sites"),
-      description: t("Định nghĩa điểm xuất phát, khung giờ và danh mục hình ảnh nghiệm thu.", "Defined departure points, time windows and reporting deliverables.", "Defined departure points, time windows and reporting deliverables.", "Defined departure points, time windows and reporting deliverables."), photo: "roadshow",
+      title: t("Bàn giao ảnh nghệ sĩ check-in", "Deliver artist check-in photos", "出演者の記念写真を納品", "아티스트 인증 사진 전달"), meta: t("02 · Fandom", "02 · Fandom", "02 · Fandom", "02 · Fandom"),
+      description: t("Danh sách bàn giao tách ảnh toàn cảnh, ảnh cận và ảnh dùng được trên kênh đối tác theo quyền đã xác nhận.", "The handoff separates wide shots, close-ups and images approved for partner channels.", "全景、アップ、提携先で掲載許可のある写真を分類して納品します。", "전경, 근접 사진, 제휴 채널 공개 허가 사진을 구분해 전달합니다."),
+      photo: 'fan-checkin',
     },
   ],
 });

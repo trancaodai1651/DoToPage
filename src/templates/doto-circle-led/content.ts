@@ -6,7 +6,7 @@ export function circleText(vi: string, en: string, ja: string, ko: string): Loca
 
 const t = circleText;
 
-export const CIRCLE_PROFILE = 'https://www.canva.com/design/DAHU-tgm1r4/2s_H4_zvQmUziSnhXUYWAg/view?utlId=hebc98a3b29';
+export { CIRCLE_PROFILE } from '../shared/doohSource';
 
 export const CIRCLE_SERVICES = [
   {
@@ -85,4 +85,21 @@ export const CIRCLE_LABELS = {
   campaigns: t('Chiến dịch theo mục tiêu', 'Campaigns by objective', '目的別キャンペーン', '목표별 캠페인'),
   about: t('Về CIRCLE M', 'About CIRCLE M', 'CIRCLE Mについて', 'CIRCLE M 소개'),
   capabilities: t('Năng lực triển khai', 'Our track record', '実績とパートナー', '캠페인 역량'),
+  briefing: t('Thông tin cần gửi để lên phương án', 'What to include in your brief', 'ご相談時に必要な情報', '문의할 때 필요한 정보'),
+  illustration: t('Ảnh dịch vụ minh họa. Xem hình dự án thực tế trong hồ sơ Canva.', 'Illustrative service images. See the Canva profile for actual project images.', 'サービス画像はイメージです。実績写真はCanvaの会社案内をご覧ください。', '서비스 이미지는 예시입니다. 실제 프로젝트 사진은 Canva 소개서를 확인하세요.'),
 };
+
+export const CIRCLE_BRIEF = [
+  {
+    title: t('Mốc và địa bàn', 'Dates and locations', '日程と地域', '일정과 지역'),
+    description: t('Gửi ngày cần lên hình, khu vực ưu tiên và hình thức muốn triển khai.', 'Share the target date, priority area and preferred media format.', '放映希望日、優先地域、希望する広告形式を共有してください。', '희망 송출일, 우선 지역, 원하는 매체 형식을 알려 주세요.'),
+  },
+  {
+    title: t('Ngân sách và bản dựng', 'Budget and creative', '予算と制作素材', '예산과 콘텐츠'),
+    description: t('Cho biết ngân sách dự kiến và tình trạng video để chốt quy cách phù hợp với từng màn.', 'Share the budget and video status so the team can confirm screen specifications.', '予算と映像の準備状況を共有し、画面仕様を確認してください。', '예산과 영상 준비 상태를 공유해 화면 규격을 확인하세요.'),
+  },
+  {
+    title: t('Ảnh và video nghiệm thu', 'Photo and video proof', '実施確認用の写真と動画', '검수용 사진과 영상'),
+    description: t('Chọn góc quay, thời điểm bàn giao và kênh được đăng tư liệu sau chương trình.', 'Agree on camera angles, delivery timing and publication channels.', '撮影角度、納品時期、掲載先を決めてください。', '촬영 각도, 전달 시점, 자료를 게시할 채널을 정하세요.'),
+  },
+];

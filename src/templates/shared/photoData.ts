@@ -7,7 +7,7 @@ function photo(group: 'places' | 'services' | 'catalog' | 'special', quadrant: n
   return { group, position: positions[quadrant], alt, size: '200% 200%' };
 }
 
-function focusPhoto(group: 'creatorProducts' | 'creatorPortfolio', cell: number, alt: ReturnType<typeof t>) {
+function focusPhoto(group: 'creatorProducts' | 'creatorPortfolio' | 'doohExpansion' | 'peopleExpansion', cell: number, alt: ReturnType<typeof t>) {
   return { group, position: `${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`, alt, size: '300% 300%' };
 }
 
@@ -46,6 +46,24 @@ export const TEMPLATE_PHOTOS = {
   'video-project': focusPhoto('creatorPortfolio', 6, t("Bàn dựng video", "Video editing desk", "映像編集デスク", "영상 편집 작업대")),
   'city-led': focusPhoto('creatorPortfolio', 7, t("Màn hình LED ngoài trời", "Outdoor LED display", "屋外LEDディスプレイ", "옥외 LED 디스플레이")),
   'fan-event': focusPhoto('creatorPortfolio', 8, t("Khán giả ở buổi biểu diễn minh họa", "Illustrative live event audience", "ライブ観客のイメージ", "공연 관객 이미지")),
+  'intersection-led': focusPhoto('doohExpansion', 0, t("LED tại giao lộ", "Intersection LED", "交差点のLED", "교차로 LED")),
+  'mall-lcd': focusPhoto('doohExpansion', 1, t("Màn LCD tại trung tâm thương mại", "Mall LCD screens", "商業施設のLCD", "쇼핑몰 LCD")),
+  'double-decker': focusPhoto('doohExpansion', 2, t("Xe buýt hai tầng", "Double-decker bus", "二階建てバス", "이층버스")),
+  'fan-checkin': focusPhoto('doohExpansion', 3, t("Góc check-in fandom", "Fandom photo spot", "ファン撮影スポット", "팬 인증 공간")),
+  'seoul-subway': focusPhoto('doohExpansion', 4, t("Màn LED trong ga Seoul", "Seoul subway LED", "ソウル地下鉄のLED", "서울 지하철 LED")),
+  'bangkok-tuktuk': focusPhoto('doohExpansion', 5, t("Tuk-tuk tại Bangkok", "Bangkok tuk-tuk", "バンコクのトゥクトゥク", "방콕 툭툭")),
+  'roadshow-convertible': focusPhoto('doohExpansion', 6, t("Xe mui trần roadshow", "Roadshow convertible", "PR用オープンカー", "로드쇼 오픈카")),
+  'media-proof': focusPhoto('doohExpansion', 7, t("Kỹ thuật viên đối chiếu màn hình", "Technician checking the screen", "画面を確認する担当者", "화면을 확인하는 기술자")),
+  'premiere-led': focusPhoto('doohExpansion', 8, t("Màn LED tại buổi ra mắt", "Premiere LED display", "発表会のLED", "공개 행사 LED")),
+  'shop-founder': focusPhoto('peopleExpansion', 0, t("Chủ shop minh họa", "Illustrative shop owner", "ショップオーナーのイメージ", "쇼핑몰 운영자 이미지")),
+  'canvas-tote': focusPhoto('peopleExpansion', 1, t("Túi vải và túi nhỏ", "Tote and organizer pouch", "トートバッグとポーチ", "토트백과 파우치")),
+  'property-agent': focusPhoto('peopleExpansion', 2, t("Môi giới tại căn hộ mẫu", "Agent in a sample apartment", "住宅内覧の担当者", "샘플 주택의 중개인")),
+  'artisan-baker': focusPhoto('peopleExpansion', 3, t("Thợ bánh và bánh đặt riêng", "Baker and custom cake", "パティシエとオーダーケーキ", "제빵사와 주문 케이크")),
+  'makeup-artist': focusPhoto('peopleExpansion', 4, t("Chuyên viên trang điểm", "Makeup artist", "メイクアップアーティスト", "메이크업 아티스트")),
+  'woodworker': focusPhoto('peopleExpansion', 5, t("Thợ mộc trong xưởng", "Woodworker in the workshop", "工房の木工作家", "공방의 목공 작업자")),
+  'desk-setup': focusPhoto('peopleExpansion', 6, t("Phụ kiện góc làm việc", "Desk accessories", "デスクアクセサリー", "책상 액세서리")),
+  'adult-teacher': focusPhoto('peopleExpansion', 7, t("Giảng viên lớp người lớn", "Adult-learning instructor", "成人向け講座の講師", "성인 교육 강사")),
+  'gift-wrap': focusPhoto('peopleExpansion', 8, t("Hộp quà được gói thủ công", "Hand-wrapped gift", "手包みのギフト", "손으로 포장한 선물")),
 } satisfies Record<TemplatePhotoId, { group: string; position: string; alt: ReturnType<typeof t>; size: string }>;
 
 export type PhotoSources = Partial<Record<(typeof TEMPLATE_PHOTOS)[TemplatePhotoId]['group'], string>>;

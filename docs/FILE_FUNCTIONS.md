@@ -79,16 +79,17 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 
 | Tệp | Chức năng |
 | :--- | :--- |
-| `src/templates/index.ts` | Đăng ký 51 module, giữ thứ tự hiển thị trong thư viện và tra cứu module theo ID. |
+| `src/templates/index.ts` | Đăng ký 67 module, tra cứu module theo ID và sắp xếp chín mẫu nổi bật. |
+| `src/templates/shared/doohSource.ts` | Giữ URL hồ sơ Canva CIRCLE M, tạo liên kết theo trang và thông báo chung về vị trí, lịch minh họa. |
 | `src/templates/shared/industryTemplate.ts` | Tạo cấu hình mẫu từ dữ liệu ngành, lựa chọn, hạng mục dịch vụ và câu hỏi thường gặp. |
 | `src/templates/shared/photoData.ts` | Ánh xạ mã ảnh đến tệp, vị trí và mô tả bản địa hóa. |
-| `src/templates/shared/TemplatePhoto.tsx` | Hiển thị một ảnh trong bộ ảnh ghép WebP ở thẻ thư viện và hero. |
+| `src/templates/shared/TemplatePhoto.tsx` | Hiển thị một ảnh trong bộ ảnh ghép WebP ở hero và các mục nội dung. Có thể nhận nguồn ảnh nhúng từ trình xuất HTML. |
 | `src/templates/shared/pricing.ts` | Bật chọn kỳ hạn chỉ cho các ngành có gói thuê bao trong bản demo. |
 | `src/templates/shared/media/places.webp` | Ảnh nghỉ dưỡng, nội thất, tiệc cưới và quán cà phê. |
 | `src/templates/shared/media/services.webp` | Ảnh nha khoa, gara, nhà xưởng và tủ sách cộng đồng. |
 | `src/templates/shared/media/catalog.webp` | Ảnh kho hàng, sản phẩm chăm sóc cá nhân, lớp học và DOOH. |
 | `src/templates/shared/media/special.webp` | Ảnh xe điện, phòng tập, phòng thu và thời trang. |
-| `src/templates/shared/ShowcasePage.tsx` | Dựng hồ sơ cá nhân, gian hàng, affiliate, case study và trang chiến dịch theo biến thể. |
+| `src/templates/shared/ShowcasePage.tsx` | Sắp xếp phần trang theo từng mẫu. Dựng bảng, dòng thời gian, hàng có ảnh và hồ sơ mở rộng. Hiển thị trường sản phẩm, thông báo affiliate và liên kết tham khảo theo cấu hình. |
 | `src/templates/shared/showcase.css` | Bố cục và kiểu hiển thị cho các biến thể Showcase, dùng trong HTML xuất độc lập. |
 | `src/templates/shared/showcaseTemplate.tsx` | Ghép nội dung từng mẫu thành module, liên kết component và ánh xạ trường nhập liên kết. |
 | `src/templates/shared/showcaseTypes.ts` | Định nghĩa bố cục, nội dung, mục sản phẩm và bước triển khai của Showcase. |
@@ -97,6 +98,8 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | `src/templates/shared/showcaseDraft.ts` | Đọc, lưu và đặt lại bản nháp theo mã mẫu trên thiết bị. |
 | `src/templates/shared/media/creator-portfolio.webp` | Chín ảnh minh họa chân dung, dự án và sự kiện LED/Fandom. |
 | `src/templates/shared/media/creator-products.webp` | Chín ảnh minh họa sản phẩm cho mẫu TikTok Shop, Shopee và affiliate. |
+| `src/templates/shared/media/dooh-expansion.webp` | Chín ảnh minh họa màn LED/LCD, xe roadshow, fandom và nghiệm thu. |
+| `src/templates/shared/media/people-expansion.webp` | Chín ảnh minh họa chủ shop, phụ kiện, môi giới, makeup, thợ mộc, giảng viên và thợ bánh. |
 | `src/templates/shared/types.ts` | Quy định dữ liệu đầu vào cho renderer và các phần tùy chọn của module gồm trang riêng, hình thu nhỏ và hero tương tác. |
 | `src/templates/shared/LandingPageRenderer.tsx` | Hiển thị trang riêng của module nếu có. Với mẫu dùng bố cục chung, dựng navbar, hero, nội dung, giá, FAQ, CTA và footer theo cấu hình. |
 | `src/templates/shared/HeroVisualShowcase.tsx` | Cung cấp hero dùng chung cho nhóm DOOH, tài chính và chăm sóc sức khỏe, cùng hero mặc định dựa trên dữ liệu từng mẫu. |
@@ -111,6 +114,22 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 | `src/templates/auraglass-spatial-ai/index.ts` | DoToWorkspace |
 | `src/templates/aurelia-real-estate/index.ts` | DoToEstates |
 | `src/templates/cargopulse-logistics/index.ts` | DoToCargo Global |
+| `src/templates/doto-aff-desk/index.ts` | DoToDesk Check. Bảng kiểm theo sản phẩm. |
+| `src/templates/doto-aff-editor/index.ts` | DoToEveryday Edit. Danh sách theo người nhận. |
+| `src/templates/doto-agent-portfolio/index.ts` | DoToProperty Cases. Vì sao mỗi căn được chọn. |
+| `src/templates/doto-baker-portfolio/index.ts` | DoToBaker Atelier. Mẫu bánh đặt riêng. |
+| `src/templates/doto-city-led-network/index.ts` | DoToCity LED. Bản phân bổ theo thành phố. |
+| `src/templates/doto-dooh-premiere/index.ts` | DoToPremiere. Ba mốc của chiến dịch ra mắt. |
+| `src/templates/doto-fan-checkin/index.ts` | DoToFan Check-in. Hai kiểu ảnh cho album. |
+| `src/templates/doto-live-shop/index.ts` | DoToLive Shop. Sản phẩm ghim trong phiên live. |
+| `src/templates/doto-maker-shop/index.ts` | DoToMai Canvas. Mẻ mới trong xưởng. |
+| `src/templates/doto-makeup-portfolio/index.ts` | DoToMakeup Editorial. Lookbook theo bối cảnh. |
+| `src/templates/doto-mall-lcd/index.ts` | DoToMall LCD. Danh mục vị trí trong trung tâm. |
+| `src/templates/doto-media-proof/index.ts` | DoToMedia Proof. Sổ bàn giao tư liệu mẫu. |
+| `src/templates/doto-overseas-dooh/index.ts` | DoToOverseas Media. So sánh theo thị trường. |
+| `src/templates/doto-shopee-bundles/index.ts` | DoToShopee Bundles. Ba bộ theo mục đích sử dụng. |
+| `src/templates/doto-teacher-portfolio/index.ts` | DoToTeacher Studio. Chương trình và bài tập mẫu. |
+| `src/templates/doto-woodwork-portfolio/index.ts` | DoToWoodwork Journal. Hồ sơ từ xưởng. |
 | `src/templates/doto-aff-compare/index.ts` | DoToCompare |
 | `src/templates/doto-aff-review/index.ts` | DoToReview Links |
 | `src/templates/doto-arch-work/index.ts` | DoToArch Works |
@@ -163,7 +182,7 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 
 | Tệp | Chức năng |
 | :--- | :--- |
-| `src/templates/doto-circle-led/content.ts` | Định nghĩa các nhóm dịch vụ, chiến dịch, liên kết dự án và nhãn bản địa hóa của CIRCLE M. |
+| `src/templates/doto-circle-led/content.ts` | Định nghĩa dịch vụ, chiến dịch, dự án, checklist tư vấn và nhãn bản địa hóa của CIRCLE M. |
 | `src/templates/doto-circle-led/Landing.tsx` | Dựng trang hồ sơ CIRCLE M và điều hướng trong trang ở chế độ xem trước. Trình xuất HTML dùng cùng component. |
 | `src/templates/doto-circle-led/styles.css` | Định dạng màu sắc, bố cục đáp ứng và biến thể kiểu của CIRCLE M, dùng cho cả xem trước và HTML xuất ra. |
 | `src/templates/auraglass-spatial-ai/HeroVisual.tsx` | Dựng bảng điều khiển AI của DoToWorkspace. |

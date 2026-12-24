@@ -1,88 +1,36 @@
-import type { StudioTemplate } from '../../types';
+import { localize as t } from '../../data/localized';
+import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
+import { socials } from '../shared/showcaseFields';
+import { circleReference, sampleSchedule } from '../shared/doohSource';
 
-export const template: StudioTemplate = {
-  id: 'doto-star-fandom',
-  slug: 'doto-star-fandom',
-  brandName: 'DoToStar LED',
-  industry: 'dooh-media',
-  designStyle: 'aurora-gradient',
-  layout: 'dooh-media',
-  defaultTheme: 'mesh-sunset',
-  isFeatured: true,
-  accentHex: '#056839',
-  secondaryHex: '#eab308',
-  accentGradient: 'from-emerald-700 via-green-600 to-yellow-400',
-  photo: 'roadshow',
-  tags: ['LED Idol & Nghệ Sĩ', 'Neubrutalism', 'FC - Fandom Support', 'Check-in Viral'],
-  title: {
-    vi: 'DoToStar LED — Quảng Cáo LED Idol, Nghệ Sĩ & FC Fandom',
-    en: 'DoToStar LED — Idol, Artist & Fandom Support Hub',
-    ja: 'DoToStar LED — 推し活・応援LED＆ファンダム企画',
-    ko: 'DoToStar LED — 아이돌·아티스트 팬덤 서포트 LED',
-  },
-  subtitle: {
-    vi: 'Phong cách Neubrutalism cá tính bùng nổ dành riêng cho các FC – Fandom triển khai project Sinh nhật, Comeback, MV, Concert, Fanmeeting, Fancon tại Việt Nam – Hàn – Thái.',
-    en: 'Energetic Neubrutalism hub built specifically for Fanclubs & Fandoms launching birthday, comeback, MV, concert & Fancon LED projects across VN, KR & TH.',
-    ja: '誕生日・カムバック・コンサート・ファンミ応援企画に特化したポップな推し活LED専門LP。',
-    ko: '생일·컴백·콘서트·팬미팅 서포트에 특화된 팝 네오브루탈리즘 팬덤 LED 랜딩.',
-  },
-  badge: {
-    vi: 'QUẢNG CÁO LED IDOL & NGHỆ SĨ · 100+ FC – FANDOM TIN CHỌN',
-    en: 'IDOL & ARTIST LED SUPPORT · 100+ FANDOMS CONNECTED',
-    ja: '推し活・応援広告専門 · 100以上のFC・ファンダム実績',
-    ko: '아이돌·아티스트 응원 광고 · 100+ 팬덤 프로젝트 진행',
-  },
-  heroHeadline: {
-    vi: 'Thắp sáng màn hình LED từ Việt Nam đến Seoul & Bangkok cho Idol của bạn',
-    en: 'Light up iconic LED billboards from Vietnam to Seoul & Bangkok for your artist',
-    ja: 'ベトナムからソウル・バンコクまで、推しの輝く瞬間を大型LEDで祝福',
-    ko: '베트남부터 서울·방콕까지, 우리 아티스트의 빛나는 순간을 대형 LED에 담으세요',
-  },
-  heroSubheadline: {
-    vi: 'Chuyên tổ chức project sinh nhật, ra mắt MV, phim điện ảnh, concert, FM & Fancon: chọn vị trí đẹp nghệ sĩ dễ check-in, chi phí siêu hợp lý cho FC và tặng hỗ trợ truyền thông bùng nổ.',
-    en: 'Crafted for fanclubs running birthday, MV, movie, concert & Fancon projects: prime artist check-in screens, transparent fan-friendly budgets, and full HD proof reels.',
-    ja: 'アーティストが認証ショットを撮りやすい人気スポット選定、明確なファンクラブ価格、丁寧な現地動画報告。',
-    ko: '아티스트 인증샷 명소 큐레이션, 투명한 팬클럽 맞춤 예산, 고화질 현장 인증 영상까지 완벽 지원.',
-  },
-  primaryCta: { vi: 'Đặt Project LED cho Idol', en: 'Launch Fan Project', ja: '応援プロジェクト相談', ko: '서포트 프로젝트 신청' },
-  secondaryCta: { vi: 'Xem góc Check-in Idol', en: 'Artist Check-in Spots', ja: '認証スポット一覧', ko: '인증샷 명소 보기' },
-  navItems: [
-    { vi: 'Màn LED', en: 'LED Spots', ja: 'LED媒体', ko: 'LED 위치' },
-    { vi: 'Check-in', en: 'Check-ins', ja: '認証実績', ko: '인증 사례' },
-    { vi: 'Gói FC', en: 'FC Packs', ja: 'FCプラン', ko: '팬덤 팩' },
-    { vi: 'Hỏi đáp', en: 'FAQ', ja: 'FAQ', ko: 'FAQ' },
+export default defineShowcaseTemplate({
+  id: 'doto-star-fandom', brandName: "DoToStar LED", industry: 'dooh-media',
+  designStyle: 'cinematic', defaultTheme: 'dark-obsidian', accentHex: '#f388b1', secondaryHex: '#426970',
+  tags: ["fandom","sinh nhật idol","phát hành MV"],
+  heroHeadline: t("Hẹn nhau dưới màn hình sinh nhật", "Meet under the birthday screen", "誕生日スクリーンの下で会おう", "생일 전광판 아래서 만나요"),
+  heroSubheadline: t("Một ngày chiếu do fan cùng góp sức, từ duyệt video đến album kỷ niệm.", "A fan-funded screening, from video approval to the final photo album.", "ファン共同企画の上映を、映像承認から記念アルバムまで案内します。", "영상 승인부터 기념 앨범까지 팬이 함께 만드는 상영입니다."),
+}, {
+  variant: 'fan-birthday',
+  intro: 'fan-checkin',
+  facts: [],
+  itemsTitle: t("Nhật ký dự án sinh nhật", "Birthday project diary", "誕生日企画の記録", "생일 프로젝트 기록"),
+  itemsDisplay: 'timeline', sectionOrder: ["items","steps","links"],
+  socials: [socials.facebook, socials.instagram, socials.email],
+  source: circleReference(20),
+  note: sampleSchedule,
+  items: [
+    {
+      title: t("Chốt clip 15 giây", "Lock the 15-second edit", "15秒映像を確定", "15초 영상 확정"), meta: t("T−7", "T−7", "T−7", "T−7"),
+      description: t("Duyệt ảnh được phép dùng, lời chúc và vùng chữ an toàn trên màn.", "Approve licensed images, the greeting and the on-screen safe area.", "使用許可のある画像、メッセージ、文字の安全領域を確認します。", "사용 허가 이미지, 축하 문구, 화면 안전 영역을 확인합니다."),
+    },
+    {
+      title: t("Chiếu và chụp ảnh nhóm", "Screening and group photo", "上映・集合写真", "상영 및 단체 사진"), meta: t("T0 · 18:30", "T0 · 18:30", "T0 · 18:30", "T0 · 18:30"),
+      description: t("Đăng điểm hẹn và vị trí chờ tên hiệu ứng cuối clip để mọi người chụp cùng lúc.", "Post a meeting point and use the final frame to cue the group photo.", "集合場所を公開し、映像の最後に合わせて撮影します。", "집결 장소를 안내하고 영상 마지막 장면에 맞춰 촬영합니다."),
+      photo: 'intersection-led',
+    },
+    {
+      title: t("Công bố album kỷ niệm", "Publish the fan album", "記念アルバムを公開", "기념 앨범 공개"), meta: t("T+2", "T+2", "T+2", "T+2"),
+      description: t("Gom ảnh toàn cảnh và clip ghi hình. Xin đồng ý trước khi đăng ảnh nhận diện thành viên.", "Collect wide shots and clips. Ask before publishing identifiable fan photos.", "全景と映像を集め、人物が分かる写真の掲載には同意を得ます。", "전경 사진과 영상을 모으고 인물이 식별되는 사진은 동의를 받은 뒤 게시합니다."),
+    },
   ],
-  metrics: [
-    { value: '100+', label: { vi: 'FC – Fandom đã đồng hành', en: 'Fanclubs partnered', ja: '提携ファンクラブ数', ko: '함께한 팬덤·FC' } },
-    { value: 'VN·KR·TH', label: { vi: 'Phủ sóng Việt Nam, Hàn, Thái', en: '3-country LED network', ja: 'ベトナム・韓国・タイ展開', ko: '베트남·한국·태국 네트워크' } },
-    { value: '100%', label: { vi: 'Trả video & ảnh check-in chuẩn HD', en: 'HD photo & video proof', ja: 'HD写真・動画検収', ko: 'HD 사진·영상 검수' } },
-    { value: '24/7', label: { vi: 'Tư vấn tận tâm cùng admin FC', en: 'Dedicated FC support', ja: '24時間FC専任サポート', ko: '팬덤 전담 24/7 소통' } },
-  ],
-  featuresTitle: { vi: 'Vì sao 100+ FC & Fandom chọn DoToStar LED cho mọi cột mốc lớn?', en: 'Built for the passion and precision of modern fan projects', ja: '100以上のファンダムがDoToStarを選ぶ理由', ko: '100개 이상의 팬덤이 DoToStar를 선택하는 이유' },
-  featuresSubtitle: { vi: 'Hiểu rõ văn hóa fandom — từ giờ vàng sinh nhật 00:00 đến vị trí nghệ sĩ dễ ghé check-in.', en: 'We understand fandom timelines — from midnight birthday launches to concert-venue adjacency.', ja: '誕生日0時開始や会場周辺の導線設計など推し活文化を熟知しています。', ko: '생일 자정 송출부터 콘서트장 인근 동선까지 팬덤 문화를 완벽하게 이해합니다.' },
-  features: [
-    { icon: 'Sparkles', title: { vi: 'Vị Trí Vàng Nghệ Sĩ Dễ Check-In', en: 'Artist Check-In Hotspot Selection', ja: 'アーティスト認証スポット厳選', ko: '아티스트 인증샷 최적 위치 선정' }, description: { vi: 'Gợi ý các cụm LED gần công ty giải trí, nhà thi đấu concert, phố đi bộ và TTTM đông fan tụ họp.', en: 'Curated LED placements near entertainment agencies, concert arenas, and fan meetup plazas.', ja: '事務所周辺・コンサート会場・ファン集合エリアの最適スクリーンをご提案。', ko: '소속사 인근, 콘서트장, 팬 모임 중심지의 최적 스크린 큐레이션.' }, tag: { vi: 'Check-in Hot', en: 'Check-in', ja: '聖地スポット', ko: '인증 명소' } },
-    { icon: 'Globe', title: { vi: 'LED Tàu Điện Ngầm Seoul & TukTuk Bangkok', en: 'Seoul Subway LED & Bangkok TukTuks', ja: 'ソウル地下鉄LED＆バンコク隊', ko: '서울 지하철 LED & 방콕 툭툭' }, description: { vi: 'Booking trực tiếp LED ga Hongdae, Samseong, Gangnam (Hàn Quốc) và LED MBK, đoàn TukTuk Thái Lan.', en: 'Direct booking for Hongdae/Gangnam subway boards in Korea and Bangkok LED & TukTuk convoys.', ja: '弘大・江南の地下鉄LEDやバンコク大型LED・トゥクトゥクを直接手配。', ko: '홍대·강남 지하철 LED 및 방콕 대형 LED·툭툭 로드쇼 직접 집행.' }, tag: { vi: 'Hàn · Thái', en: 'KR & TH', ja: '韓国・タイ', ko: '한국 · 태국' } },
-    { icon: 'Video', title: { vi: 'Quay Dựng Recap & Hỗ Trợ Truyền Thông', en: 'Recap Reels & Fandom PR Boost', ja: 'リキャップ映像＆SNS拡散支援', ko: '리캡 영상 & 팬덤 SNS 홍보' }, description: { vi: 'Quay dọc 9:16 siêu nét để FC đăng TikTok/Threads/Facebook và hỗ trợ kéo tương tác trên hệ thống đối tác.', en: 'Vertical 9:16 HD clips ready for TikTok/X plus cross-promotion across our entertainment network.', ja: 'TikTok・X投稿に最適な縦型HD動画納品とSNS拡散サポート。', ko: '틱톡·X 업로드용 9:16 고화질 영상과 파트너 채널 홍보 지원.' }, tag: { vi: '9:16 Viral', en: 'Viral Ready', ja: 'SNS映え', ko: 'SNS 최적화' } },
-    { icon: 'ShieldCheck', title: { vi: 'Chi Phí Minh Bạch Tối Ưu Quỹ FC', en: 'Transparent FC-Friendly Budgeting', ja: '透明な見積もり＆柔軟な予算設計', ko: '투명한 팬클럽 맞춤 견적' }, description: { vi: 'Báo giá trọn gói không phát sinh, linh hoạt chia đợt ngắn ngày hoặc ghép combo LED + Bus siêu tiết kiệm.', en: 'Zero hidden fees with flexible short-burst days or money-saving LED + Roadshow combos.', ja: '追加費用なしの明朗価格。短期プランからお得なセット割まで柔軟対応。', ko: '추가 비용 없는 투명한 정찰제와 합리적인 LED+로드쇼 콤보 할인.' }, tag: { vi: 'Tối ưu quỹ', en: 'Best Value', ja: '明朗価格', ko: '합리적 예산' } },
-  ],
-  showcaseTitle: { vi: 'Các loại project Fandom bùng nổ nhất', en: 'Most popular fandom celebration campaigns', ja: '大好評の推し活・応援キャンペーン事例', ko: '가장 인기 있는 팬덤 서포트 캠페인' },
-  showcaseSubtitle: { vi: 'Từng khoảnh khắc quan trọng của nghệ sĩ đều xứng đáng tỏa sáng rực rỡ.', en: 'Every milestone deserves a glowing landmark moment fans remember forever.', ja: 'すべての記念日をファンと推しの忘れられない思い出に。', ko: '아티스트의 모든 기념일을 팬들과 함께하는 잊지 못할 순간으로.' },
-  showcaseItems: [
-    { title: { vi: 'Project Sinh Nhật & Kỷ Niệm Debut', en: 'Birthday & Debut Anniversary LED', ja: '誕生日・デビュー記念LED', ko: '생일 & 데뷔 기념 LED' }, subtitle: { vi: 'Chạy đồng loạt chuỗi LCD TTTM và màn LED phố đi bộ để fan tụ họp chụp ảnh kỷ niệm.', en: 'Synchronized mall LCD chains and outdoor plaza screens made for fan photo gatherings.', ja: '商業施設LCD連動と広場大型LEDで盛大なセンイルイベントを実現。', ko: '쇼핑몰 LCD 연쇄 송출과 광장 대형 LED로 성대한 생일 이벤트 완성.' }, meta: '3–14 Days', badge: { vi: 'Birthday', en: 'Birthday', ja: 'センイル', ko: '생일 광고' }, accentFrom: '#056839', accentTo: '#eab308' },
-    { title: { vi: 'Ra Mắt MV, Album & Phim Điện Ảnh', en: 'MV Comeback & Film Premiere', ja: 'MVカムバック＆映画公開応援', ko: 'MV 컴백 & 영화 개봉 서포트' }, subtitle: { vi: 'Phủ sóng dày đặc vào tuần đầu phát hành giúp tăng lượt tìm kiếm và lan tỏa mạnh mẽ.', en: 'High-frequency launch week bursts driving streaming buzz and box-office curiosity.', ja: '公開初週の集中投下で話題性と再生・動員を強力後押し。', ko: '발매 첫 주 집중 송출로 음원·영화 화제성 극대화.' }, meta: 'Peak Launch', badge: { vi: 'MV · Film', en: 'Comeback', ja: 'カムバック', ko: '컴백·영화' }, accentFrom: '#16a34a', accentTo: '#0f172a' },
-    { title: { vi: 'Concert, Fanmeeting & Fancon Support', en: 'Concert, FM & Fancon Convoy', ja: 'コンサート・ファンミ・ファンコン', ko: '콘서트·팬미팅·팬콘 서포트' }, subtitle: { vi: 'Kết hợp LED gần địa điểm diễn + Roadshow xe buýt 2 tầng đón chào nghệ sĩ & hàng nghìn fan.', en: 'Venue-side LEDs paired with wrapped double-decker buses greeting thousands of concertgoers.', ja: '会場周辺LED＋ラッピングバス巡回でライブ当日の熱気を最高潮に。', ko: '공연장 인근 LED + 풀래핑 2층 버스로 현장 열기 최고조.' }, meta: 'LED + Bus', badge: { vi: 'Concert / FM', en: 'Live Tour', ja: 'ライブ応援', ko: '콘서트' }, accentFrom: '#ca8a04', accentTo: '#056839' },
-  ],
-  pricingTitle: { vi: 'Gói Support minh bạch cho FC – Fandom', en: 'Fanclub-friendly support packages', ja: 'ファンクラブ向け応援プラン', ko: '팬클럽 맞춤 서포트 패키지' },
-  pricingSubtitle: { vi: 'Hỗ trợ tư vấn 1-1 cho Ban quản trị FC từ khâu lên ý tưởng đến ngày nghiệm thu.', en: 'Dedicated 1-on-1 coordinator guiding FC admins from concept to final proof video.', ja: 'FC運営スタッフ様を企画立案から当日撮影まで専任サポート。', ko: '기획부터 최종 현장 촬영까지 팬덤 운영진을 1:1 밀착 지원합니다.' },
-  plans: [
-    { name: { vi: 'Mini Check-in LCD', en: 'Mall LCD Check-in', ja: '商業施設LCDパック', ko: '쇼핑몰 LCD 팩' }, monthlyPrice: 'Từ 9tr', yearlyPrice: 'Từ 7.5tr', description: { vi: 'Chuỗi màn hình LCD đứng cực đẹp để fan tới chụp ảnh check-in.', en: 'Vertical mall LCD frames tailored for fan photo spots.', ja: '写真撮影にぴったりな縦型LCD連続掲出。', ko: '인증샷 촬영에 최적인 쇼핑몰 세로형 LCD.' }, features: [{ vi: 'Phát 120–240 spot/ngày trong 7 ngày', en: '120–240 daily spots for 7 days', ja: '7日間・1日120〜240回放映', ko: '7일간 일 120~240회 집중 송출' }, { vi: 'Kiểm tra file & trả ảnh/video nghiệm thu', en: 'Free file check + HD proof clips', ja: '入稿チェック＋現地撮影動画納品', ko: '파일 검수 + 현장 인증 영상 제공' }], cta: { vi: 'Hỏi vị trí LCD', en: 'Check LCD Spots', ja: 'LCD空き枠確認', ko: 'LCD 위치 문의' } },
-    { name: { vi: 'Idol Outdoor Spotlight', en: 'Landmark Outdoor LED', ja: '大型屋外LEDスポットライト', ko: '랜드마크 대형 LED' }, monthlyPrice: 'Từ 28tr', yearlyPrice: 'Từ 24tr', highlighted: true, description: { vi: 'Màn LED ngoài trời kích thước lớn trung tâm thành phố cực hoành tráng.', en: 'Giant downtown outdoor LED billboard built for viral check-ins.', ja: '都心一等地の大型屋外ビジョンで圧巻の祝福。', ko: '도심 핵심 대형 옥외 전광판으로 압도적 서포트.' }, features: [{ vi: 'Màn LED Outdoor độ phân giải cao nổi bật ngày & đêm', en: 'Ultra-bright day & night landmark LED', ja: '昼夜くっきり映える高輝度大型LED', ko: '주야간 선명한 초고휘도 대형 LED' }, { vi: 'Quay clip 9:16 + ảnh góc rộng gửi ngay ngày đầu', en: 'Day-1 9:16 vertical reel + wide photos', ja: '初日に縦型9:16動画＆広角写真をお届け', ko: '송출 첫날 9:16 영상 & 광각 사진 전달' }, { vi: 'Đăng bài hỗ trợ truyền thông trên hệ thống đối tác', en: 'Bonus promo across partner fan pages', ja: '提携メディアでの拡散サポート付', ko: '파트너 팬 채널 홍보 지원 포함' }], cta: { vi: 'Giữ màn LED đẹp', en: 'Lock Prime LED', ja: '人気LEDを確保', ko: '핵심 LED 예약' } },
-    { name: { vi: 'Global Fan (Hàn – Thái)', en: 'Seoul & Bangkok Global', ja: '韓国・タイ海外応援', ko: '서울·방콕 글로벌 팩' }, monthlyPrice: 'Từ 35tr', yearlyPrice: 'Từ 29tr', description: { vi: 'LED tàu điện ngầm Seoul, LED Hàn Quốc hoặc LED/TukTuk Thái Lan.', en: 'Seoul metro boards, Korea billboards, or Bangkok TukTuks.', ja: 'ソウル地下鉄CMボード・江南LED・バンコク広告。', ko: '서울 지하철·강남 LED 또는 방콕 LED·툭툭.' }, features: [{ vi: 'Đặt trực tiếp đối tác bản địa không qua nhiều cầu', en: 'Direct local Korea & Thailand media rates', ja: '現地パートナー直結の適正価格', ko: '현지 직접 계약 합리적 단가' }, { vi: 'Hỗ trợ duyệt nội dung chuẩn quy định bản địa', en: 'Local compliance & artwork formatting', ja: '現地審査基準に合わせた入稿サポート', ko: '현지 심의 규정 맞춤 검수 지원' }], cta: { vi: 'Đặt LED Hàn / Thái', en: 'Book KR / TH LED', ja: '海外応援を相談', ko: '해외 서포트 문의' } },
-  ],
-  testimonials: [{ quote: { vi: 'Project Fancon của nhóm chạy cả LED ngoài trời lẫn tàu điện ngầm Seoul siêu suôn sẻ, các bạn hỗ trợ duyệt file rất nhanh và nhiệt tình!', en: 'Running both Vietnam outdoor LED and Seoul subway screens for our Fancon went seamlessly with zero stress!', ja: 'ベトナムとソウル地下鉄の同時応援企画が驚くほどスムーズに成功しました！', ko: '베트남 대형 LED와 서울 지하철 동시 팬콘 서포트가 정말 매끄럽게 성공했습니다!' }, author: 'Admin FC Lumos', role: { vi: 'Fancon Support Project', en: 'Fancon Project Lead', ja: 'ファンコン企画代表', ko: '팬콘 서포트 총대' }, rating: 5 }],
-  faqs: [{ question: { vi: 'FC chưa có sẵn designer làm video tỷ lệ LED có được hỗ trợ không?', en: 'Can you help if our fanclub needs video resizing for special LED ratios?', ja: '特殊なLED比率に合わせた動画リサイズも相談できますか？', ko: '특수 LED 비율에 맞춘 영상 리사이징도 도와주시나요?' }, answer: { vi: 'Có! Chúng tôi cung cấp sẵn khung template chuẩn từng màn LED và hỗ trợ căn chỉnh kỹ thuật để video hiển thị sắc nét nhất.', en: 'Yes—we provide exact safe-zone templates for every screen and assist with final broadcast encoding.', ja: 'はい、各画面のセーフゾーン雛形と最終エンコード調整をサポートします。', ko: '네. 모든 전광판의 정확한 규격 템플릿과 최종 송출 인코딩을 지원해 드립니다.' } }],
-  ctaHeadline: { vi: 'Sẵn sàng tạo nên project check-in để đời cho Idol của bạn?', en: 'Ready to create an unforgettable LED moment for your artist?', ja: '推しの記念日を最高のLEDプロジェクトで彩りませんか？', ko: '우리 아티스트를 위한 가장 빛나는 LED 서포트를 시작하세요' },
-  ctaSubheadline: { vi: 'Inbox nhận danh sách màn hình đẹp & báo giá ưu đãi cho FC ngay hôm nay.', en: 'Message us for our curated LED map & FC-friendly rates today.', ja: 'おすすめLEDマップとファンクラブ特別料金表を今すぐご案内。', ko: '추천 LED 지도와 팬클럽 맞춤 견적서를 지금 받아보세요.' },
-  footerTagline: { vi: 'Nền tảng quảng cáo LED Idol, Nghệ sĩ & FC – Fandom Việt – Hàn – Thái.', en: 'Dedicated Idol, Artist & Fandom LED support agency across VN, KR & TH.', ja: 'ベトナム・韓国・タイの推し活・応援LED専門エージェンシー。', ko: '베트남·한국·태국 아이돌·아티스트 팬덤 LED 전문 에이전시.' },
-};
+});

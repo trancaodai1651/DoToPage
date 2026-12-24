@@ -102,7 +102,11 @@ export type TemplatePhotoId =
 export type ShowcasePhotoId =
   | 'desk-fan' | 'tumbler' | 'cable-kit' | 'spice-jars' | 'containers' | 'travel-pouches'
   | 'serum' | 'planner' | 'tripod' | 'creator-portrait' | 'developer-portrait' | 'photographer-portrait'
-  | 'brand-project' | 'coast-project' | 'interior-project' | 'video-project' | 'city-led' | 'fan-event';
+  | 'brand-project' | 'coast-project' | 'interior-project' | 'video-project' | 'city-led' | 'fan-event'
+  | 'intersection-led' | 'mall-lcd' | 'double-decker' | 'fan-checkin' | 'seoul-subway'
+  | 'bangkok-tuktuk' | 'roadshow-convertible' | 'media-proof' | 'premiere-led'
+  | 'shop-founder' | 'canvas-tote' | 'property-agent' | 'artisan-baker' | 'makeup-artist'
+  | 'woodworker' | 'desk-setup' | 'adult-teacher' | 'gift-wrap';
 
 export type DeviceViewport = 'desktop' | 'tablet' | 'mobile';
 

@@ -29,7 +29,23 @@ DoToPage/
 │   │   ├── industries.ts                  # Danh mục 32 ngành nghề (gồm ngành dooh-media từ brief Canva)
 │   │   └── themes.ts                      # Cấu hình 9 chế độ Đa Nền (mặc định light-clean)
 │   ├── templates/                        # Các module landing page
-│   │   ├── index.ts                      # Registry 51 mẫu
+│   │   ├── index.ts                      # Registry 67 mẫu và khối nổi bật
+│   │   ├── doto-aff-desk/index.ts    # DoToDesk Check
+│   │   ├── doto-aff-editor/index.ts    # DoToEveryday Edit
+│   │   ├── doto-agent-portfolio/index.ts    # DoToProperty Cases
+│   │   ├── doto-baker-portfolio/index.ts    # DoToBaker Atelier
+│   │   ├── doto-city-led-network/index.ts    # DoToCity LED
+│   │   ├── doto-dooh-premiere/index.ts    # DoToPremiere
+│   │   ├── doto-fan-checkin/index.ts    # DoToFan Check-in
+│   │   ├── doto-live-shop/index.ts    # DoToLive Shop
+│   │   ├── doto-maker-shop/index.ts    # DoToMai Canvas
+│   │   ├── doto-makeup-portfolio/index.ts    # DoToMakeup Editorial
+│   │   ├── doto-mall-lcd/index.ts    # DoToMall LCD
+│   │   ├── doto-media-proof/index.ts    # DoToMedia Proof
+│   │   ├── doto-overseas-dooh/index.ts    # DoToOverseas Media
+│   │   ├── doto-shopee-bundles/index.ts    # DoToShopee Bundles
+│   │   ├── doto-teacher-portfolio/index.ts    # DoToTeacher Studio
+│   │   ├── doto-woodwork-portfolio/index.ts    # DoToWoodwork Journal
 │   │   ├── doto-aff-compare/index.ts    # DoToCompare
 │   │   ├── doto-aff-review/index.ts    # DoToReview Links
 │   │   ├── doto-arch-work/index.ts    # DoToArch Works
@@ -46,6 +62,7 @@ DoToPage/
 │   │   ├── doto-tiktok-picks/index.ts    # DoToTikTok Shop
 │   │   ├── doto-video-reel/index.ts    # DoToReel Portfolio
 │   │   ├── shared/                       # Renderer, helper và ảnh minh họa dùng chung
+│   │   │   ├── doohSource.ts
 │   │   │   ├── HeroVisualShowcase.tsx
 │   │   │   ├── industryTemplate.ts
 │   │   │   ├── LandingPageRenderer.tsx
@@ -53,6 +70,8 @@ DoToPage/
 │   │   │   │   ├── catalog.webp
 │   │   │   │   ├── creator-portfolio.webp
 │   │   │   │   ├── creator-products.webp
+│   │   │   │   ├── dooh-expansion.webp
+│   │   │   │   ├── people-expansion.webp
 │   │   │   │   ├── places.webp
 │   │   │   │   ├── services.webp
 │   │   │   │   └── special.webp

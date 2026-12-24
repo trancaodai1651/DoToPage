@@ -1,12 +1,47 @@
 # Bàn giao DoToPage
 
+## Bản cập nhật LED & Fandom, bán hàng và portfolio
+
+Thư viện hiện có **67 mẫu thuộc 32 ngành**. Mỗi mẫu có thư mục và điểm vào `index.ts` riêng. Khối nổi bật luân phiên 9 mẫu, còn thumbnail trình bày bản thu nhỏ của nội dung trang. [Trang công khai](https://trancaodai1651.github.io/DoToPage/) · [Danh sách mã nguồn](FILE_FUNCTIONS.md#điểm-vào-từng-mẫu)
+
+| Nhóm | Bổ sung | Tổng trong nhóm |
+| --- | --- | --- |
+| LED & Fandom | 6 mẫu cho LCD trung tâm thương mại, Seoul/Bangkok, công chiếu phim/MV, nghiệm thu, phủ LED đa thành phố và check-in cộng đồng. | 14 |
+| Bán hàng & affiliate | 5 mẫu cho phiên live TikTok Shop, mua theo bộ trên Shopee, checklist affiliate đồ làm việc, tuyển chọn quà affiliate và cửa hàng cá nhân đa sàn. | 9 |
+| Portfolio | 5 mẫu cho môi giới bất động sản, chuyên viên trang điểm, thợ mộc, giảng viên và thợ bánh đặt riêng. | 12 |
+
+Tám mẫu LED & Fandom cũ được cập nhật tại URL hiện có. CIRCLE M có ảnh dịch vụ minh họa, lối vào từng dịch vụ và danh sách thông tin khách cần gửi. Star LED chuyển thành nhật ký sinh nhật. Roadshow đối chiếu xe buýt với xe mui trần. OOH Agency ưu tiên brief theo mục tiêu. LED Network nhóm màn theo môi trường xem. Fan Night có lịch fancon. DOOH Stories trình bày hồ sơ hiện trường. Fan Planner có bảng phân công và bước chốt dự án. [Hồ sơ Canva CIRCLE M](https://www.canva.com/design/DAHU-tgm1r4/2s_H4_zvQmUziSnhXUYWAg/view?utlId=hebc98a3b29)
+
+Mẫu thương mại và portfolio hỗ trợ nhập hồ sơ, mạng xã hội hoặc đường dẫn sản phẩm trong **Tùy biến UI** tùy theo từng mẫu. Tên, sản phẩm, giá, giờ chiếu, vị trí và hình ảnh của các mẫu mới là dữ liệu minh họa. Hai mẫu affiliate mới hiển thị thông báo về hoa hồng trước nội dung sản phẩm. Các URL sàn dẫn đến địa chỉ người dùng cấu hình. [DoToLive Shop](https://trancaodai1651.github.io/DoToPage/?mau=doto-live-shop) · [DoToDesk Check](https://trancaodai1651.github.io/DoToPage/?mau=doto-aff-desk) · [DoToProperty Cases](https://trancaodai1651.github.io/DoToPage/?mau=doto-agent-portfolio)
+
+### Nguồn đối chiếu thiết kế
+
+- LCD trong trung tâm thương mại được chia theo lối vào, sảnh thang máy và điểm dừng. Phương án đa điểm phân biệt khu vực và khung giờ phát. [Unique OOH tại AEON Long Biên](https://www.brandsvietnam.com/congdong/topic/320694-unique-ooh-ra-mat-he-thong-man-hinh-quang-cao-tai-aeon-mall-long-bien) · [JCDecaux Programmatic](https://en.jcdecaux.se/products/programmatic/)
+- Mẫu bán qua LIVE ghép lịch lên sóng với sản phẩm ghim. Mẫu affiliate để người đọc đối chiếu tiêu chí rồi mở liên kết theo sàn. [TikTok Shop Academy về thẻ ghim LIVE](https://seller-vn.tiktok.com/university/essay?knowledge_id=2620407727458065&lang=vi-VN) · [Shopee Affiliate Việt Nam](https://shopee.vn/affiliate/)
+- Lookbook makeup chia theo bối cảnh và ánh sáng. Các hồ sơ nghề trình bày bài toán, công việc và tư liệu bàn giao theo từng trường hợp. [Hong Trinh Makeup](https://www.hongtrinh.com/) · [NN/g về portfolio dự án](https://www.nngroup.com/articles/ux-design-portfolios/)
+
+### Kiểm tra bản dựng
+
+- `pnpm build` hoàn tất. Đã dựng và kiểm tra 268 bản HTML độc lập của 67 mẫu ở bốn ngôn ngữ. Kiểm tra bổ sung gồm ảnh WebP nhúng, liên kết điều hướng, giao diện riêng cho 23 mẫu Showcase mới hoặc đã sửa, thông tin nhập hồ sơ, chặn URL sai tên miền và lời nhắn kèm mã mẫu trên luồng liên hệ.
+- Đã xem ảnh dịch vụ và phần tư vấn CIRCLE M ở chế độ Desktop, kiểm tra ảnh, lịch lên sóng và sản phẩm ghim của DoToLive Shop ở chế độ Phone trong Chrome.
+- GitHub Pages triển khai tự động từ `main`. Lịch sử của từng lượt chạy nằm tại [GitHub Actions](https://github.com/trancaodai1651/DoToPage/actions/workflows/deploy-pages.yml).
+
+<details>
+<summary>Prompt tạo ảnh minh họa của bản cập nhật</summary>
+
+- `dooh-expansion.webp` · Create a precisely aligned 3 by 3 contact sheet of nine independent 3:2 horizontal photos, zero gaps, no typography, no logos, no watermark, hard boundaries at exact thirds. Authentic editorial commercial photography for Vietnam DOOH advertising. Row 1: (1) daylight curved digital outdoor billboard at a contemporary Ho Chi Minh City junction with abstract teal graphic; (2) a vertical LCD advertising kiosk in a bright Vietnamese shopping mall, abstract coral design; (3) modern double-decker event bus with green abstract graphic on Vietnamese boulevard. Row 2: (4) a small group of young Vietnamese adult concert fans taking group portrait with unbranded lightsticks at a designated photo stop, city evening; (5) unbranded large LED at a Seoul commercial street above a subway entrance with abstract blue media; (6) regular Thai tuk-tuk with abstract purple event wrap in Bangkok at blue hour. Row 3: (7) daylight convertible roadshow on a broad elegant city street, car wrapped in abstract burnt orange; (8) a technician filming mounted outdoor billboard from a safe sidewalk for campaign proof, neutral photojournalism; (9) a luxurious product launch visual on an indoor LED wall at an event venue, cream and blue abstract campaign design. The 3x3 grid is rigid with separate scenes in the nine equal cells. Overall landscape 3:2.
+- `people-expansion.webp` · Create one photographic contact sheet split precisely into a 3 by 3 grid, nine independent horizontal 3:2 photographs without visible division lines, all borders meeting on exact thirds. Editorial, realistic, Vietnam creative work, soft light. Row 1: (1) woman founder of a handcrafted accessory shop seated by worktable with simple small bead accessories; (2) original linen tote bag and small cloth pouch on pale background, no text; (3) apartment rental marketing specialist presenting a bright empty living room, no logos. Row 2: (4) baker glazing a small celebration cake in commercial kitchen, close product focus; (5) female makeup artist arranging brush tools next to a model in warm natural studio light; (6) young Vietnamese man woodworking, marking a custom walnut joinery piece in neat workshop. Row 3: (7) two understated objects for desk organization, a neutral phone stand and light-colored felt organizer, no branding; (8) Vietnamese teacher leading a small adult workshop, no readable text; (9) hand tying a simple handmade gift box, ceramic trinket, ribbons, clean cream background. Absolutely no text, watermarks, trademarks. Overall landscape 3:2; equal-size scenes.
+
+</details>
+
+
 ## Bản cập nhật thumbnail và bộ sưu tập
 
 Đã nâng thư viện lên **51 mẫu, 32 ngành và 18 phong cách**. Mỗi mẫu có thư mục riêng tại [src/templates](../src/templates/). Thumbnail toàn thư viện dùng bản thu nhỏ gồm nhận diện, tiêu đề, mô tả và các mục nổi bật. Khối đầu trang luân phiên chín mẫu khác ngành và phong cách, có nút trước/sau, chọn trực tiếp và dừng tự chuyển.
 
 | Bổ sung | Nội dung |
 | --- | --- |
-| 4 mẫu LED & Fandom | Danh mục vị trí màn hình, đêm fandom, hồ sơ chiến dịch DOOH và kế hoạch fan project. Toàn nhóm hiện có 8 mẫu. |
+| 4 mẫu LED & Fandom | Danh mục vị trí màn hình, đêm fandom, hồ sơ chiến dịch DOOH và kế hoạch fan project. Bản cập nhật trước nâng nhóm lên 8 mẫu. |
 | 2 mẫu cá nhân | Hồ sơ kèm mạng xã hội và media kit hợp tác UGC. |
 | 4 mẫu bán hàng và affiliate | Gian hàng TikTok Shop, danh mục Shopee, review affiliate và so sánh sản phẩm hai sàn. |
 | 5 mẫu portfolio | Nhiếp ảnh, lập trình web, thiết kế thương hiệu, kiến trúc/nội thất và dựng video. |

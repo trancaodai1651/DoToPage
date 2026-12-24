@@ -1,27 +1,36 @@
 import { localize as t } from '../../data/localized';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
+import { circleReference, sampleSchedule } from '../shared/doohSource';
 
 export default defineShowcaseTemplate({
-  id: "doto-fan-night", brandName: "DoToFan Night", industry: "dooh-media",
-  designStyle: "dark-futuristic", defaultTheme: "dark-obsidian", accentHex: "#bb9cff", secondaryHex: '#496457',
-  tags: ["Một đêm dành cho fandom","A night for the fandom","LED","Fandom","DOOH"],
-  heroHeadline: t("Một đêm dành cho fandom", "A night for the fandom", "ファンダムのための夜", "팬덤을 위한 밤"),
-  heroSubheadline: t("Một trang chiến dịch theo mốc thời gian, có nội dung check-in, lịch chiếu và hướng dẫn gửi ảnh cho fan project.", "A campaign timeline with check-in information, screening slots and photo submissions.", "上映時間・チェックイン・写真投稿を案内するファン企画ページです。", "상영 일정, 인증과 사진 제출을 안내하는 팬 프로젝트 페이지입니다."),
+  id: 'doto-fan-night', brandName: "DoToFan Night", industry: 'dooh-media',
+  designStyle: 'dark-futuristic', defaultTheme: 'dark-obsidian', accentHex: '#b498ec', secondaryHex: '#426970',
+  tags: ["fancon","fan meeting","lịch chiếu"],
+  heroHeadline: t("Fancon về đêm", "Fancon after dark", "夜のファンコン", "밤의 팬콘"),
+  heroSubheadline: t("Lịch trong ngày cho khán giả đi fancon, từ tập trung trước giờ mở cửa đến xem video kết thúc.", "A fancon day schedule from the pre-door meetup to the closing video.", "開場前の集合からエンディング映像までのファンコン案内。", "입장 전 집결부터 종료 영상까지 팬콘 하루 일정입니다."),
 }, {
-  variant: "media-night",
-  intro: "fan-event",
+  variant: 'media-night',
+  intro: 'fan-event',
   facts: [],
-  itemsTitle: t("Hoạt động trong ngày", "Event-day activities", "当日の企画", "당일 활동"),
+  itemsTitle: t("Chương trình tối nay", "Tonight’s program", "今夜のプログラム", "오늘 밤 프로그램"),
+  itemsDisplay: 'timeline', sectionOrder: ["items","steps","links"],
   socials: [socials.facebook, socials.instagram, socials.email],
+  source: circleReference(20),
+  note: sampleSchedule,
   items: [
     {
-      title: t("Chiếu video tổng hợp", "Fan video screening", "ファン動画上映", "팬 영상 상영"), meta: t("18:30 · LED", "18:30 · LED", "18:30 · LED", "18:30 · LED"),
-      description: t("Hiển thị giờ chạy và lưu ý kiểm tra với ban tổ chức trước khi đến.", "Show the planned slot and advise checking for organizer updates.", "Show the planned slot and advise checking for organizer updates.", "Show the planned slot and advise checking for organizer updates."), photo: "city-led",
+      title: t("Tập trung trước giờ mở cửa", "Meet before doors open", "開場前に集合", "입장 전 집결"), meta: t("17:45", "17:45", "17:45", "17:45"),
+      description: t("Đi theo biển hướng dẫn của địa điểm. Ngắt hàng chờ check-in khi lối đi đông.", "Follow venue signage and pause the photo line if walkways get crowded.", "会場案内に従い、通路が混雑したら撮影列を一時停止します。", "현장 안내를 따르고 통로가 혼잡하면 촬영 줄을 잠시 멈춥니다."),
     },
     {
-      title: t("Góc check-in & ghi lại kỷ niệm", "Check-in and event photos", "チェックイン・記念写真", "인증 및 기념 사진"), meta: t("19:00 · Check-in", "19:00 · Check-in", "19:00 · Check-in", "19:00 · Check-in"),
-      description: t("Chỉ dẫn khu vực đứng chụp và cách gửi ảnh cho ban tổ chức.", "Show where to take photos and how to share them with organizers.", "Show where to take photos and how to share them with organizers.", "Show where to take photos and how to share them with organizers."), photo: "fan-event",
+      title: t("Chiếu video chào khán giả", "Screen the welcome video", "歓迎映像を上映", "환영 영상 상영"), meta: t("18:30", "18:30", "18:30", "18:30"),
+      description: t("Hiển thị phụ đề trên màn và thông báo nhóm quản lý fan trực tại sảnh.", "Show subtitles on screen and identify the fan team at the lobby.", "字幕を表示し、ロビーのファン運営担当を案内します。", "화면에 자막을 띄우고 로비 담당 팬 스태프를 안내합니다."),
+      photo: 'premiere-led',
+    },
+    {
+      title: t("Ghi lại lời chúc cuối chương trình", "Record closing greetings", "終了時のメッセージを撮影", "마무리 인사 기록"), meta: t("20:45", "20:45", "20:45", "20:45"),
+      description: t("Hướng dẫn gửi video ngang sau sự kiện và xin phép trước khi công khai hình ảnh.", "Explain how to submit landscape clips and request consent before publishing.", "横型動画の提出方法を案内し、公開前に同意を得ます。", "가로 영상 제출 방법을 안내하고 공개 전 동의를 받습니다."),
     },
   ],
 });

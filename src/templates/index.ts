@@ -15,9 +15,25 @@ import dotoFanNight from './doto-fan-night';
 import dotoDoohStories from './doto-dooh-stories';
 import dotoFanPlanner from './doto-fan-planner';
 import * as dotoCircleLed from './doto-circle-led';
-import * as dotoStarFandom from './doto-star-fandom';
-import * as dotoRoadshowPro from './doto-roadshow-pro';
-import * as dotoOohAgency from './doto-ooh-agency';
+import dotoStarFandom from './doto-star-fandom';
+import dotoRoadshowPro from './doto-roadshow-pro';
+import dotoOohAgency from './doto-ooh-agency';
+import dotoMallLcd from './doto-mall-lcd';
+import dotoOverseasDooh from './doto-overseas-dooh';
+import dotoDoohPremiere from './doto-dooh-premiere';
+import dotoMediaProof from './doto-media-proof';
+import dotoCityLedNetwork from './doto-city-led-network';
+import dotoFanCheckin from './doto-fan-checkin';
+import dotoLiveShop from './doto-live-shop';
+import dotoShopeeBundles from './doto-shopee-bundles';
+import dotoAffDesk from './doto-aff-desk';
+import dotoAffEditor from './doto-aff-editor';
+import dotoMakerShop from './doto-maker-shop';
+import dotoAgentPortfolio from './doto-agent-portfolio';
+import dotoMakeupPortfolio from './doto-makeup-portfolio';
+import dotoWoodworkPortfolio from './doto-woodwork-portfolio';
+import dotoTeacherPortfolio from './doto-teacher-portfolio';
+import dotoBakerPortfolio from './doto-baker-portfolio';
 import * as formaCreativeAgency from './forma-creative-agency';
 import * as medipulseHealthcare from './medipulse-healthcare';
 import * as nexusflowSaasAi from './nexusflow-saas-ai';
@@ -56,6 +72,22 @@ export const CIRCLE_MEDIA_TEMPLATE = dotoCircleLed.template;
 
 const modules: LandingTemplateModule[] = [
   dotoCircleLed,
+  dotoMallLcd,
+  dotoOverseasDooh,
+  dotoDoohPremiere,
+  dotoMediaProof,
+  dotoCityLedNetwork,
+  dotoFanCheckin,
+  dotoLiveShop,
+  dotoShopeeBundles,
+  dotoAffDesk,
+  dotoAffEditor,
+  dotoMakerShop,
+  dotoAgentPortfolio,
+  dotoMakeupPortfolio,
+  dotoWoodworkPortfolio,
+  dotoTeacherPortfolio,
+  dotoBakerPortfolio,
   dotoBioLinks,
   dotoTiktokPicks,
   dotoLensPortfolio,
@@ -113,9 +145,9 @@ const modulesById = new Map(modules.map((entry) => [entry.template.id, entry]));
 export const STUDIO_TEMPLATES = modules.map(({ template }) => template);
 
 export const FEATURED_TEMPLATES = [
-  dotoLedNetwork.template, dotoBioLinks.template, dotoTiktokPicks.template,
-  dotoShopeeHome.template, dotoAffReview.template, dotoLensPortfolio.template,
-  dotoDevCases.template, dotoFanNight.template, dotoCoastResort.template,
+  dotoCircleLed.template, dotoLiveShop.template, dotoAgentPortfolio.template,
+  dotoOverseasDooh.template, dotoShopeeBundles.template, dotoMakeupPortfolio.template,
+  dotoFanCheckin.template, dotoAffDesk.template, dotoWoodworkPortfolio.template,
 ];
 
 export function getTemplateModule(id: string): LandingTemplateModule | undefined {

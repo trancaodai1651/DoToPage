@@ -18,7 +18,10 @@ import special from '../templates/shared/media/special.webp?inline';
 import creatorProducts from '../templates/shared/media/creator-products.webp?inline';
 import creatorPortfolio from '../templates/shared/media/creator-portfolio.webp?inline';
 
-const embeddedPhotos = { places, services, catalog, special, creatorProducts, creatorPortfolio };
+import doohExpansion from '../templates/shared/media/dooh-expansion.webp?inline';
+import peopleExpansion from '../templates/shared/media/people-expansion.webp?inline';
+
+const embeddedPhotos = { places, services, catalog, special, creatorProducts, creatorPortfolio, doohExpansion, peopleExpansion };
 
 function escapeHtml(text: string): string {
   return text

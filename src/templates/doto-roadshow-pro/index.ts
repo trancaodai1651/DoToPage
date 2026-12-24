@@ -1,88 +1,44 @@
-import type { StudioTemplate } from '../../types';
+import { localize as t } from '../../data/localized';
+import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
+import { socials } from '../shared/showcaseFields';
+import { circleReference, sampleSchedule } from '../shared/doohSource';
 
-export const template: StudioTemplate = {
-  id: 'doto-roadshow-pro',
-  slug: 'doto-roadshow-pro',
-  brandName: 'DoToRoadshow',
-  industry: 'dooh-media',
-  designStyle: 'cinematic',
-  layout: 'dooh-media',
-  defaultTheme: 'dark-obsidian',
-  isFeatured: true,
-  accentHex: '#22c55e',
-  secondaryHex: '#38bdf8',
-  accentGradient: 'from-emerald-400 via-teal-400 to-sky-400',
-  photo: 'roadshow',
-  tags: ['Bus 2 Tầng Roadshow', 'Xe Mui Trần', 'TukTuk Thái Lan', 'Dashboard'],
-  title: {
-    vi: 'DoToRoadshow — Roadshow Xe Buýt 2 Tầng, Mui Trần & TukTuk',
-    en: 'DoToRoadshow — Double-Decker Bus, Car & TukTuk Roadshows',
-    ja: 'DoToRoadshow — 2階建てバス・オープンカー＆トゥクトゥク広告',
-    ko: 'DoToRoadshow — 2층 버스·오픈카 & 태국 툭툭 로드쇼',
-  },
-  subtitle: {
-    vi: 'Landing page dịch vụ Roadshow di động đẳng cấp phong cách hình ảnh điện ảnh: xe buýt 2 tầng, đoàn xe mui trần luxury và đoàn TukTuk Thái Lan trọn gói pháp lý.',
-    en: 'Photo-led mobile-media showcase for double-decker bus wraps, luxury convertible parades, and Bangkok TukTuk convoys with turnkey permits & drone reels.',
-    ja: '夜景に映えるグラスモーフィズムUIで2階建てバス・オープンカー・タイトゥクトゥク隊を紹介。',
-    ko: '야간 도심에 빛나는 글래스모피즘 UI의 2층 버스·오픈카·태국 툭툭 로드쇼 전문 랜딩.',
-  },
-  badge: {
-    vi: '50+ DỰ ÁN ROADSHOW THÀNH CÔNG · TRỌN GÓI CẤP PHÉP & QUAY FLYCAM',
-    en: '50+ ROADSHOWS DELIVERED · TURNKEY PERMITS & DRONE COVERAGE',
-    ja: '50件以上のロードショー実績 · 許認可＆ドローン撮影込み',
-    ko: '50+ 로드쇼 성공 집행 · 인허가 & 드론 촬영 올인원',
-  },
-  heroHeadline: {
-    vi: 'Biến cả đại lộ trung tâm thành sân khấu di động cho thương hiệu & sự kiện',
-    en: 'Turn downtown boulevards into a moving stage nobody can scroll past',
-    ja: '都心の大通りを丸ごとジャックする、圧倒的インパクトの移動型メディア',
-    ko: '도심 핵심 대로를 브랜드와 이벤트의 무대로 바꾸는 이동형 로드쇼',
-  },
-  heroSubheadline: {
-    vi: 'Triển khai trọn gói đoàn xe buýt 2 tầng mui trần, xe mui trần sang trọng tại Việt Nam và đoàn TukTuk tại Thái Lan: in ấn decal chống nước, đèn LED viền đêm, giấy phép lưu hành và quay dựng phim nghiệm thu.',
-    en: 'Full turnkey double-decker buses, luxury convertibles across Vietnam, and Bangkok TukTuk convoys: premium wraps, nighttime LED accents, routing permits, and cinematic recap videos.',
-    ja: 'ラッピング施工、夜間LED演出、走行許可申請、ドローン＆地上撮影による完全検収まで一括対応。',
-    ko: '풀래핑 시공, 야간 LED 조명, 운행 인허가 및 드론·시네마틱 리캡 영상 촬영까지 원스톱 진행.',
-  },
-  primaryCta: { vi: 'Lên tuyến đường Roadshow', en: 'Plan Roadshow Route', ja: '走行ルートを相談', ko: '로드쇼 노선 설계' },
-  secondaryCta: { vi: 'Xem đội xe triển khai', en: 'Explore Fleet Types', ja: '車両ラインナップを見る', ko: '차량 라인업 보기' },
-  navItems: [
-    { vi: 'Đội xe', en: 'Fleet', ja: '車両', ko: '차량 종류' },
-    { vi: 'Cung đường', en: 'Routes', ja: 'ルート', ko: '운행 노선' },
-    { vi: 'Gói chạy', en: 'Packages', ja: '料金', ko: '패키지' },
-    { vi: 'Hỏi đáp', en: 'FAQ', ja: 'FAQ', ko: 'FAQ' },
+export default defineShowcaseTemplate({
+  id: 'doto-roadshow-pro', brandName: "DoToRoadshow", industry: 'dooh-media',
+  designStyle: 'industrial-spec', defaultTheme: 'light-clean', accentHex: '#297b60', secondaryHex: '#426970',
+  tags: ["roadshow","xe buýt hai tầng","xe mui trần"],
+  heroHeadline: t("Một tuyến phố, hai cách xuất hiện", "One city route, two ways to show up", "街を巡る二つの演出", "한 도시 노선, 두 가지 연출"),
+  heroSubheadline: t("So sánh xe buýt hai tầng với xe mui trần theo điểm đón, góc quay và điều kiện chạy tuyến.", "Compare double-deckers and convertibles by pickup point, camera angle and route constraints.", "乗車場所、撮影角度、運行条件で二階建てバスとオープンカーを比較します。", "탑승 위치, 촬영 각도, 운행 조건으로 이층버스와 오픈카를 비교합니다."),
+}, {
+  variant: 'vehicle-route',
+  intro: 'double-decker',
+  facts: [],
+  itemsTitle: t("Chọn phương tiện và hành trình", "Vehicle and route options", "車両とルート", "차량 및 노선 선택"),
+  itemsDisplay: 'rows', sectionOrder: ["items","steps","links"],
+  socials: [socials.facebook, socials.zalo, socials.email],
+  source: circleReference(12),
+  note: sampleSchedule,
+  items: [
+    {
+      title: t("Xe hai tầng qua trục trung tâm", "Double-decker through downtown", "中心街を巡る二階建てバス", "도심을 지나는 이층버스"), meta: t("09:00–10:30", "09:00–10:30", "09:00–10:30", "09:00–10:30"),
+      description: t("Đón ở điểm được cấp phép, chạy vòng qua hai trục phố và dừng tại vị trí cho phép quay.", "Use an authorized pickup point, two main corridors and a permitted filming stop.", "許可された乗車場所から主要道路を巡り、許可済みの撮影地点へ向かいます。", "허가된 탑승장에서 출발해 주요 도로 두 곳과 허가된 촬영 지점을 지납니다."),
+      photo: 'double-decker',
+    },
+    {
+      title: t("Xe mui trần cho đoàn nhỏ", "Convertible for a small crew", "少人数向けのオープンカー", "소규모 팀을 위한 오픈카"), meta: t("15:30–16:15", "15:30–16:15", "15:30–16:15", "15:30–16:15"),
+      description: t("Ưu tiên đoạn đường có góc quay ngang. Chuẩn bị tuyến ngắn và phương án mưa.", "Favor side-on filming angles. Prepare a shorter route and a rain plan.", "横から撮れる区間を優先し、短縮ルートと雨天案を準備します。", "측면 촬영 구간을 우선하고 단축 노선과 우천 계획을 준비합니다."),
+      photo: 'roadshow-convertible',
+    },
   ],
-  metrics: [
-    { value: '50+', label: { vi: 'Chiến dịch Bus & Car Roadshow', en: 'Executed roadshow fleets', ja: 'ロードショー実施件数', ko: '로드쇼 집행 실적' } },
-    { value: '360°', label: { vi: 'Bọc decal nổi bật mọi góc phố', en: 'Full-body visual impact', ja: '360度フルラッピング訴求', ko: '360° 풀래핑 주목도' } },
-    { value: '100%', label: { vi: 'Hỗ trợ trọn gói thủ tục & lộ trình', en: 'Full route permits handled', ja: '走行許認可100%対応', ko: '인허가 100% 대행' } },
-    { value: '4K Reel', label: { vi: 'Bàn giao video recap & ảnh thực tế', en: '4K cinematic proof reel', ja: '4K検収リキャップ動画', ko: '4K 리캡 영상 납품' } },
+  stepsTitle: t("Chốt tuyến trước ngày chạy", "Confirm the route", "運行前の確認", "운행 전 확인"),
+  steps: [
+    {
+      title: t("Gửi điểm bắt đầu và kết thúc", "Share start and end points", "出発・到着地点を共有", "출발 및 도착 지점 공유"),
+      description: t("Kèm ngày chạy, số người, số xe và thời lượng dự kiến.", "Include date, crew size, vehicle count and expected duration.", "日程、人数、台数、予定時間を共有します。", "날짜, 인원, 차량 수, 예정 시간을 전달합니다."),
+    },
+    {
+      title: t("Duyệt điểm dừng và góc quay", "Approve stops and shots", "停車地点と撮影を承認", "정차 지점 및 촬영 승인"),
+      description: t("Xác nhận điểm dừng, chiều cao xe và giờ cấm trước khi khóa lịch.", "Confirm permitted stops, vehicle clearance and restricted hours.", "停車場所、高さ制限、運行規制時間を確認します。", "정차 지점, 높이 제한, 통행 제한 시간을 확인합니다."),
+    },
   ],
-  featuresTitle: { vi: 'Quy trình tổ chức Roadshow chỉn chu đến từng kilomet', en: 'Precision mobile-media production on every kilometer', ja: '企画から走行管理・撮影検収まで徹底した品質管理', ko: '기획부터 운행 관제·촬영 검수까지 빈틈없는 로드쇼 운영' },
-  featuresSubtitle: { vi: 'Kết hợp sức hút thị giác khổng lồ ngoài đường phố với nội dung viral trên mạng xã hội.', en: 'Built to stop traffic offline and dominate social feeds online.', ja: '街中での圧倒的な視認性とSNSでのバズ拡散を同時設計。', ko: '거리의 시선을 압도하고 SNS 인증 바이럴까지 자연스럽게 연결합니다.' },
-  features: [
-    { icon: 'Truck', title: { vi: 'Xe Buýt 2 Tầng Diện Tích Quảng Cáo Cực Lớn', en: 'Double-Decker City Bus Wraps', ja: '圧倒的面積の2階建てバス広告', ko: '압도적 면적의 2층 버스 풀래핑' }, description: { vi: 'Diện tích hiển thị tương đương biển bảng di động khổng lồ đi qua các điểm du lịch, phố đi bộ và TTTM.', en: 'Towering rolling billboards cruising historic landmarks, pedestrian plazas, and shopping hubs.', ja: '観光名所や繁華街を巡る巨大な移動看板として圧倒的存在感。', ko: '주요 랜드마크와 번화가를 순회하는 거대한 움직이는 전광판.' }, tag: { vi: 'Bus 2 Tầng', en: '2-Deck Bus', ja: '2階建てバス', ko: '2층 버스' } },
-    { icon: 'Compass', title: { vi: 'Đoàn Xe Mui Trần Luxury Đẳng Cấp', en: 'Luxury Convertible Car Parade', ja: 'ラグジュアリー・オープンカー隊', ko: '럭셔리 오픈카 로드쇼 퍼레이드' }, description: { vi: 'Phù hợp ra mắt sản phẩm cao cấp, phim điện ảnh, concert và sự kiện khai trương cần điểm nhấn thời thượng.', en: 'Ideal for luxury launches, film premieres, concerts, and grand openings demanding instant prestige.', ja: '映画公開・新製品発表会・高級ブランド開業に最適な華やか演出。', ko: '신제품 런칭, 영화 시사회, 콘서트 홍보에 완벽한 프리미엄 퍼레이드.' }, tag: { vi: 'Car Roadshow', en: 'Convertible', ja: 'オープンカー', ko: '오픈카' } },
-    { icon: 'Globe', title: { vi: 'Roadshow Đoàn Xe TukTuk Tại Thái Lan', en: 'Bangkok TukTuk Convoy Network', ja: 'タイ・バンコク トゥクトゥク隊', ko: '태국 방콕 툭툭 로드쇼' }, description: { vi: 'Phủ sóng khu vực Siam, CentralWorld, sân bay và địa điểm Fanmeeting tại Bangkok với chi phí tối ưu.', en: 'High-frequency TukTuk wraps sweeping Siam, CentralWorld, and Bangkok concert/FM venues.', ja: 'サイアム・セントラルワールド・会場周辺を彩る現地人気メディア。', ko: '시암·센트럴월드 및 방콕 공연장 일대를 물들이는 현지 인기 매체.' }, tag: { vi: 'Thái Lan', en: 'Thailand', ja: 'タイ現地', ko: '태국 방콕' } },
-    { icon: 'Video', title: { vi: 'GPS Trực Tuyến & Đội Media Bám Đoàn', en: 'Live GPS Tracking & Pro Film Crew', ja: 'GPS追跡＆専属カメラマン同行', ko: '실시간 GPS & 전담 영상팀 동행' }, description: { vi: 'Theo dõi vị trí đoàn xe trực tiếp để fan/khách tới check-in và nhận bộ ảnh, clip 4K ngay trong ngày.', en: 'Live route updates so fans can meet the convoy plus same-day edited 4K photo and video delivery.', ja: 'リアルタイム位置共有でファン合流も簡単、当日中に4K映像納品。', ko: '실시간 위치 공유로 현장 인증이 쉬우며 당일 4K 영상·사진 전달.' }, tag: { vi: '4K Media', en: 'Live GPS', ja: 'GPS・4K', ko: 'GPS · 4K' } },
-  ],
-  showcaseTitle: { vi: '3 Hình thức Roadshow hiệu quả cao nhất', en: 'Three signature moving-stage formats', ja: '反響抜群の3大ロードショー形式', ko: '가장 반응이 뜨거운 3대 로드쇼 포맷' },
-  showcaseSubtitle: { vi: 'Tùy biến số lượng xe, thời lượng chạy ngày/đêm và điểm dừng check-in.', en: 'Customizable fleet counts, day/night LED runs, and scheduled check-in stops.', ja: '台数・昼夜運行・フォトスポット停車まで自在に設計可能。', ko: '차량 대수, 주야간 운행 및 포토존 정차까지 자유롭게 설계합니다.' },
-  showcaseItems: [
-    { title: { vi: 'Bus 2 Tầng City Tour Full Wrap', en: 'Double-Decker City Bus Convoy', ja: '2階建てバス フルラッピング', ko: '2층 시티투어 버스 풀래핑' }, subtitle: { vi: 'Chạy 6–8 tiếng/ngày qua các trục đường trung tâm Quận 1, Hồ Gươm, Cầu Rồng.', en: '6–8 hours daily across iconic central districts with optional onboard event activation.', ja: '都心メインストリートを毎日6〜8時間巡回。', ko: '핵심 도심 대로를 매일 6~8시간 순회 운행.' }, meta: '1–5 Buses', badge: { vi: 'Phổ biến nhất', en: 'Flagship', ja: '人気No.1', ko: '최고 인기' }, accentFrom: '#22c55e', accentTo: '#0ea5e9' },
-    { title: { vi: 'Đoàn 5–10 Xe Mui Trần Thể Thao', en: 'Luxury Convertible Fleet', ja: 'オープンカー5〜10台パレード', ko: '럭셔리 오픈카 5~10대 퍼레이드' }, subtitle: { vi: 'Diễu hành đồng bộ cờ phướn, standee LED, âm thanh nhẹ và chụp hình check-in tại sự kiện.', en: 'Synchronized fleet styling with branded livery and event venue arrival choreography.', ja: '統一デザインで華麗に巡回しイベント会場へ登場。', ko: '통일된 브랜딩으로 행사장 앞까지 시선을 집중시키는 퍼레이드.' }, meta: '5–10 Cars', badge: { vi: 'Luxury', en: 'Prestige', ja: 'ラグジュアリー', ko: '프리미엄' }, accentFrom: '#38bdf8', accentTo: '#6366f1' },
-    { title: { vi: 'Đoàn 15–30 Xe TukTuk Bangkok', en: 'Bangkok TukTuk Swarm (15–30)', ja: 'バンコク・トゥクトゥク15〜30台', ko: '방콕 툭툭 15~30대 로드쇼' }, subtitle: { vi: 'Phủ kín khung đường Siam – Asoke trong tuần lễ Concert, Fanmeeting hoặc chiến dịch du lịch.', en: 'Dominates Siam–Asoke streets throughout concert week and seasonal brand blitzes.', ja: 'サイアム〜アソーク周辺を圧倒的台数でジャック。', ko: '시암~아속 핵심 거리를 압도적 대수로 점령하는 현지 로드쇼.' }, meta: '15–30 TukTuks', badge: { vi: 'Thái Lan', en: 'Bangkok', ja: 'バンコク', ko: '태국 방콕' }, accentFrom: '#10b981', accentTo: '#f59e0b' },
-  ],
-  pricingTitle: { vi: 'Gói Roadshow trọn gói không phát sinh', en: 'All-inclusive roadshow packages', ja: '制作・施工・許可・撮影込みの明朗パック', ko: '시공·인허가·촬영 포함 올인원 패키지' },
-  pricingSubtitle: { vi: 'Bao gồm in & dán decal cao cấp, nhân sự điều phối, nhiên liệu và quay dựng nghiệm thu.', en: 'Includes high-grade wrap printing, fleet coordinators, permits, and edited proof video.', ja: '高品質印刷・施工・運行管理・検収動画まで一式込み。', ko: '고품질 래핑 출력·시공, 현장 매니저, 인허가 및 리캡 영상 포함.' },
-  plans: [
-    { name: { vi: 'TukTuk Thái Lan (15 Xe)', en: 'Bangkok TukTuk Pack', ja: 'タイ・トゥクトゥク15台', ko: '방콕 툭툭 15대 팩' }, monthlyPrice: 'Từ 26tr', yearlyPrice: 'Từ 22tr', description: { vi: '15 xe TukTuk chạy 14–30 ngày phủ kín khu trung tâm Bangkok.', en: '15 wrapped TukTuks operating 14–30 days in central Bangkok.', ja: 'バンコク中心部で15台が14〜30日間巡回。', ko: '방콕 중심가 15대 14~30일 집중 운행.' }, features: [{ vi: 'In bảng biển mặt sau & mái TukTuk siêu nổi', en: 'High-visibility back & canopy signage', ja: '視認性抜群の背面＆屋根広告', ko: '시인성 높은 후면·상단 브랜딩' }, { vi: 'Trả ảnh chụp từng xe & video thực tế tại Siam', en: 'Individual vehicle photos + Siam video reel', ja: '全車両の現地写真＆動画レポート', ko: '전 차량 인증 사진 & 현장 영상 보고' }], cta: { vi: 'Đặt đoàn TukTuk', en: 'Book TukTuks', ja: 'トゥクトゥク相談', ko: '툭툭 예약 문의' } },
-    { name: { vi: 'Bus 2 Tầng Toàn Gói', en: 'Double-Decker Spotlight', ja: '2階建てバス完全パック', ko: '2층 버스 풀래핑 팩' }, monthlyPrice: 'Từ 58tr', yearlyPrice: 'Từ 49tr', highlighted: true, description: { vi: 'Bọc decal full thân xe buýt 2 tầng chạy xuyên tâm 3–7 ngày.', en: 'Full-wrap double-decker bus cruising prime landmarks 3–7 days.', ja: '都心名所を3〜7日間巡回するフルラッピングバス。', ko: '도심 명소를 3~7일간 순회하는 2층 버스 풀래핑.' }, features: [{ vi: 'Thiết kế 3D mockup xe trước khi in dán', en: '3D vehicle wrap proof before printing', ja: '施工前の3Dモックアップ確認付', ko: '시공 전 3D 차량 목업 사전 검수' }, { vi: 'Đội media quay 4K + Flycam (tùy tuyến) & ảnh check-in', en: '4K ground crew + edited recap highlights', ja: '4K専属撮影＆編集済リキャップ動画', ko: '4K 전담 촬영 & 편집 리캡 영상' }, { vi: 'Hỗ trợ truyền thông trên hệ thống DoToRoadshow', en: 'Social amplification across DoTo network', ja: '公式SNSでのプロモーション拡散', ko: 'DoTo 공식 채널 홍보 지원' }], cta: { vi: 'Đặt lịch Bus 2 Tầng', en: 'Book 2-Deck Bus', ja: '2階建てバス予約', ko: '2층 버스 예약' } },
-    { name: { vi: 'Đoàn Xe Mui Trần Luxury', en: 'Convertible Parade (5+)', ja: 'オープンカー5台〜隊列', ko: '오픈카 5대+ 퍼레이드' }, monthlyPrice: 'Từ 75tr', yearlyPrice: 'Từ 64tr', description: { vi: '5–10 xe mui trần đồng bộ cho khai trương, ra mắt sản phẩm & sự kiện lớn.', en: '5–10 synchronized luxury convertibles for premieres & launches.', ja: '新製品発表・大規模イベント向けの華麗な隊列走行。', ko: '대형 런칭·프리미어를 위한 럭셔리 오픈카 행렬.' }, features: [{ vi: 'Tài xế mặc đồng phục chuyên nghiệp + điều phối tuyến', en: 'Uniformed drivers & route marshals', ja: '専属ドライバー＆ルート統括スタッフ', ko: '전문 드라이버 & 노선 관제 스태프' }, { vi: 'Điểm dừng chụp ảnh thương hiệu & livestream sự kiện', en: 'Branded photo stops & live social coverage', ja: 'イベント会場前フォトストップ対応', ko: '행사장 포토타임 정차 & 라이브 커버리지' }], cta: { vi: 'Nhận kế hoạch đoàn xe', en: 'Plan Car Parade', ja: '隊列プランを相談', ko: '퍼레이드 기획 문의' } },
-  ],
-  testimonials: [{ quote: { vi: 'Đoàn xe buýt 2 tầng chạy qua Phố Đi Bộ tối cuối tuần khiến hàng nghìn người giơ máy quay — hiệu quả lan tỏa TikTok vượt mọi kỳ vọng!', en: 'Our wrapped double-decker cruising downtown on Saturday night had thousands filming — organic TikTok views exploded overnight!', ja: '週末夜の2階建てバス運行で数千人が撮影し、TikTokで驚異的にバズりました！', ko: '주말 밤 도심을 달린 2층 버스를 수천 명이 촬영하며 틱톡 조회수가 폭발했습니다!' }, author: 'Lê Thảo Nguyên', role: { vi: 'Event Producer · Saigon', en: 'Senior Event Producer', ja: 'イベントプロデューサー', ko: '이벤트 프로듀서' }, rating: 5 }],
-  faqs: [{ question: { vi: 'DoToRoadshow có lo toàn bộ thủ tục lưu hành và thiết kế khung xe không?', en: 'Are roadshow permits and vehicle wrap templates handled end-to-end?', ja: '走行許可と車両デザイン寸法はすべて任せられますか？', ko: '운행 허가와 차량 래핑 규격까지 모두 대행해 주시나요?' }, answer: { vi: 'Trọn gói 100%! Chúng tôi cung cấp bản vẽ kỹ thuật thân xe chuẩn từng milimet, in ấn thi công và xử lý đầy đủ lộ trình vận hành.', en: '100% turnkey—we supply exact millimeter vehicle templates, handle printing/wrapping, permits, and live coordination.', ja: '100%お任せください。車両設計図提供から印刷施工・許認可・運行管理まで一貫対応します。', ko: '100% 원스톱으로 차량 정밀 도면 제공, 출력·시공, 인허가 및 현장 관제를 일괄 책임집니다.' } }],
-  ctaHeadline: { vi: 'Đưa thương hiệu của bạn lăn bánh rực rỡ khắp đại lộ trung tâm', en: 'Roll out a show-stopping roadshow across the city’s best streets', ja: '都心のど真ん中を走る最強のロードショーを実現しよう', ko: '도시의 중심을 달리는 가장 화려한 로드쇼를 지금 시작하세요' },
-  ctaSubheadline: { vi: 'Tư vấn tuyến đường & dựng phối cảnh 3D xe mẫu miễn phí trong 24h.', en: 'Free route map & 3D wrap preview delivered in 24 hours.', ja: '走行マップ＆3D車両モックアップを24時間以内に無料作成。', ko: '24시간 내 무료 노선 제안 및 3D 차량 목업 제공.' },
-  footerTagline: { vi: 'Chuyên gia Roadshow xe buýt 2 tầng, xe mui trần & TukTuk quốc tế.', en: 'Turnkey double-decker bus, luxury convertible & Thailand TukTuk roadshows.', ja: '2階建てバス・オープンカー・タイトゥクトゥク専門ロードショー代理店。', ko: '2층 버스·오픈카 & 태국 툭툭 로드쇼 전문 미디어 에이전시.' },
-};
+});

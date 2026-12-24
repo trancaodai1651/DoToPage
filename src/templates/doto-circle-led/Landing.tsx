@@ -5,11 +5,13 @@ import {
 } from 'lucide-react';
 import type { Language } from '../../types';
 import type { LandingPageProps } from '../shared/types';
+import { TemplatePhoto } from '../shared/TemplatePhoto';
 import {
-  CIRCLE_CAMPAIGNS, CIRCLE_LABELS, CIRCLE_PROFILE, CIRCLE_PROJECTS, CIRCLE_SERVICES,
+  CIRCLE_BRIEF, CIRCLE_CAMPAIGNS, CIRCLE_LABELS, CIRCLE_PROFILE, CIRCLE_PROJECTS, CIRCLE_SERVICES,
 } from './content';
 
 const serviceIcons = [MonitorPlay, BusFront, CarFront, Globe2];
+const servicePhotos = ['intersection-led', 'double-decker', 'roadshow-convertible'] as const;
 const featureIcons = [Building2, Camera, Megaphone, Network];
 const contactLinks = [
   { icon: Phone, href: 'tel:+84765119321', label: '0765 119 321' },
@@ -29,7 +31,7 @@ function onSectionLink(event: MouseEvent<HTMLElement>) {
   section.scrollIntoView({ block: 'start' });
 }
 
-export function CircleMediaLanding({ template, lang, theme, customizer }: LandingPageProps) {
+export function CircleMediaLanding({ template, lang, theme, customizer, photoSources }: LandingPageProps) {
   const text = (value: Record<Language, string>) => value[lang];
   const brandOverride = customizer.brandNameOverride.trim();
   const brand = brandOverride || 'CIRCLE M';
@@ -84,16 +86,16 @@ export function CircleMediaLanding({ template, lang, theme, customizer }: Landin
           <p className="circle-hero-description">{text(template.heroSubheadline)}</p>
           <a className="circle-button" href="#circle-contact">{text(template.primaryCta)} <ArrowRight /></a>
         </div>
-        <div className="circle-hero-tiles">
-          {CIRCLE_SERVICES.slice(0, 3).map((service, index) => {
-            const Icon = serviceIcons[index];
-            return (
+        <div>
+          <div className="circle-hero-tiles">
+            {CIRCLE_SERVICES.slice(0, 3).map((service, index) => (
               <a className="circle-hero-tile" key={service.id} href={`#circle-service-${service.id}`}>
-                <div className="circle-tile-visual" aria-hidden="true"><Icon strokeWidth={1.45} /></div>
-                <div className="circle-tile-label">{text(service.title)} <ArrowDownRight /></div>
+                <TemplatePhoto photo={servicePhotos[index]} lang={lang} decorative className="circle-tile-photo" sources={photoSources} />
+                <div className="circle-tile-label">{text(service.title)} <ArrowDownRight aria-hidden="true" /></div>
               </a>
-            );
-          })}
+            ))}
+          </div>
+          <p className="circle-image-caption">{text(CIRCLE_LABELS.illustration)}</p>
         </div>
       </section>
 
@@ -200,6 +202,12 @@ export function CircleMediaLanding({ template, lang, theme, customizer }: Landin
             <h2 id="circle-contact-title">{text(template.ctaHeadline)}</h2>
             <p>{text(template.ctaSubheadline)}</p>
           </div>
+          <h3 className="circle-brief-title">{text(CIRCLE_LABELS.briefing)}</h3>
+          <ul className="circle-brief">
+            {CIRCLE_BRIEF.map(({ title, description }) => (
+              <li key={title.en}><strong>{text(title)}</strong><span>{text(description)}</span></li>
+            ))}
+          </ul>
           <div className="circle-contacts">
             {contactLinks.map(({ icon: Icon, label, href, external }) => (
               <a key={href} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>

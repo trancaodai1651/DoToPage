@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { localize as t } from '../../data/localized';
 import { TemplatePhoto } from './TemplatePhoto';
 import type { LandingPageProps, LinkField } from './types';
-import type { ShowcaseContent } from './showcaseTypes';
+import type { ShowcaseContent, ShowcaseItem, ShowcaseSection } from './showcaseTypes';
 import { resolveShowcaseLink } from './showcaseLinks';
 
 const copy = {
@@ -42,6 +42,11 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
   const hasLinks = Boolean(content.socials?.length || content.marketplaces?.length);
   const itemsId = '#focus-items';
   const contactId = hasLinks ? '#focus-links' : '#focus-steps';
+  const cta = content.primarySection === 'steps' && content.steps?.length
+    ? { href: '#focus-steps', label: content.stepsTitle?.[lang] ?? content.itemsTitle[lang] }
+    : content.primarySection === 'links' && hasLinks
+      ? { href: contactId, label: content.marketplaces?.length ? copy.stores[lang] : copy.socials[lang] }
+      : { href: itemsId, label: content.itemsTitle[lang] };
   const colors = {
     '--showcase-accent': accent,
     '--showcase-bg': theme.canvasBgCss,
@@ -63,14 +68,88 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
     );
   }
 
+  function itemFacts(item: ShowcaseItem) {
+    return item.facts?.length ? (
+      <dl className="focus-item-facts">
+        {item.facts.map(({ label, value }) => <div key={label.en}><dt>{label[lang]}</dt><dd>{value[lang]}</dd></div>)}
+      </dl>
+    ) : null;
+  }
+
+  function renderSection(section: ShowcaseSection) {
+    if (section === 'links') return hasLinks && (
+      <section className="focus-wrap focus-section" id="focus-links" tabIndex={-1} key="links">
+        <div className="focus-link-groups">
+          {content.marketplaces?.length ? (
+            <div className="focus-link-group"><h2>{copy.stores[lang]}</h2><div>{content.marketplaces.map(link)}</div></div>
+          ) : null}
+          {content.socials?.length ? (
+            <div className="focus-link-group"><h2>{copy.socials[lang]}</h2><div>{content.socials.map(link)}</div></div>
+          ) : null}
+        </div>
+        {!photoSources && templateModuleNeedsLinks(content, customizer.links) && <p className="focus-note">{copy.edit[lang]}</p>}
+      </section>
+    );
+
+    if (section === 'steps') return content.steps?.length ? (
+      <section className="focus-wrap focus-section focus-steps" id="focus-steps" tabIndex={-1} key="steps">
+        <h2>{content.stepsTitle?.[lang]}</h2>
+        <ol>
+          {content.steps.map((step) => (
+            <li key={step.title.en}><h3>{step.title[lang]}</h3><p>{step.description[lang]}</p></li>
+          ))}
+        </ol>
+      </section>
+    ) : null;
+
+    const display = content.itemsDisplay ?? 'cards';
+    const ItemList = display === 'timeline' ? 'ol' : 'div';
+    const Item = display === 'timeline' ? 'li' : 'article';
+    return (
+      <section className="focus-wrap focus-section" id="focus-items" tabIndex={-1} key="items">
+        <h2>{content.itemsTitle[lang]}</h2>
+        {content.affiliate && <p className="focus-disclosure">{copy.affiliate[lang]}</p>}
+        {content.note && <p className="focus-disclosure">{content.note[lang]}</p>}
+        {display === 'table' ? (
+          <table className="focus-table" aria-label={content.itemsTitle[lang]}>
+            <tbody>{content.items.map((item) => (
+              <tr key={item.title.en}>
+                <th scope="row">{item.title[lang]}<small>{item.meta[lang]}</small></th>
+                <td>{item.description[lang]}{itemFacts(item)}{item.links?.length ? <div className="focus-product-links">{item.links.map(link)}</div> : null}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : (
+          <ItemList className="focus-items" data-items-display={display}>
+            {content.items.map((item) => (
+              <Item key={item.title.en} className="focus-card">
+                {item.photo && <TemplatePhoto photo={item.photo} lang={lang} sources={photoSources} />}
+                <div className="focus-card-copy">
+                  <p className="focus-meta">{item.meta[lang]}</p>
+                  <h3>{item.title[lang]}</h3>
+                  {display === 'details' || (display === 'cards' && template.collection === 'portfolio') ? (
+                    <details><summary>{copy.caseDetails[lang]}</summary><p>{item.description[lang]}</p></details>
+                  ) : <p>{item.description[lang]}</p>}
+                  {itemFacts(item)}
+                  {item.links?.length ? <div className="focus-product-links">{item.links.map(link)}</div> : null}
+                </div>
+              </Item>
+            ))}
+          </ItemList>
+        )}
+      </section>
+    );
+  }
+
   return (
-    <article className="focus-page" data-focus-variant={content.variant} data-focus-style={style} style={colors} onClick={scrollToSection}>
+    <article className="focus-page" lang={lang} data-focus-variant={content.variant} data-focus-style={style} style={colors} onClick={scrollToSection}>
       <header className="focus-header" id="focus-top" tabIndex={-1}>
         <div className="focus-wrap focus-nav">
           <a href="#focus-top" className="focus-brand"><span aria-hidden="true" />{brand}</a>
           <nav aria-label={brand}>
             <a href={itemsId}>{content.itemsTitle[lang]}</a>
-            {hasLinks || content.steps?.length ? <a href={contactId}>{template.primaryCta[lang]}</a> : null}
+            {content.steps?.length ? <a href="#focus-steps">{content.stepsTitle?.[lang]}</a> : null}
+            {hasLinks && <a href={contactId}>{template.primaryCta[lang]}</a>}
           </nav>
         </div>
       </header>
@@ -82,8 +161,9 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
           {hasProfile && <p className="focus-profile-line">{template.heroHeadline[lang]}{handle ? ` · ${handle}` : ''}</p>}
           <p className="focus-intro-description">{description}</p>
           <div className="focus-actions">
-            <a href={itemsId} className="focus-primary">{content.itemsTitle[lang]} <ArrowDown aria-hidden="true" /></a>
-            {hasLinks && <a href={contactId} className="focus-secondary">{template.primaryCta[lang]} <ArrowRight aria-hidden="true" /></a>}
+            <a href={cta.href} className="focus-primary">{cta.label} <ArrowDown aria-hidden="true" /></a>
+            {cta.href !== itemsId ? <a href={itemsId} className="focus-secondary">{content.itemsTitle[lang]} <ArrowRight aria-hidden="true" /></a>
+              : hasLinks && <a href={contactId} className="focus-secondary">{template.primaryCta[lang]} <ArrowRight aria-hidden="true" /></a>}
           </div>
         </div>
         {cover && <TemplatePhoto photo={cover} lang={lang} className={portrait ? 'focus-portrait' : 'focus-cover'} sources={photoSources} />}
@@ -97,53 +177,12 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
         </dl>
       )}
 
-      {hasLinks && (
-        <section className="focus-wrap focus-section" id="focus-links" tabIndex={-1}>
-          <div className="focus-link-groups">
-            {content.marketplaces?.length ? (
-              <div className="focus-link-group"><h2>{copy.stores[lang]}</h2><div>{content.marketplaces.map(link)}</div></div>
-            ) : null}
-            {content.socials?.length ? (
-              <div className="focus-link-group"><h2>{copy.socials[lang]}</h2><div>{content.socials.map(link)}</div></div>
-            ) : null}
-          </div>
-          {!photoSources && templateModuleNeedsLinks(content, customizer.links) && <p className="focus-note">{copy.edit[lang]}</p>}
-        </section>
-      )}
-
-      <section className="focus-wrap focus-section" id="focus-items" tabIndex={-1}>
-        <h2>{content.itemsTitle[lang]}</h2>
-        {content.affiliate && <p className="focus-disclosure">{copy.affiliate[lang]}</p>}
-        <div className="focus-items">
-          {content.items.map((item) => (
-            <article key={item.title[lang]} className="focus-card">
-              {item.photo && <TemplatePhoto photo={item.photo} lang={lang} sources={photoSources} />}
-              <div className="focus-card-copy">
-                <p className="focus-meta">{item.meta[lang]}</p>
-                <h3>{item.title[lang]}</h3>
-                {template.collection === 'portfolio' ? (
-                  <details><summary>{copy.caseDetails[lang]}</summary><p>{item.description[lang]}</p></details>
-                ) : <p>{item.description[lang]}</p>}
-                {item.links?.length ? <div className="focus-product-links">{item.links.map(link)}</div> : null}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {content.steps?.length ? (
-        <section className="focus-wrap focus-section focus-steps" id="focus-steps" tabIndex={-1}>
-          <h2>{content.stepsTitle?.[lang]}</h2>
-          <ol>
-            {content.steps.map((step) => (
-              <li key={step.title[lang]}><h3>{step.title[lang]}</h3><p>{step.description[lang]}</p></li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
+      {(content.sectionOrder ?? ['links', 'items', 'steps']).map(renderSection)}
 
       <footer className="focus-wrap focus-footer">
-        <strong>{brand}</strong><span>{copy.demo[lang]}</span><a href="#focus-top">{copy.top[lang]}</a>
+        <strong>{brand}</strong><span>{copy.demo[lang]}</span>
+        {content.source && <a href={content.source.href} target="_blank" rel="noopener noreferrer">{content.source.label[lang]} <ArrowUpRight aria-hidden="true" /></a>}
+        <a href="#focus-top">{copy.top[lang]}</a>
       </footer>
     </article>
   );

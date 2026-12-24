@@ -94,7 +94,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: end;
   padding: clamp(11px, 2.1cqi, 25px);
   background: var(--circle-green);
   color: #fff !important;
@@ -102,22 +102,15 @@
   aspect-ratio: 1.56;
 }
 .circle-hero-tile:first-child { grid-column: 1 / -1; aspect-ratio: 1.74; }
-.circle-hero-tile:first-child::before, .circle-hero-tile:first-child::after {
+.circle-hero-tile::before {
   content: "";
   position: absolute;
+  inset: 0;
   z-index: -1;
-  width: 22%;
-  aspect-ratio: 1.12;
-  border: 1px solid #fff7;
-  border-radius: 14%;
-  right: 11%;
-  top: 23%;
+  background: linear-gradient(transparent 38%, #081d17ee);
 }
-.circle-hero-tile:first-child::after { right: 5%; top: 33%; }
-.circle-hero-tile:hover { background: color-mix(in srgb, var(--circle-green) 86%, #032319); }
-.circle-tile-visual { display: flex; align-items: center; flex: 1; min-height: 0; }
-.circle-tile-visual svg { width: clamp(34px, 7.5cqi, 92px); height: 84%; max-height: 82px; }
-.circle-hero-tile:first-child .circle-tile-visual svg { width: clamp(78px, 14cqi, 174px); max-height: 148px; }
+.circle-tile-photo { position: absolute; inset: 0; z-index: -2; background-repeat: no-repeat; }
+.circle-image-caption { margin-top: .6rem; font-size: .76rem; color: var(--circle-muted); }
 .circle-tile-label {
   display: flex;
   align-items: center;
@@ -129,6 +122,10 @@
   color: #f7ffd9;
 }
 .circle-hero-tile:first-child .circle-tile-label { font-size: clamp(1.2rem, 3.1cqi, 2.2rem); }
+.circle-brief-title { color: #f7ffd9; margin-bottom: .55rem; font-size: 1.05rem; }
+.circle-brief { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; list-style: none; padding: 0; margin: 0 0 20px; }
+.circle-brief li { padding: 12px; border: 1px solid #fff5; border-radius: 10px; }
+.circle-brief span { display: block; margin-top: .4rem; font-size: .85rem; color: #f0f9ef; }
 
 .circle-band { background: var(--circle-green); color: #fff; --circle-heading: #f7ffd9; }
 .circle-section { padding-block: clamp(36px, 6cqi, 85px); }
@@ -228,7 +225,6 @@
   .circle-hero h1 { font-size: clamp(2.6rem, 12.6cqi, 5.5rem); margin-bottom: 18px; }
   .circle-hero-intro { margin-bottom: 15px; }
   .circle-tile-visual svg { width: clamp(35px, 11cqi, 68px); }
-  .circle-hero-tile:first-child .circle-tile-visual svg { width: clamp(75px, 23cqi, 124px); }
   .circle-section-intro { grid-template-columns: 1fr; }
   .circle-campaign-grid { grid-template-columns: 1fr; }
 }
