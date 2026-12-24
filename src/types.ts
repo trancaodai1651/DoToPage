@@ -1,0 +1,214 @@
+export type Language = 'vi' | 'en' | 'ja' | 'ko';
+
+export type LocalizedText = Record<Language, string>;
+
+export type ThemeId =
+  | 'light-clean'
+  | 'dark-obsidian'
+  | 'paper-warm'
+  | 'soft-clay'
+  | 'brutalist-cream'
+  | 'cyber-grid'
+  | 'glass-aurora'
+  | 'mesh-sunset'
+  | 'ocean-depth'
+  | 'emerald-forest';
+
+export type DesignStyleId =
+  | 'all'
+  | 'minimal-editorial'
+  | 'bento-modern'
+  | 'neubrutalism'
+  | 'neumorphism'
+  | 'claymorphism'
+  | 'glassmorphism'
+  | 'luxury-serif'
+  | 'dark-futuristic'
+  | 'aurora-gradient'
+  | 'corporate-trust';
+
+export type TemplateDesignStyle = Exclude<DesignStyleId, 'all'>;
+
+export type IndustryId =
+  | 'all'
+  | 'dooh-media'
+  | 'saas-ai'
+  | 'fintech'
+  | 'ecommerce'
+  | 'healthcare'
+  | 'real-estate'
+  | 'education'
+  | 'restaurant'
+  | 'travel'
+  | 'agency'
+  | 'fitness'
+  | 'legal-enterprise'
+  | 'automotive'
+  | 'logistics'
+  | 'greentech'
+  | 'gaming'
+  | 'petcare'
+  | 'events'
+  | 'cybersecurity'
+  | 'beauty-spa'
+  | 'media-creator';
+
+export type TemplateIndustry = Exclude<IndustryId, 'all'>;
+
+export type LayoutVariant =
+  | 'glass-spatial'
+  | 'glass-fintech'
+  | 'saas-bento'
+  | 'ecommerce-editorial'
+  | 'healthcare-clinic'
+  | 'real-estate-luxury'
+  | 'edtech-academy'
+  | 'restaurant-artisan'
+  | 'travel-horizon'
+  | 'agency-studio'
+  | 'fitness-kinetic'
+  | 'legal-corporate'
+  | 'ev-showcase'
+  | 'event-ticket'
+  | 'media-audio'
+  | 'dooh-media';
+
+export type DeviceViewport = 'desktop' | 'tablet' | 'mobile';
+
+export interface DesignStyleMeta {
+  id: DesignStyleId;
+  label: LocalizedText;
+  shortDesc: LocalizedText;
+  accent: string;
+  previewBadge: string;
+}
+
+export interface ThemeConfig {
+  id: ThemeId;
+  name: LocalizedText;
+  description: LocalizedText;
+  isDark: boolean;
+  isGlass: boolean;
+  swatch: string;
+  shellBgClass: string;
+  surfaceClass: string;
+  surfaceElevatedClass: string;
+  borderClass: string;
+  textPrimaryClass: string;
+  textSecondaryClass: string;
+  textMutedClass: string;
+  accentGradient: string;
+  badgeClass: string;
+  buttonPrimaryClass: string;
+  buttonSecondaryClass: string;
+  canvasBgCss: string;
+  exportBgStyle: string;
+  exportSurfaceStyle: string;
+  exportTextColor: string;
+  exportMutedColor: string;
+  exportBorderColor: string;
+}
+
+export interface IndustryMeta {
+  id: IndustryId;
+  label: LocalizedText;
+  icon: string;
+  accent: string;
+}
+
+export interface TemplateMetric {
+  value: string;
+  label: LocalizedText;
+}
+
+export interface TemplateFeature {
+  icon: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  tag?: LocalizedText;
+}
+
+export interface TemplateShowcaseItem {
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  meta: string;
+  badge?: LocalizedText;
+  accentFrom: string;
+  accentTo: string;
+}
+
+export interface TemplatePricingPlan {
+  name: LocalizedText;
+  monthlyPrice: string;
+  yearlyPrice: string;
+  description: LocalizedText;
+  features: LocalizedText[];
+  highlighted?: boolean;
+  cta: LocalizedText;
+}
+
+export interface TemplateTestimonial {
+  quote: LocalizedText;
+  author: string;
+  role: LocalizedText;
+  rating: number;
+}
+
+export interface TemplateFaq {
+  question: LocalizedText;
+  answer: LocalizedText;
+}
+
+export interface StudioTemplate {
+  id: string;
+  slug: string;
+  brandName: string;
+  industry: TemplateIndustry;
+  designStyle: TemplateDesignStyle;
+  layout: LayoutVariant;
+  defaultTheme: ThemeId;
+  isFeatured?: boolean;
+  accentHex: string;
+  secondaryHex: string;
+  accentGradient: string;
+  tags: string[];
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  badge: LocalizedText;
+  heroHeadline: LocalizedText;
+  heroSubheadline: LocalizedText;
+  primaryCta: LocalizedText;
+  secondaryCta: LocalizedText;
+  navItems: LocalizedText[];
+  metrics: TemplateMetric[];
+  featuresTitle: LocalizedText;
+  featuresSubtitle: LocalizedText;
+  features: TemplateFeature[];
+  showcaseTitle: LocalizedText;
+  showcaseSubtitle: LocalizedText;
+  showcaseItems: TemplateShowcaseItem[];
+  pricingTitle: LocalizedText;
+  pricingSubtitle: LocalizedText;
+  plans: TemplatePricingPlan[];
+  testimonials: TemplateTestimonial[];
+  faqs: TemplateFaq[];
+  ctaHeadline: LocalizedText;
+  ctaSubheadline: LocalizedText;
+  footerTagline: LocalizedText;
+}
+
+export interface CustomizerState {
+  brandNameOverride: string;
+  accentOverride: string;
+  styleOverride: TemplateDesignStyle | null;
+  glassBlurPx: number;
+  glassOpacity: number;
+}
+
+export interface RuntimeInfo {
+  isTauri: boolean;
+  os: string;
+  arch: string;
+  appVersion: string;
+  exportsDir: string;
+}

@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* =========================================================
+   10 Multi-Background ("Đa nền") Shell Surfaces
+   ========================================================= */
+.theme-bg-light-clean {
+  background:
+    radial-gradient(circle at 90% 6%, rgba(99, 102, 241, 0.06), transparent 34%),
+    radial-gradient(circle at 8% 82%, rgba(14, 165, 233, 0.06), transparent 36%),
+    linear-gradient(180deg, #ffffff 0%, #f3f6fb 100%);
+  background-attachment: fixed;
+}
+
+.theme-bg-dark-obsidian {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.1), transparent 38%),
+    #09090b;
+  background-attachment: fixed;
+}
+
+.theme-bg-paper-warm {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(217, 119, 6, 0.08), transparent 38%),
+    radial-gradient(circle at 15% 85%, rgba(168, 162, 158, 0.14), transparent 40%),
+    linear-gradient(180deg, #faf6ee 0%, #f1e9dc 100%);
+  background-attachment: fixed;
+}
+
+.theme-bg-soft-clay {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(147, 197, 253, 0.35), transparent 44%),
+    radial-gradient(circle at 84% 82%, rgba(196, 181, 253, 0.35), transparent 44%),
+    #eaf0f7;
+  background-attachment: fixed;
+}
+
+.theme-bg-brutalist-cream {
+  background-color: #fff9eb;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-attachment: fixed;
+}
+
+.theme-bg-cyber-grid {
+  background-color: #020617;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.18), transparent 48%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+  background-attachment: fixed;
+}
+
+.theme-bg-glass-aurora {
+  background:
+    radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.34), transparent 36%),
+    radial-gradient(circle at 86% 12%, rgba(192, 132, 252, 0.36), transparent 38%),
+    radial-gradient(circle at 60% 82%, rgba(99, 102, 241, 0.32), transparent 44%),
+    linear-gradient(135deg, #090d21 0%, #141033 50%, #0a1b2e 100%);
+  background-attachment: fixed;
+}
+
+.theme-bg-mesh-sunset {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(251, 113, 133, 0.32), transparent 42%),
+    radial-gradient(circle at 85% 22%, rgba(251, 191, 36, 0.34), transparent 40%),
+    radial-gradient(circle at 46% 88%, rgba(244, 114, 182, 0.24), transparent 45%),
+    linear-gradient(135deg, #fff1f2 0%, #fff7ed 50%, #fef3c7 100%);
+  background-attachment: fixed;
+}
+
+.theme-bg-ocean-depth {
+  background:
+    radial-gradient(circle at 16% 22%, rgba(20, 184, 166, 0.32), transparent 40%),
+    radial-gradient(circle at 84% 76%, rgba(14, 165, 233, 0.32), transparent 42%),
+    linear-gradient(145deg, #031926 0%, #052c3e 52%, #042029 100%);
+  background-attachment: fixed;
+}
+
+.theme-bg-emerald-forest {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.3), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(52, 211, 153, 0.2), transparent 44%),
+    linear-gradient(150deg, #021a14 0%, #042d24 55%, #05231c 100%);
+  background-attachment: fixed;
+}
+
+/* =========================================================
+   Authentic Multi-Style UI/UX Surface Classes
+   ========================================================= */
+.glass-specular {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-specular::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(255, 255, 255, 0) 65%
+  );
+  pointer-events: none;
+}
+
+/* Neubrutalism */
+.style-neubrutalism-light {
+  background: #ffffff;
+  border: 2.5px solid #020617;
+  box-shadow: 5px 5px 0px #020617;
+  border-radius: 14px;
+}
+
+.style-neubrutalism-dark {
+  background: #18181b;
+  border: 2.5px solid #f8fafc;
+  box-shadow: 5px 5px 0px #f8fafc;
+  border-radius: 14px;
+}
+
+/* Neumorphism (Soft UI) */
+.style-neumorphism-light {
+  background: #edf2f8;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    9px 9px 18px rgba(148, 163, 184, 0.38),
+    -9px -9px 18px rgba(255, 255, 255, 0.94);
+  border-radius: 26px;
+}
+
+.style-neumorphism-dark {
+  background: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    8px 8px 18px rgba(0, 0, 0, 0.58),
+    -6px -6px 14px rgba(255, 255, 255, 0.045);
+  border-radius: 26px;
+}
+
+/* Claymorphism 3D */
+.style-claymorphism-light {
+  background: linear-gradient(145deg, #ffffff 0%, #eef4ff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    12px 16px 32px rgba(59, 130, 246, 0.14),
+    inset -6px -6px 14px rgba(99, 102, 241, 0.12),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+}
+
+.style-claymorphism-dark {
+  background: linear-gradient(145deg, #1f2740 0%, #151a2e 100%);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    12px 16px 32px rgba(0, 0, 0, 0.45),
+    inset -6px -6px 14px rgba(0, 0, 0, 0.35),
+    inset 6px 6px 14px rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+}
+
+/* Luxury Editorial Serif */
+.style-luxury-light {
+  background: #fffdf9;
+  border: 1px solid rgba(120, 113, 108, 0.28);
+  box-shadow: 0 2px 14px rgba(28, 25, 23, 0.04);
+  border-radius: 10px;
+}
+
+.style-luxury-dark {
+  background: rgba(24, 22, 20, 0.88);
+  border: 1px solid rgba(217, 179, 120, 0.28);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+/* Dark Cyber Futuristic */
+.style-cyber-surface {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(9, 13, 26, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.35);
+  border-radius: 18px;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -16px, 0) scale(1.04);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 14px, 0) scale(1.05);
+  }
+}
+
+.animate-orb-slow {
+  animation: floatSlow 11s ease-in-out infinite;
+}
+
+.animate-orb-reverse {
+  animation: floatReverse 14s ease-in-out infinite;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+/* Hide scrollbars cleanly for horizontal touch chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle thin scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* =========================================================
+   DoToPage Custom Cursor, Hover Glare, Shimmer & Click FX
+   ========================================================= */
+@media (pointer: fine) and (hover: hover) {
+  html.doto-cursor-active,
+  html.doto-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@keyframes dotoRingBurst {
+  0% {
+    width: 12px;
+    height: 12px;
+    opacity: 0.95;
+  }
+  100% {
+    width: 68px;
+    height: 68px;
+    opacity: 0;
+  }
+}
+
+@keyframes dotoSparkFly {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(0px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(-34px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.doto-click-ring {
+  border-style: solid;
+  animation: dotoRingBurst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.doto-click-spark {
+  width: 5px;
+  height: 5px;
+  animation: dotoSparkFly 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Interactive 3D Hover Spotlight Card */
+.doto-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+.doto-tilt-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.2),
+    transparent 60%
+  );
+  transition: opacity 220ms ease;
+  z-index: 25;
+}
+
+.doto-tilt-card:hover::after {
+  opacity: 1;
+}
+
+/* Shimmering Hover Sweep + Tactile Click Stamp on Buttons */
+.doto-btn-fx {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease, box-shadow 180ms ease;
+}
+
+.doto-btn-fx::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.doto-btn-fx:hover::before {
+  left: 145%;
+}
+
+.doto-btn-fx:active {
+  transform: scale(0.95) !important;
+}
