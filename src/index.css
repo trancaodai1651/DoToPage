@@ -72,15 +72,6 @@
   background-attachment: fixed;
 }
 
-.theme-bg-glass-aurora {
-  background:
-    radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.34), transparent 36%),
-    radial-gradient(circle at 86% 12%, rgba(192, 132, 252, 0.36), transparent 38%),
-    radial-gradient(circle at 60% 82%, rgba(99, 102, 241, 0.32), transparent 44%),
-    linear-gradient(135deg, #090d21 0%, #141033 50%, #0a1b2e 100%);
-  background-attachment: fixed;
-}
-
 .theme-bg-mesh-sunset {
   background:
     radial-gradient(circle at 14% 16%, rgba(251, 113, 133, 0.32), transparent 42%),
@@ -109,12 +100,12 @@
 /* =========================================================
    Authentic Multi-Style UI/UX Surface Classes
    ========================================================= */
-.glass-specular {
+.surface-highlight {
   position: relative;
   overflow: hidden;
 }
 
-.glass-specular::before {
+.surface-highlight::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -268,49 +259,25 @@
   background: rgba(148, 163, 184, 0.55);
 }
 
-/* =========================================================
-   DoToPage Custom Cursor, Hover Glare, Shimmer & Click FX
-   ========================================================= */
-@media (pointer: fine) and (hover: hover) {
-  html.doto-cursor-active,
-  html.doto-cursor-active * {
-    cursor: none !important;
-  }
-}
-
-@keyframes dotoRingBurst {
-  0% {
-    width: 12px;
-    height: 12px;
-    opacity: 0.95;
-  }
-  100% {
-    width: 68px;
-    height: 68px;
-    opacity: 0;
-  }
-}
-
-@keyframes dotoSparkFly {
-  0% {
-    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(0px) scale(1);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(-34px) scale(0.2);
-    opacity: 0;
+/* Optional click feedback */
+@media (any-pointer: coarse) and (not (any-pointer: fine)), (prefers-reduced-motion: reduce) {
+  .doto-click-toggle {
+    display: none;
   }
 }
 
 .doto-click-ring {
-  border-style: solid;
-  animation: dotoRingBurst 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid;
+  border-radius: 50%;
+  animation: doto-ring 320ms ease-out both;
 }
 
-.doto-click-spark {
-  width: 5px;
-  height: 5px;
-  animation: dotoSparkFly 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes doto-ring {
+  from { transform: translate(-50%, -50%) scale(0.35); opacity: 0.8; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
 }
 
 /* Interactive 3D Hover Spotlight Card */
@@ -371,4 +338,43 @@
 
 .doto-btn-fx:active {
   transform: scale(0.95) !important;
+}
+
+/* Catalog covers and industry landing layouts */
+.template-photo {
+  aspect-ratio: 3 / 2;
+  background-color: #dfe7da;
+  background-repeat: no-repeat;
+  background-size: 200% 200%;
+}
+.template-photo.absolute { aspect-ratio: auto; }
+.catalog-hero {
+  background-image: radial-gradient(ellipse at 0 100%, #284e32, transparent 56%);
+}
+.order-dialog { width: min(calc(100% - 2rem), 34rem); }
+.order-dialog::backdrop { background: rgb(8 18 15 / 72%); }
+.landing-intro-photo {
+  display: grid;
+  gap: 1.35rem;
+  align-items: center;
+  text-align: left;
+}
+.landing-intro-photo .landing-intro-copy > div:last-child { justify-content: flex-start; }
+.landing-cover { width: 100%; border-radius: 1.3rem; overflow: hidden; }
+.landing-spec-surface { border-top: 3px solid currentColor; }
+.landing-editorial-surface { box-shadow: none; }
+[data-landing-style] { container-type: inline-size; }
+[data-landing-style="industrial-spec"] .landing-cover { border-radius: 3px; }
+[data-landing-style="service-local"] .landing-intro-copy > h1 { max-width: 20ch; }
+[data-landing-style="service-local"] .landing-cover { outline: 1px solid #43766845; }
+[data-landing-style="product-catalog"] .landing-cover { border-radius: .5rem; }
+[data-landing-style="community-impact"] .landing-cover { border-radius: 1.5rem 1.5rem 1.5rem .3rem; }
+[data-landing-style="studio-portfolio"] .landing-cover { border-radius: .2rem; }
+[data-landing-style="hospitality-editorial"] .landing-cover { border-radius: 6rem .6rem .6rem .6rem; }
+[data-landing-style="cinematic"] .landing-cover { border-radius: .45rem; }
+@container (min-width: 730px) {
+  .landing-intro-photo { grid-template-columns: 1fr 1.04fr; gap: clamp(1.5rem, 4cqi, 3.8rem); }
+  [data-landing-style="studio-portfolio"] .landing-intro-photo { grid-template-columns: .85fr 1.25fr; }
+  [data-landing-style="product-catalog"] .landing-cover { grid-column: 1; grid-row: 1; }
+  [data-landing-style="cinematic"] .landing-intro-photo { grid-template-columns: 1fr 1.25fr; }
 }

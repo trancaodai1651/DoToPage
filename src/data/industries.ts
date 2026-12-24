@@ -1,9 +1,10 @@
 import type { IndustryMeta } from '../types';
+import { localize as t } from './localized';
 
 export const INDUSTRIES: IndustryMeta[] = [
   {
     id: 'all',
-    label: { vi: 'Tất cả (21 ngành)', en: 'All (21 Industries)', ja: '全21業種', ko: '전체 (21개 업종)' },
+    label: { vi: 'Tất cả ngành', en: 'All industries', ja: '全業種', ko: '전체 업종' },
     icon: 'LayoutGrid',
     accent: '#4f46e5',
   },
@@ -133,6 +134,14 @@ export const INDUSTRIES: IndustryMeta[] = [
     icon: 'Headphones',
     accent: '#8b5cf6',
   },
+  { id: 'hotel-resort', label: t('Khách sạn & nghỉ dưỡng', 'Hotels & Resorts', 'ホテル・リゾート', '호텔·리조트'), icon: 'Hotel', accent: '#956039' },
+  { id: 'interior-design', label: t('Kiến trúc & nội thất', 'Architecture & Interiors', '建築・インテリア', '건축·인테리어'), icon: 'Armchair', accent: '#79543d' },
+  { id: 'wedding', label: t('Cưới hỏi', 'Weddings', 'ウェディング', '웨딩'), icon: 'Heart', accent: '#be5570' },
+  { id: 'dental', label: t('Nha khoa', 'Dental Clinics', '歯科', '치과'), icon: 'HeartPulse', accent: '#087c72' },
+  { id: 'auto-service', label: t('Bảo dưỡng ô tô', 'Auto Service', '自動車整備', '자동차 정비'), icon: 'Wrench', accent: '#b45309' },
+  { id: 'manufacturing', label: t('Sản xuất & gia công', 'Manufacturing', '製造・加工', '제조·가공'), icon: 'Factory', accent: '#254e83' },
+  { id: 'nonprofit', label: t('Phi lợi nhuận', 'Nonprofit', '非営利団体', '비영리 단체'), icon: 'HandHeart', accent: '#166534' },
+  { id: 'cafe-bakery', label: t('Cà phê & bánh', 'Cafés & Bakeries', 'カフェ・ベーカリー', '카페·베이커리'), icon: 'Coffee', accent: '#a65026' },
 ];
 
 export const INDUSTRY_MAP = Object.fromEntries(

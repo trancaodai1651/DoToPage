@@ -41,16 +41,16 @@ import {
   Zap,
 } from 'lucide-react';
 import type {
-  CustomizerState,
-  DeviceViewport,
-  Language,
-  StudioTemplate,
   TemplateDesignStyle,
   ThemeConfig,
 } from '../../types';
 import { UI_TEXT } from '../../data/i18n';
+import { localize } from '../../data/localized';
 import { DESIGN_STYLE_MAP } from '../../data/designStyles';
-import { HeroVisualShowcase } from './GlassmorphismShowcase';
+import { HeroVisualShowcase } from './HeroVisualShowcase';
+import { TemplatePhoto } from './TemplatePhoto';
+import { hasSubscriptionPricing } from './pricing';
+import type { LandingPageProps, LandingTemplateModule } from './types';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
   Activity,
@@ -90,8 +90,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; style?:
 
 export function getStyleTokens(
   style: TemplateDesignStyle,
-  theme: ThemeConfig,
-  customizer: CustomizerState
+  theme: ThemeConfig
 ): {
   surfaceClass: string;
   surfaceInlineStyle: React.CSSProperties;
@@ -131,25 +130,6 @@ export function getStyleTokens(
         isSerif: false,
         isMonoBadge: false,
       };
-    case 'glassmorphism':
-      return {
-        surfaceClass: 'glass-specular rounded-3xl',
-        surfaceInlineStyle: {
-          background: theme.isDark
-            ? `rgba(255, 255, 255, ${(customizer.glassOpacity / 100).toFixed(2)})`
-            : `rgba(255, 255, 255, ${Math.min(0.86, (customizer.glassOpacity + 52) / 100).toFixed(2)})`,
-          backdropFilter: `blur(${customizer.glassBlurPx}px)`,
-          WebkitBackdropFilter: `blur(${customizer.glassBlurPx}px)`,
-          border: `1px solid ${theme.exportBorderColor}`,
-          boxShadow: theme.isDark
-            ? '0 12px 36px rgba(0, 0, 0, 0.28)'
-            : '0 10px 30px rgba(15, 23, 42, 0.08)',
-        },
-        buttonExtraClass: 'rounded-2xl shadow-xl',
-        radiusClass: 'rounded-3xl',
-        isSerif: false,
-        isMonoBadge: false,
-      };
     case 'luxury-serif':
       return {
         surfaceClass: theme.isDark ? 'style-luxury-dark' : 'style-luxury-light',
@@ -179,7 +159,7 @@ export function getStyleTokens(
       };
     case 'aurora-gradient':
       return {
-        surfaceClass: `glass-specular ${theme.surfaceClass} rounded-3xl`,
+        surfaceClass: `surface-highlight ${theme.surfaceClass} rounded-3xl`,
         surfaceInlineStyle: {},
         buttonExtraClass: 'rounded-full shadow-lg',
         radiusClass: 'rounded-3xl',
@@ -192,6 +172,37 @@ export function getStyleTokens(
         surfaceInlineStyle: {},
         buttonExtraClass: 'rounded-lg shadow-sm',
         radiusClass: 'rounded-xl',
+        isSerif: false,
+        isMonoBadge: false,
+      };
+    case 'industrial-spec':
+      return {
+        surfaceClass: theme.surfaceClass + ' landing-spec-surface rounded-sm',
+        surfaceInlineStyle: {},
+        buttonExtraClass: 'rounded-sm font-mono-code',
+        radiusClass: 'rounded-sm',
+        isSerif: false,
+        isMonoBadge: true,
+      };
+    case 'studio-portfolio':
+    case 'hospitality-editorial':
+      return {
+        surfaceClass: theme.surfaceClass + ' landing-editorial-surface rounded-lg',
+        surfaceInlineStyle: {},
+        buttonExtraClass: 'rounded-md',
+        radiusClass: 'rounded-lg',
+        isSerif: true,
+        isMonoBadge: false,
+      };
+    case 'service-local':
+    case 'community-impact':
+    case 'product-catalog':
+    case 'cinematic':
+      return {
+        surfaceClass: theme.surfaceClass + ' rounded-2xl',
+        surfaceInlineStyle: {},
+        buttonExtraClass: style === 'service-local' ? 'rounded-xl' : 'rounded-full',
+        radiusClass: 'rounded-2xl',
         isSerif: false,
         isMonoBadge: false,
       };
@@ -208,20 +219,21 @@ export function getStyleTokens(
   }
 }
 
-interface LandingPageRendererProps {
-  template: StudioTemplate;
-  lang: Language;
-  theme: ThemeConfig;
-  customizer: CustomizerState;
-  viewport?: DeviceViewport;
-}
+type LandingPageRendererProps = LandingPageProps & Pick<LandingTemplateModule, 'page' | 'HeroVisual'>;
+const demoLabel = localize('Nội dung và số liệu minh họa', 'Illustrative demo content and figures', '見本の内容・数値です', '예시 콘텐츠 및 수치입니다');
 
-export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
+export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({ page, HeroVisual, ...props }) =>
+  page
+    ? <page.Component {...props} />
+    : <StandardLandingPage {...props} HeroVisual={HeroVisual} />;
+
+const StandardLandingPage: React.FC<LandingPageProps & Pick<LandingTemplateModule, 'HeroVisual'>> = ({
   template,
   lang,
   theme,
   customizer,
   viewport = 'desktop',
+  HeroVisual = HeroVisualShowcase,
 }) => {
   const [billing, setBilling] = useState<'monthly' | 'yearly'>('yearly');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -231,11 +243,16 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
   const brand = customizer.brandNameOverride.trim() || template.brandName;
   const accent = customizer.accentOverride || template.accentHex;
   const activeStyle: TemplateDesignStyle = customizer.styleOverride || template.designStyle;
-  const tokens = getStyleTokens(activeStyle, theme, customizer);
+  const tokens = getStyleTokens(activeStyle, theme);
+
+  const subscriptions = hasSubscriptionPricing(template);
+  const showHeroVisual =
+    !template.photo || HeroVisual !== HeroVisualShowcase ||
+    template.layout === 'dooh-media' || template.layout === 'healthcare-clinic';
 
   const isMobile = viewport === 'mobile';
   const isTablet = viewport === 'tablet';
-  const showAmbientOrbs = activeStyle === 'glassmorphism' || activeStyle === 'aurora-gradient';
+  const showAmbientOrbs = activeStyle === 'aurora-gradient';
 
   // Responsive grids that obey BOTH explicit preview viewport AND physical screen size
   const metricsGridCls = isMobile
@@ -268,6 +285,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
 
   return (
     <div
+      data-landing-style={activeStyle}
       className={`relative min-h-full overflow-x-hidden ${theme.textPrimaryClass}`}
       style={{
         background:
@@ -279,7 +297,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
         backgroundSize: activeStyle === 'neubrutalism' ? '20px 20px' : undefined,
       }}
     >
-      {/* Ambient Orbs only for Glassmorphism or Aurora styles */}
+      {/* Ambient Orbs for the Aurora style */}
       {showAmbientOrbs && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <div
@@ -402,15 +420,14 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
 
         {/* Hero Section */}
         <section className={`${isMobile ? 'pt-9 pb-8' : 'pt-12 pb-10 sm:pt-18'} text-center`}>
+          <div className={template.photo ? 'landing-intro landing-intro-photo' : 'landing-intro'}>
+          <div className="landing-intro-copy">
           <div
-            style={activeStyle === 'glassmorphism' ? tokens.surfaceInlineStyle : undefined}
             className={`inline-flex items-center gap-2 px-3.5 py-1.5 text-[10px] font-bold tracking-wider uppercase sm:text-[11px] ${
               tokens.isMonoBadge ? 'font-mono-code' : ''
             } ${
               activeStyle === 'neubrutalism'
                 ? 'rounded-lg border-2 border-slate-950 bg-amber-300 text-slate-950 shadow-[3px_3px_0_#020617]'
-                : activeStyle === 'glassmorphism'
-                ? 'rounded-full'
                 : `rounded-full ${theme.badgeClass}`
             }`}
           >
@@ -447,7 +464,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
             }`}
           >
             <a
-              href="#lp-sec-2"
+              href={subscriptions ? "#lp-sec-2" : "#lp-cta"}
               className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:brightness-105 ${
                 isMobile ? 'w-full' : ''
               } ${tokens.buttonExtraClass}`}
@@ -463,14 +480,11 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
             </a>
             <a
               href="#lp-sec-1"
-              style={activeStyle === 'glassmorphism' ? tokens.surfaceInlineStyle : undefined}
               className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${
                 isMobile ? 'w-full' : ''
               } ${
                 activeStyle === 'neubrutalism'
                   ? 'rounded-xl border-2 border-slate-950 bg-white text-slate-950 shadow-[4px_4px_0_#020617]'
-                  : activeStyle === 'glassmorphism'
-                  ? 'rounded-2xl'
                   : `${tokens.buttonExtraClass} ${theme.buttonSecondaryClass}`
               }`}
             >
@@ -478,8 +492,13 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
             </a>
           </div>
 
+          </div>
+          {template.photo && <TemplatePhoto photo={template.photo} lang={lang} className="landing-cover" />}
+          </div>
+          <p className={`mt-4 text-xs ${theme.textMutedClass}`}>{demoLabel[lang]}</p>
+
           {/* Interactive Hero Visual Showcase */}
-          <HeroVisualShowcase
+          {showHeroVisual && <HeroVisual
             template={template}
             lang={lang}
             theme={theme}
@@ -488,10 +507,10 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
             accentColor={accent}
             surfaceClass={tokens.surfaceClass}
             surfaceInlineStyle={tokens.surfaceInlineStyle}
-          />
+          />}
 
           {/* Metrics Strip */}
-          <div className={`mt-10 grid ${metricsGridCls}`}>
+          {template.metrics.length > 0 && <div className={`mt-10 grid ${metricsGridCls}`}>
             {template.metrics.map((metric, idx) => (
               <div
                 key={idx}
@@ -512,6 +531,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
               </div>
             ))}
           </div>
+          }
         </section>
 
         {/* Features Section */}
@@ -603,7 +623,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     {item.badge && (
-                      <span className="rounded-full bg-black/25 px-3 py-1 text-[10px] font-bold backdrop-blur-md">
+                      <span className="rounded-full bg-black/25 px-3 py-1 text-[10px] font-bold">
                         {item.badge[lang]}
                       </span>
                     )}
@@ -638,7 +658,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
               {template.pricingSubtitle[lang]}
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-1 rounded-2xl border border-current/15 bg-current/[0.05] p-1">
+            {subscriptions && <div className="mt-5 inline-flex items-center gap-1 rounded-2xl border border-current/15 bg-current/[0.05] p-1">
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
@@ -658,11 +678,8 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
                 style={billing === 'yearly' ? { background: accent } : undefined}
               >
                 {ui.yearly}
-                <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px]">
-                  {ui.savePercent}
-                </span>
               </button>
-            </div>
+            </div>}
           </div>
 
           <div className={`mt-8 grid ${pricingGridCls}`}>
@@ -690,10 +707,10 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
                     )}
                   </div>
                   <div
-                    className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"
+                    className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl"
                     style={{ color: accent }}
                   >
-                    {billing === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice}
+                    {subscriptions && billing === 'yearly' ? plan.yearlyPrice : plan.monthlyPrice}
                   </div>
                   <p className={`mt-2 text-xs sm:text-sm ${theme.textMutedClass}`}>
                     {plan.description[lang]}
@@ -733,7 +750,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
         </section>
 
         {/* Testimonials */}
-        <section className={isMobile ? 'py-8' : 'py-12'}>
+        {template.testimonials.length > 0 && <section className={isMobile ? 'py-8' : 'py-12'}>
           <h2 className="text-center text-xl font-extrabold tracking-tight sm:text-3xl">
             {ui.testimonialsTitle}
           </h2>
@@ -769,7 +786,7 @@ export const LandingPageRenderer: React.FC<LandingPageRendererProps> = ({
               </blockquote>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Interactive FAQ */}
         <section id="lp-sec-3" className={isMobile ? 'py-8' : 'py-12'}>

@@ -16,7 +16,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '선명한 가독성과 깔끔한 기본 모던 라이트 테마',
     },
     isDark: false,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%)',
     shellBgClass: 'theme-bg-light-clean text-slate-900',
     surfaceClass: 'bg-white border border-slate-200/90 shadow-sm',
@@ -55,7 +54,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '세련된 발광 포인트가 돋보이는 딥 다크 테마',
     },
     isDark: true,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #09090b 0%, #18181b 55%, #4f46e5 100%)',
     shellBgClass: 'theme-bg-dark-obsidian text-zinc-100',
     surfaceClass: 'bg-zinc-900/90 border border-zinc-800 shadow-lg shadow-black/30',
@@ -96,7 +94,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '럭셔리·건축·다이닝에 어울리는 따뜻한 크림 페이퍼 톤',
     },
     isDark: false,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #fbf8f1 0%, #f3ead8 55%, #d6c3a5 100%)',
     shellBgClass: 'theme-bg-paper-warm text-stone-900',
     surfaceClass: 'bg-[#fffdf9] border border-stone-300/75 shadow-sm',
@@ -134,7 +131,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '뉴모피즘·클레이 3D에 최적화된 부드러운 파스텔 배경',
     },
     isDark: false,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #e8eef7 0%, #dbeafe 50%, #ede9fe 100%)',
     shellBgClass: 'theme-bg-soft-clay text-slate-900',
     surfaceClass:
@@ -175,7 +171,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '도트 그리드와 선명한 잉크 대비의 네오브루탈리즘 배경',
     },
     isDark: false,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fb923c 100%)',
     shellBgClass: 'theme-bg-brutalist-cream text-slate-950',
     surfaceClass: 'bg-white border-2 border-slate-950 shadow-[4px_4px_0px_#020617]',
@@ -216,10 +211,9 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '정밀한 엔지니어링 그리드 미드나잇 테마',
     },
     isDark: true,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #020617 0%, #0f172a 50%, #0284c7 100%)',
     shellBgClass: 'theme-bg-cyber-grid text-slate-100',
-    surfaceClass: 'bg-slate-900/85 backdrop-blur-md border border-sky-500/20 shadow-lg',
+    surfaceClass: 'bg-slate-900/85  border border-sky-500/20 shadow-lg',
     surfaceElevatedClass:
       'bg-slate-900/95 border border-sky-400/35 shadow-xl shadow-sky-950/50',
     borderClass: 'border-sky-500/20',
@@ -242,48 +236,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
     exportMutedColor: '#94a3b8',
     exportBorderColor: 'rgba(56,189,248,0.24)',
   },
-  'glass-aurora': {
-    id: 'glass-aurora',
-    name: {
-      vi: 'Kính Mờ Aurora',
-      en: 'Glassmorphism Aurora',
-      ja: 'グラスオーロラ',
-      ko: '글래스 오로라',
-    },
-    description: {
-      vi: 'Phong cách Glassmorphism kính mờ nổi khối trên nền cực quang chuyển sắc',
-      en: 'Frosted translucent glass surfaces floating above vibrant aurora mesh orbs',
-      ja: '鮮やかなオーロラメッシュ上に浮かぶすりガラススタイル',
-      ko: '오로라 메쉬 배경 위에 떠 있는 반투명 글래스모피즘',
-    },
-    isDark: true,
-    isGlass: true,
-    swatch: 'linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #06b6d4 100%)',
-    shellBgClass: 'theme-bg-glass-aurora text-white',
-    surfaceClass:
-      'bg-white/[0.09] backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.28)]',
-    surfaceElevatedClass:
-      'bg-white/[0.14] backdrop-blur-2xl border border-white/25 shadow-[0_12px_40px_rgba(15,23,42,0.4)]',
-    borderClass: 'border-white/20',
-    textPrimaryClass: 'text-white',
-    textSecondaryClass: 'text-indigo-100/90',
-    textMutedClass: 'text-indigo-200/70',
-    accentGradient: 'from-cyan-400 via-indigo-400 to-fuchsia-400',
-    badgeClass: 'bg-white/15 border border-white/25 text-white backdrop-blur-md',
-    buttonPrimaryClass:
-      'bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/30 hover:brightness-110',
-    buttonSecondaryClass:
-      'bg-white/12 hover:bg-white/20 text-white border border-white/25 backdrop-blur-md',
-    canvasBgCss:
-      'radial-gradient(circle at 15% 20%, rgba(56,189,248,0.42), transparent 42%), radial-gradient(circle at 82% 18%, rgba(192,132,252,0.45), transparent 45%), radial-gradient(circle at 50% 85%, rgba(99,102,241,0.4), transparent 50%), linear-gradient(135deg, #0b1026 0%, #151136 52%, #0c1f35 100%)',
-    exportBgStyle:
-      'background: radial-gradient(circle at 15% 20%, rgba(56,189,248,0.38), transparent 42%), radial-gradient(circle at 82% 18%, rgba(192,132,252,0.42), transparent 45%), radial-gradient(circle at 50% 85%, rgba(99,102,241,0.38), transparent 50%), linear-gradient(135deg, #0b1026 0%, #151136 52%, #0c1f35 100%);',
-    exportSurfaceStyle:
-      'background: rgba(255,255,255,0.1); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 12px 40px rgba(0,0,0,0.28);',
-    exportTextColor: '#ffffff',
-    exportMutedColor: 'rgba(224,231,255,0.78)',
-    exportBorderColor: 'rgba(255,255,255,0.22)',
-  },
   'mesh-sunset': {
     id: 'mesh-sunset',
     name: {
@@ -299,29 +251,28 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '따뜻한 코랄·로즈 노을 메쉬 그라디언트 테마',
     },
     isDark: false,
-    isGlass: true,
     swatch: 'linear-gradient(135deg, #fb7185 0%, #f59e0b 52%, #fef3c7 100%)',
     shellBgClass: 'theme-bg-mesh-sunset text-rose-950',
     surfaceClass:
-      'bg-white/65 backdrop-blur-xl border border-white/75 shadow-[0_8px_32px_rgba(244,63,94,0.12)]',
+      'bg-[#fffbf5] border border-white/75 shadow-[0_8px_32px_rgba(244,63,94,0.12)]',
     surfaceElevatedClass:
-      'bg-white/82 backdrop-blur-2xl border border-white/90 shadow-[0_14px_40px_rgba(244,63,94,0.16)]',
+      'bg-[#fffaf5] border border-white/90 shadow-[0_14px_40px_rgba(244,63,94,0.16)]',
     borderClass: 'border-rose-200/70',
     textPrimaryClass: 'text-rose-950',
     textSecondaryClass: 'text-rose-900/80',
     textMutedClass: 'text-rose-800/65',
     accentGradient: 'from-rose-600 via-orange-500 to-amber-500',
-    badgeClass: 'bg-white/75 border border-rose-200 text-rose-800 backdrop-blur-md',
+    badgeClass: 'bg-white/75 border border-rose-200 text-rose-800 ',
     buttonPrimaryClass:
       'bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-lg shadow-rose-500/25 hover:brightness-105',
     buttonSecondaryClass:
-      'bg-white/75 hover:bg-white/95 text-rose-950 border border-rose-200/80 backdrop-blur-md',
+      'bg-white/75 hover:bg-white/95 text-rose-950 border border-rose-200/80 ',
     canvasBgCss:
       'radial-gradient(circle at 12% 18%, rgba(251,113,133,0.34), transparent 46%), radial-gradient(circle at 86% 24%, rgba(251,191,36,0.35), transparent 45%), radial-gradient(circle at 50% 90%, rgba(244,114,182,0.25), transparent 45%), linear-gradient(135deg, #fff1f2 0%, #fff7ed 50%, #fef3c7 100%)',
     exportBgStyle:
       'background: radial-gradient(circle at 12% 18%, rgba(251,113,133,0.32), transparent 46%), radial-gradient(circle at 86% 24%, rgba(251,191,36,0.34), transparent 45%), linear-gradient(135deg, #fff1f2 0%, #fff7ed 50%, #fef3c7 100%);',
     exportSurfaceStyle:
-      'background: rgba(255,255,255,0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.85);',
+      'background: #fffaf5; border: 1px solid rgba(255,255,255,0.85);',
     exportTextColor: '#4c0519',
     exportMutedColor: '#881337',
     exportBorderColor: 'rgba(251,113,133,0.35)',
@@ -341,29 +292,28 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '깊은 바다 사파이어와 청록 포인트 테마',
     },
     isDark: true,
-    isGlass: true,
     swatch: 'linear-gradient(135deg, #042f2e 0%, #0e7490 55%, #38bdf8 100%)',
     shellBgClass: 'theme-bg-ocean-depth text-cyan-50',
     surfaceClass:
-      'bg-cyan-950/40 backdrop-blur-2xl border border-cyan-300/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]',
+      'bg-[#0b3140] border border-cyan-300/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)]',
     surfaceElevatedClass:
-      'bg-cyan-900/45 backdrop-blur-2xl border border-cyan-200/30 shadow-[0_12px_36px_rgba(6,182,212,0.18)]',
+      'bg-[#103b4b] border border-cyan-200/30 shadow-[0_12px_36px_rgba(6,182,212,0.18)]',
     borderClass: 'border-cyan-300/20',
     textPrimaryClass: 'text-white',
     textSecondaryClass: 'text-cyan-100/90',
     textMutedClass: 'text-cyan-200/70',
     accentGradient: 'from-teal-300 via-cyan-300 to-sky-400',
-    badgeClass: 'bg-cyan-400/15 border border-cyan-300/30 text-cyan-100 backdrop-blur-md',
+    badgeClass: 'bg-cyan-400/15 border border-cyan-300/30 text-cyan-100 ',
     buttonPrimaryClass:
       'bg-gradient-to-r from-teal-400 to-sky-400 text-slate-950 font-semibold shadow-lg shadow-cyan-500/25 hover:brightness-110',
     buttonSecondaryClass:
-      'bg-white/10 hover:bg-white/20 text-white border border-cyan-200/25 backdrop-blur-md',
+      'bg-white/10 hover:bg-white/20 text-white border border-cyan-200/25 ',
     canvasBgCss:
       'radial-gradient(circle at 20% 25%, rgba(20,184,166,0.35), transparent 45%), radial-gradient(circle at 80% 75%, rgba(14,165,233,0.35), transparent 45%), linear-gradient(145deg, #031926 0%, #063042 50%, #04232c 100%)',
     exportBgStyle:
       'background: radial-gradient(circle at 20% 25%, rgba(20,184,166,0.35), transparent 45%), radial-gradient(circle at 80% 75%, rgba(14,165,233,0.35), transparent 45%), linear-gradient(145deg, #031926 0%, #063042 50%, #04232c 100%);',
     exportSurfaceStyle:
-      'background: rgba(8,51,68,0.48); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(103,232,249,0.22);',
+      'background: #103b4b; border: 1px solid rgba(103,232,249,0.22);',
     exportTextColor: '#ecfeff',
     exportMutedColor: 'rgba(165,243,252,0.78)',
     exportBorderColor: 'rgba(103,232,249,0.22)',
@@ -383,7 +333,6 @@ export const THEMES: Record<ThemeId, ThemeConfig> = {
       ko: '피트니스·그린테크·웰니스에 어울리는 차분한 에메랄드 테마',
     },
     isDark: true,
-    isGlass: false,
     swatch: 'linear-gradient(135deg, #022c22 0%, #065f46 52%, #34d399 100%)',
     shellBgClass: 'theme-bg-emerald-forest text-emerald-50',
     surfaceClass: 'bg-emerald-950/60 border border-emerald-400/20 shadow-lg',

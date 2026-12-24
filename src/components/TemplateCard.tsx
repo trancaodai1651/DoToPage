@@ -5,6 +5,9 @@ import { INDUSTRY_MAP } from '../data/industries';
 import { DESIGN_STYLE_MAP } from '../data/designStyles';
 import { THEMES } from '../data/themes';
 import { UI_TEXT } from '../data/i18n';
+import { getTemplateModule } from '../templates';
+import { TemplatePhoto } from '../templates/shared/TemplatePhoto';
+import { ORDER_TEXT } from './OrderDialog';
 
 interface TemplateCardProps {
   template: StudioTemplate;
@@ -14,6 +17,7 @@ interface TemplateCardProps {
   allowHtmlExport: boolean;
   onToggleFavorite: (id: string) => void;
   onPreview: (template: StudioTemplate) => void;
+  onOrder: (template: StudioTemplate) => void;
   onQuickExport: (template: StudioTemplate) => void;
 }
 
@@ -25,6 +29,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
   allowHtmlExport,
   onToggleFavorite,
   onPreview,
+  onOrder,
   onQuickExport,
 }) => {
   const ui = UI_TEXT[lang];
@@ -32,11 +37,11 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
   const industry = INDUSTRY_MAP[template.industry];
   const styleMeta = DESIGN_STYLE_MAP[template.designStyle];
   const tplDefaultTheme = THEMES[template.defaultTheme];
+  const Thumbnail = getTemplateModule(template.id)?.Thumbnail;
 
   const isBrutal = template.designStyle === 'neubrutalism';
   const isNeumo = template.designStyle === 'neumorphism';
   const isClay = template.designStyle === 'claymorphism';
-  const isGlass = template.designStyle === 'glassmorphism';
   const isLuxury = template.designStyle === 'luxury-serif';
 
   const miniMockupClass = isBrutal
@@ -49,8 +54,6 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
     ? tplDefaultTheme.isDark
       ? 'style-claymorphism-dark text-white'
       : 'style-claymorphism-light text-slate-900'
-    : isGlass
-    ? 'rounded-2xl border border-white/25 bg-white/12 text-white backdrop-blur-xl shadow-lg'
     : isLuxury
     ? 'rounded-lg border border-stone-400/40 bg-[#fffdf9]/95 text-stone-900 shadow-sm'
     : tplDefaultTheme.isDark
@@ -82,8 +85,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
   return (
     <article
       ref={cardRef}
-      data-cursor-style={template.designStyle}
-      data-cursor-accent={template.accentHex}
+      data-click-accent={template.accentHex}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={`doto-tilt-card group flex flex-col overflow-hidden rounded-3xl ${appTheme.surfaceClass}`}
@@ -91,13 +93,14 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
       {/* Authentic Design-Style Live Miniature Stage */}
       <div
         onClick={() => onPreview(template)}
-        className="doto-interactive relative h-52 cursor-pointer overflow-hidden p-4"
+        className="relative h-52 cursor-pointer overflow-hidden p-4"
         style={{
           background: tplDefaultTheme.canvasBgCss,
           backgroundSize: isBrutal ? '18px 18px' : undefined,
         }}
       >
-        {(isGlass || template.designStyle === 'aurora-gradient') && (
+        {template.photo && <TemplatePhoto photo={template.photo} lang={lang} decorative className="absolute inset-0" />}
+        {!template.photo && (template.designStyle === 'aurora-gradient') && (
           <>
             <div
               className="pointer-events-none absolute -top-8 -left-6 h-28 w-28 rounded-full opacity-55 blur-2xl"
@@ -120,7 +123,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
             >
               {styleMeta.label[lang]}
             </span>
-            <span className="rounded-full bg-slate-950/75 px-2.5 py-0.5 text-[10px] font-bold text-white backdrop-blur-md">
+            <span className="rounded-full bg-slate-950/75 px-2.5 py-0.5 text-[10px] font-bold text-white">
               {industry ? industry.label[lang] : template.industry}
             </span>
           </div>
@@ -132,7 +135,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
               onToggleFavorite(template.id);
             }}
             aria-label="Favorite"
-            className={`doto-btn-fx cursor-pointer flex h-9 w-9 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-transform hover:scale-110 ${
+            className={`doto-btn-fx cursor-pointer flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-transform hover:scale-110 ${
               tplDefaultTheme.isDark
                 ? 'border-white/25 bg-black/45 text-white'
                 : 'border-slate-900/15 bg-slate-900/75 text-white shadow-sm'
@@ -144,7 +147,7 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
           </button>
         </div>
 
-        <div
+        {template.photo ? null : Thumbnail ? <Thumbnail template={template} lang={lang} /> : <div
           className={`relative z-10 mt-3 p-3 transition-transform duration-300 group-hover:scale-[1.03] ${miniMockupClass}`}
         >
           <div className="flex items-center justify-between">
@@ -206,10 +209,10 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </div>}
 
         {/* Desktop Hover Overlay */}
-        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-slate-950/35 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 sm:flex group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-0 z-20 hidden items-center justify-center bg-slate-950/35 opacity-0 transition-opacity duration-200 sm:flex group-hover:opacity-100">
           <span className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow-xl transition-transform duration-200 group-hover:scale-105">
             <Eye className="h-4 w-4" />
             {ui.previewLive}
@@ -262,6 +265,9 @@ export const TemplateCard: React.FC<TemplateCardProps> = ({
           >
             <Eye className="h-3.5 w-3.5" />
             {ui.previewLive}
+          </button>
+          <button type="button" onClick={() => onOrder(template)} className={`inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-xl px-2.5 text-xs font-bold ${appTheme.buttonSecondaryClass}`}>
+            {ORDER_TEXT.order[lang]}
           </button>
           {allowHtmlExport && (
             <button

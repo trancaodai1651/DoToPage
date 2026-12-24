@@ -11,6 +11,7 @@ import {
 import type { Language, RuntimeInfo, ThemeConfig, ThemeId } from '../types';
 import { LANGUAGES, UI_TEXT } from '../data/i18n';
 import { THEME_LIST } from '../data/themes';
+import { ORDER_TEXT } from './OrderDialog';
 
 interface NavbarProps {
   lang: Language;
@@ -18,8 +19,9 @@ interface NavbarProps {
   theme: ThemeConfig;
   onChangeTheme: (id: ThemeId) => void;
   runtime: RuntimeInfo;
-  cursorFxEnabled: boolean;
-  onToggleCursorFx: () => void;
+  onContact: () => void;
+  clickFeedbackEnabled: boolean;
+  onToggleClickFeedback: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -28,8 +30,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   theme,
   onChangeTheme,
   runtime,
-  cursorFxEnabled,
-  onToggleCursorFx,
+  onContact,
+  clickFeedbackEnabled,
+  onToggleClickFeedback,
 }) => {
   const ui = UI_TEXT[lang];
   const [openMenu, setOpenMenu] = useState<'theme' | 'lang' | null>(null);
@@ -75,20 +78,25 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Right Controls: Cursor FX Toggle (desktop), Multi-Background (10), Multi-Language (4) */}
+        {/* Right Controls: Click feedback toggle, Multi-Background (10), Multi-Language (4) */}
         <div ref={menuRef} className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
-            onClick={onToggleCursorFx}
-            title={cursorFxEnabled ? ui.cursorFxOn : ui.cursorFxOff}
-            className={`doto-btn-fx cursor-pointer hidden min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-all md:inline-flex ${
-              cursorFxEnabled ? theme.buttonPrimaryClass : theme.buttonSecondaryClass
+            onClick={onToggleClickFeedback}
+            aria-pressed={clickFeedbackEnabled}
+            title={ui.clickFeedback}
+            className={`doto-btn-fx cursor-pointer hidden min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-bold transition-all md:inline-flex doto-click-toggle ${
+              clickFeedbackEnabled ? theme.buttonPrimaryClass : theme.buttonSecondaryClass
             }`}
           >
             <MousePointerClick className="h-3.5 w-3.5" />
             <span className="hidden xl:inline">
-              {cursorFxEnabled ? ui.cursorFxOn : ui.cursorFxOff}
+              {ui.clickFeedback}
             </span>
+          </button>
+
+          <button type="button" onClick={onContact} className="hidden min-h-[38px] cursor-pointer items-center rounded-xl bg-[#193e31] px-3 text-xs font-bold text-white sm:inline-flex">
+            {ORDER_TEXT.contact[lang]}
           </button>
 
           {/* Multi-Background Selector */}
@@ -141,11 +149,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                             <span className={`truncate text-xs font-bold ${theme.textPrimaryClass}`}>
                               {t.name[lang]}
                             </span>
-                            {t.isGlass && (
-                              <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-[9px] font-bold text-cyan-600 dark:text-cyan-400">
-                                GLASS
-                              </span>
-                            )}
                           </div>
                           <p className={`truncate text-[11px] ${theme.textMutedClass}`}>
                             {t.description[lang]}

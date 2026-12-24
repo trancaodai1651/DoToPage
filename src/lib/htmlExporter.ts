@@ -1,3 +1,5 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type {
   CustomizerState,
   Language,
@@ -7,6 +9,14 @@ import type {
 } from '../types';
 import { UI_TEXT } from '../data/i18n';
 import { DESIGN_STYLE_MAP } from '../data/designStyles';
+import { getTemplateModule } from '../templates';
+import { TEMPLATE_PHOTOS } from '../templates/shared/photoData';
+import places from '../templates/shared/media/places.webp?inline';
+import services from '../templates/shared/media/services.webp?inline';
+import catalog from '../templates/shared/media/catalog.webp?inline';
+import special from '../templates/shared/media/special.webp?inline';
+
+const embeddedPhotos = { places, services, catalog, special };
 
 function escapeHtml(text: string): string {
   return text
@@ -19,10 +29,18 @@ function escapeHtml(text: string): string {
 
 function getExportSurfaceCss(
   style: TemplateDesignStyle,
-  theme: ThemeConfig,
-  customizer: CustomizerState
+  theme: ThemeConfig
 ): { surfaceCss: string; radius: string; btnExtra: string } {
   switch (style) {
+    case 'industrial-spec':
+      return { surfaceCss: `${theme.exportSurfaceStyle} border-top: 3px solid var(--accent);`, radius: '4px', btnExtra: 'border-radius: 4px;' };
+    case 'studio-portfolio':
+    case 'hospitality-editorial':
+      return { surfaceCss: theme.exportSurfaceStyle, radius: '8px', btnExtra: 'border-radius: 8px;' };
+    case 'product-catalog':
+    case 'community-impact':
+    case 'cinematic':
+      return { surfaceCss: theme.exportSurfaceStyle, radius: '16px', btnExtra: 'border-radius: 999px;' };
     case 'neubrutalism':
       return {
         surfaceCss: theme.isDark
@@ -49,18 +67,6 @@ function getExportSurfaceCss(
         radius: '30px',
         btnExtra: 'border-radius: 999px;',
       };
-    case 'glassmorphism':
-      return {
-        surfaceCss: `background: rgba(255,255,255,${(customizer.glassOpacity / 100).toFixed(
-          2
-        )}); backdrop-filter: blur(${customizer.glassBlurPx}px); -webkit-backdrop-filter: blur(${
-          customizer.glassBlurPx
-        }px); border: 1px solid ${theme.exportBorderColor}; box-shadow: 0 12px 40px rgba(0,0,0,${
-          theme.isDark ? '0.28' : '0.09'
-        });`,
-        radius: '24px',
-        btnExtra: '',
-      };
     case 'luxury-serif':
       return {
         surfaceCss: theme.exportSurfaceStyle,
@@ -82,13 +88,33 @@ export function generateStandaloneHtml(
   theme: ThemeConfig,
   customizer: CustomizerState
 ): string {
+  const page = getTemplateModule(template.id)?.page;
+  if (page) {
+    const title = escapeHtml(customizer.brandNameOverride.trim() || page.title);
+    const markup = renderToStaticMarkup(createElement(page.Component, { template, lang, theme, customizer }));
+    return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <style>body { margin: 0; } ${page.css}</style>
+</head>
+<body>${markup}</body>
+</html>`;
+  }
+
   const brand = escapeHtml(customizer.brandNameOverride.trim() || template.brandName);
   const accent = customizer.accentOverride || template.accentHex;
   const activeStyle: TemplateDesignStyle = customizer.styleOverride || template.designStyle;
   const styleLabel = DESIGN_STYLE_MAP[activeStyle].label[lang];
   const ui = UI_TEXT[lang];
-  const { surfaceCss, radius, btnExtra } = getExportSurfaceCss(activeStyle, theme, customizer);
-  const isSerif = activeStyle === 'luxury-serif';
+  const { surfaceCss, radius, btnExtra } = getExportSurfaceCss(activeStyle, theme);
+  const isSerif = ['luxury-serif', 'studio-portfolio', 'hospitality-editorial'].includes(activeStyle);
+  const photo = template.photo ? TEMPLATE_PHOTOS[template.photo] : undefined;
+  const photoHtml = photo
+    ? `<div class="hero-photo" role="img" aria-label="${escapeHtml(photo.alt[lang])}" style="background-image:url('${embeddedPhotos[photo.group]}');background-position:${photo.position}"></div>`
+    : '';
 
   const navLinks = template.navItems
     .map(
@@ -231,6 +257,10 @@ export function generateStandaloneHtml(
     .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.6rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; max-width: 860px; margin: 0 auto 18px; }
     .hero p { font-size: clamp(0.96rem, 2vw, 1.12rem); color: var(--muted); max-width: 660px; margin: 0 auto 28px; }
     .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-photo { aspect-ratio: 3 / 2; border-radius: ${radius}; background-size: 200% 200%; background-repeat: no-repeat; }
+    .hero-split { display: grid; gap: 28px; align-items: center; text-align: left; }
+    .hero-split .hero-actions { justify-content: flex-start; }
+    @media (min-width: 730px) { .hero-split { grid-template-columns: 1fr 1fr; } .hero-catalog .hero-photo { grid-column: 1; grid-row: 1; } }
     .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 40px 0 60px; }
     .metric-card { padding: 20px; text-align: center; }
     .metric-value { font-size: 1.85rem; font-weight: 800; color: var(--accent); }
@@ -296,14 +326,19 @@ export function generateStandaloneHtml(
   </header>
   <main class="container">
     <section class="hero">
+      <div class="${photo ? 'hero-split' : ''} ${activeStyle === 'product-catalog' ? 'hero-catalog' : ''}">
+      <div>
       <div class="hero-badge">${escapeHtml(template.badge[lang])}</div>
       <h1>${escapeHtml(template.heroHeadline[lang])}</h1>
       <p>${escapeHtml(template.heroSubheadline[lang])}</p>
       <div class="hero-actions">
-        <a href="#sec-2" class="btn btn-primary">${escapeHtml(template.primaryCta[lang])}</a>
+        <a href="#cta" class="btn btn-primary">${escapeHtml(template.primaryCta[lang])}</a>
         <a href="#sec-1" class="btn btn-secondary">${escapeHtml(template.secondaryCta[lang])}</a>
       </div>
-      <div class="metrics-grid">${metricsHtml}</div>
+      </div>
+      ${photoHtml}
+      </div>
+      ${metricsHtml ? `<div class="metrics-grid">${metricsHtml}</div>` : ''}
     </section>
     <section id="sec-0">
       <div class="sec-head"><h2>${escapeHtml(template.featuresTitle[lang])}</h2><p>${escapeHtml(template.featuresSubtitle[lang])}</p></div>
@@ -317,10 +352,10 @@ export function generateStandaloneHtml(
       <div class="sec-head"><h2>${escapeHtml(template.pricingTitle[lang])}</h2><p>${escapeHtml(template.pricingSubtitle[lang])}</p></div>
       <div class="grid-3">${plansHtml}</div>
     </section>
-    <section>
+    ${testimonialsHtml ? `<section>
       <div class="sec-head"><h2>${escapeHtml(ui.testimonialsTitle)}</h2></div>
       <div class="grid-2">${testimonialsHtml}</div>
-    </section>
+    </section>` : ''}
     <section id="sec-3">
       <div class="sec-head"><h2>${escapeHtml(ui.faqTitle)}</h2></div>
       <div class="faq-stack">${faqsHtml}</div>

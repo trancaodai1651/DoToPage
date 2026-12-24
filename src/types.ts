@@ -9,7 +9,6 @@ export type ThemeId =
   | 'soft-clay'
   | 'brutalist-cream'
   | 'cyber-grid'
-  | 'glass-aurora'
   | 'mesh-sunset'
   | 'ocean-depth'
   | 'emerald-forest';
@@ -21,7 +20,13 @@ export type DesignStyleId =
   | 'neubrutalism'
   | 'neumorphism'
   | 'claymorphism'
-  | 'glassmorphism'
+  | 'product-catalog'
+  | 'hospitality-editorial'
+  | 'service-local'
+  | 'studio-portfolio'
+  | 'community-impact'
+  | 'industrial-spec'
+  | 'cinematic'
   | 'luxury-serif'
   | 'dark-futuristic'
   | 'aurora-gradient'
@@ -51,13 +56,21 @@ export type IndustryId =
   | 'events'
   | 'cybersecurity'
   | 'beauty-spa'
-  | 'media-creator';
+  | 'media-creator'
+  | 'hotel-resort'
+  | 'interior-design'
+  | 'wedding'
+  | 'dental'
+  | 'auto-service'
+  | 'manufacturing'
+  | 'nonprofit'
+  | 'cafe-bakery';
 
 export type TemplateIndustry = Exclude<IndustryId, 'all'>;
 
 export type LayoutVariant =
-  | 'glass-spatial'
-  | 'glass-fintech'
+  | 'workspace-dashboard'
+  | 'fintech-dashboard'
   | 'saas-bento'
   | 'ecommerce-editorial'
   | 'healthcare-clinic'
@@ -71,7 +84,15 @@ export type LayoutVariant =
   | 'ev-showcase'
   | 'event-ticket'
   | 'media-audio'
+  | 'circle-media'
+  | 'industry-landing'
   | 'dooh-media';
+
+export type TemplatePhotoId =
+  | 'resort' | 'interior' | 'wedding' | 'cafe'
+  | 'dental' | 'garage' | 'factory' | 'community'
+  | 'warehouse' | 'retail' | 'training' | 'roadshow'
+  | 'vehicle' | 'fitness' | 'studio' | 'fashion';
 
 export type DeviceViewport = 'desktop' | 'tablet' | 'mobile';
 
@@ -88,7 +109,6 @@ export interface ThemeConfig {
   name: LocalizedText;
   description: LocalizedText;
   isDark: boolean;
-  isGlass: boolean;
   swatch: string;
   shellBgClass: string;
   surfaceClass: string;
@@ -172,6 +192,7 @@ export interface StudioTemplate {
   secondaryHex: string;
   accentGradient: string;
   tags: string[];
+  photo?: TemplatePhotoId;
   title: LocalizedText;
   subtitle: LocalizedText;
   badge: LocalizedText;
@@ -201,8 +222,6 @@ export interface CustomizerState {
   brandNameOverride: string;
   accentOverride: string;
   styleOverride: TemplateDesignStyle | null;
-  glassBlurPx: number;
-  glassOpacity: number;
 }
 
 export interface RuntimeInfo {

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -27,9 +27,11 @@ import type {
 import { LANGUAGES, UI_TEXT } from '../data/i18n';
 import { DESIGN_STYLES, DESIGN_STYLE_MAP } from '../data/designStyles';
 import { THEMES, THEME_LIST } from '../data/themes';
-import { generateStandaloneHtml } from '../lib/htmlExporter';
+import type { generateStandaloneHtml } from '../lib/htmlExporter';
 import { exportHtmlFile } from '../lib/tauriBridge';
-import { LandingPageRenderer } from './templates/LandingPageRenderer';
+import { getTemplateModule } from '../templates';
+import { ORDER_TEXT } from './OrderDialog';
+import { LandingPageRenderer } from '../templates/shared/LandingPageRenderer';
 
 interface StudioPreviewModalProps {
   template: StudioTemplate;
@@ -37,8 +39,8 @@ interface StudioPreviewModalProps {
   initialThemeId: ThemeId;
   allowHtmlExport: boolean;
   onClose: () => void;
+  onOrder: () => void;
   onNotify: (msg: string) => void;
-  onActiveStyleChange?: (style: TemplateDesignStyle, accent: string) => void;
 }
 
 const ACCENT_PRESETS = [
@@ -58,8 +60,8 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
   initialThemeId,
   allowHtmlExport,
   onClose,
+  onOrder,
   onNotify,
-  onActiveStyleChange,
 }) => {
   const [lang, setLang] = useState<Language>(initialLang);
   const [themeId, setThemeId] = useState<ThemeId>(initialThemeId);
@@ -73,28 +75,39 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
   const [showCustomizer, setShowCustomizer] = useState(false);
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [exportHtml, setExportHtml] = useState<typeof generateStandaloneHtml | null>(null);
 
   const [customizer, setCustomizer] = useState<CustomizerState>({
     brandNameOverride: '',
     accentOverride: '',
     styleOverride: null,
-    glassBlurPx: 22,
-    glassOpacity: 12,
+
+
   });
 
   const ui = UI_TEXT[lang];
+  const templateModule = getTemplateModule(template.id);
   const theme = THEMES[themeId];
   const activeStyle: TemplateDesignStyle = customizer.styleOverride || template.designStyle;
   const activeStyleMeta = DESIGN_STYLE_MAP[activeStyle];
   const effectiveAccent = customizer.accentOverride || template.accentHex;
 
-  React.useEffect(() => {
-    onActiveStyleChange?.(activeStyle, effectiveAccent);
-  }, [activeStyle, effectiveAccent, onActiveStyleChange]);
+  useEffect(() => {
+    if (!allowHtmlExport) return;
+    let active = true;
+    void import('../lib/htmlExporter')
+      .then(({ generateStandaloneHtml }) => {
+        if (active) setExportHtml(() => generateStandaloneHtml);
+      })
+      .catch((error: unknown) => {
+        if (active) console.error('Could not load the HTML exporter', error);
+      });
+    return () => { active = false; };
+  }, [allowHtmlExport]);
 
   const generatedHtml = useMemo(
-    () => (allowHtmlExport ? generateStandaloneHtml(template, lang, theme, customizer) : ''),
-    [allowHtmlExport, template, lang, theme, customizer]
+    () => (allowHtmlExport ? exportHtml?.(template, lang, theme, customizer) ?? '' : ''),
+    [allowHtmlExport, exportHtml, template, lang, theme, customizer]
   );
 
   const handleCopyCode = async () => {
@@ -129,9 +142,8 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
 
   return (
     <div
-      data-cursor-style={activeStyle}
-      data-cursor-accent={effectiveAccent}
-      className="fixed inset-0 z-50 flex flex-col bg-slate-950/96 text-white backdrop-blur-2xl"
+      data-click-accent={effectiveAccent}
+      className="fixed inset-0 z-50 flex flex-col bg-slate-950/96 text-white"
     >
       {/* Redesigned Ultra-Clean Single-Row Studio Toolbar */}
       <header className="border-b border-white/10 bg-slate-900/95 px-3 py-2.5 sm:px-5">
@@ -255,11 +267,16 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
               <span className="hidden sm:inline">{ui.customizePanel}</span>
             </button>
 
+            <button type="button" onClick={onOrder} className="inline-flex h-9 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-xl bg-[#dcf5a5] px-2.5 text-xs font-extrabold text-[#183021]">
+              {ORDER_TEXT.order[lang]}
+            </button>
+
             {/* Tauri Desktop ONLY: View & Save Standalone HTML */}
             {allowHtmlExport && (
               <>
                 <button
                   type="button"
+                  disabled={!generatedHtml}
                   onClick={() => {
                     setShowCode((v) => !v);
                     setShowCustomizer(false);
@@ -277,6 +294,7 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
 
                 <button
                   type="button"
+                  disabled={!generatedHtml}
                   onClick={handleSaveHtml}
                   className="doto-btn-fx cursor-pointer inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-500 px-3 text-xs font-bold text-slate-950 shadow-lg transition-all hover:bg-emerald-400"
                   title={ui.saveHtmlFile}
@@ -319,6 +337,8 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
               theme={theme}
               customizer={customizer}
               viewport={viewport}
+              page={templateModule?.page}
+              HeroVisual={templateModule?.HeroVisual}
             />
           </div>
         </div>
@@ -393,7 +413,6 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
                       <button
                         key={st.id}
                         type="button"
-                        data-cursor-style={st.id}
                         onClick={() =>
                           setCustomizer((c) => ({
                             ...c,
@@ -470,59 +489,10 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
                         style={{ background: t.swatch }}
                       />
                       <span className="flex-1">{t.name[lang]}</span>
-                      {t.isGlass && (
-                        <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 text-[9px] font-bold text-cyan-300">
-                          GLASS
-                        </span>
-                      )}
                     </button>
                   ))}
                 </div>
               </div>
-
-              {/* Glassmorphism Controls */}
-              {activeStyle === 'glassmorphism' && (
-                <div className="space-y-4 rounded-2xl border border-cyan-400/25 bg-cyan-500/10 p-3.5">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold text-cyan-200">
-                      <span>{ui.customizerBlur}</span>
-                      <span className="font-mono-code">{customizer.glassBlurPx}px</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={4}
-                      max={40}
-                      value={customizer.glassBlurPx}
-                      onChange={(e) =>
-                        setCustomizer((c) => ({
-                          ...c,
-                          glassBlurPx: Number(e.target.value),
-                        }))
-                      }
-                      className="mt-2 w-full accent-cyan-400"
-                    />
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-bold text-cyan-200">
-                      <span>{ui.customizerOpacity}</span>
-                      <span className="font-mono-code">{customizer.glassOpacity}%</span>
-                    </div>
-                    <input
-                      type="range"
-                      min={5}
-                      max={36}
-                      value={customizer.glassOpacity}
-                      onChange={(e) =>
-                        setCustomizer((c) => ({
-                          ...c,
-                          glassOpacity: Number(e.target.value),
-                        }))
-                      }
-                      className="mt-2 w-full accent-cyan-400"
-                    />
-                  </div>
-                </div>
-              )}
 
               <button
                 type="button"
@@ -532,8 +502,8 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
                     brandNameOverride: '',
                     accentOverride: '',
                     styleOverride: null,
-                    glassBlurPx: 22,
-                    glassOpacity: 12,
+
+
                   });
                 }}
                 className="doto-btn-fx cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 py-2.5 text-xs font-bold text-white hover:bg-white/20"

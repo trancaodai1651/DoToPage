@@ -1,71 +1,47 @@
-# Bàn Giao Công Việc Dự Án — DoToPage
+# Bàn giao DoToPage
 
-> **Dự án:** DoToPage (Tauri v2 + React + TypeScript + Tailwind CSS v4)  
-> **Phiên bản:** `v2.1.0`  
-> **Repository:** https://github.com/trancaodai1651/DoToPage  
-> **GitHub Pages (Bản Web):** https://trancaodai1651.github.io/DoToPage/  
-> **Ngày bàn giao:** 2026-12-24
+## Thư viện và luồng đặt mẫu
 
----
+- 36 mẫu trong 36 thư mục, thuộc 29 ngành và 16 phong cách. Đợt này thêm tám ngành gồm nghỉ dưỡng, nội thất, cưới hỏi, nha khoa, bảo dưỡng ô tô, gia công, phi lợi nhuận và cà phê/bánh.
+- Đã bỏ phong cách kính mờ, nền tương ứng và điều khiển độ mờ. Các mẫu chuyển sang phong cách phù hợp với mục tiêu, gồm bảng điều khiển sản phẩm cho phần mềm, hình ảnh điện ảnh cho EV và roadshow, đặt lịch cho phòng khám, thông số và báo giá cho B2B.
+- Màn hình thư viện ưu tiên tìm mẫu, lọc theo ngành và phong cách, xem trực tiếp, lưu yêu thích và đặt mẫu. Tìm kiếm hỗ trợ tiếng Việt có dấu và không dấu.
+- Ảnh minh họa được dùng ở thẻ thư viện và trang xem trước có ảnh. Bố cục trình bày giá cố định, mức tham khảo hoặc cấu phần dịch vụ theo ngành. Các mẫu thương hiệu giả định có ghi chú nội dung minh họa.
+- Các nút đặt mẫu mở cùng một hộp liên hệ. Khách giữ nguyên tên, mã và link khi sao chép lời nhắn. Telegram và email điền bản nháp. Messenger và Zalo mở kênh chat và dùng lời nhắn đã sao chép để dán.
+- Mở [trang công khai](https://trancaodai1651.github.io/DoToPage/) để xem thư viện. Dùng [danh sách mã nguồn](FILE_FUNCTIONS.md#điểm-vào-từng-mẫu) để lấy từng module. Bản Tauri Desktop vẫn có xuất HTML, gồm ảnh nhúng ở các mẫu có ảnh.
 
-## 1. Đã làm được gì?
+## Đối chiếu website theo ngành
 
-### A. Nền tảng Tauri v2 + Bản Web (GitHub Pages)
-- Khởi tạo hoàn chỉnh kiến trúc **Tauri v2** (`src-tauri/` với `tauri = "2"`, `tauri-plugin-opener = "2"`, Capability Security v2, icon ứng dụng `.png`/`.ico`, và 5 lệnh Rust native: `get_runtime_info`, `export_landing_html`, `list_exported_files`, `save_custom_collection`, `load_custom_collection`).
-- Thiết lập cơ chế phân tách rõ ràng giữa **Bản Web** và **Bản Tauri v2 Desktop**:
-  - **Bản Web (trình duyệt / GitHub Pages)**: **Ẩn hoàn toàn** nút xem mã HTML, trình xem mã nguồn HTML và nút lưu/tải file `.HTML` (bảo vệ mã nguồn mẫu khi chia sẻ link demo cho khách hàng).
-  - **Bản Tauri v2 Desktop**: Bật đầy đủ tính năng xem mã HTML, sao chép mã và lưu trực tiếp file `.html` độc lập vào `Documents/DoToPageExports`.
+| Nhóm | Website tham khảo | Cách áp dụng trong mẫu |
+| --- | --- | --- |
+| Khách sạn, nghỉ dưỡng và du lịch | [Vinpearl](https://vinpearl.com/vi), [Aman](https://www.aman.com/) | Tách loại phòng, số khách, giờ nhận phòng và hành động hỏi ngày trống. Dùng ảnh không gian ở phần đầu. |
+| Kiến trúc và nội thất | [Nhà Xinh](https://nhaxinh.com/), [Houzz](https://www.houzz.com/) | Phân loại theo loại công trình, diện tích và phạm vi. Cho khách biết cần gửi mặt bằng hoặc ảnh hiện trạng. |
+| Cưới hỏi | [White Palace](https://whitepalace.com.vn/), [Zola](https://www.zola.com/) | Làm rõ quy mô khách, địa điểm, hạng mục trang trí và yêu cầu báo ngày. |
+| Y tế và nha khoa | [Vinmec](https://www.vinmec.com/vie/), [Nha khoa Kim](https://nhakhoakim.com/dat-lich-hen) | Đưa loại dịch vụ, yêu cầu lịch và bước xác nhận lên trước. Ghi giá mẫu, tránh đưa lời hứa điều trị vào nội dung mới. |
+| Ô tô và dịch vụ | [Toyota Việt Nam](https://www.toyota.com.vn/) | Phân biệt xem xe với đặt lịch bảo dưỡng. Đưa model, mốc km, thời lượng, phụ tùng và báo giá vào quy trình gara. |
+| Sản xuất và logistics | [GHTK](https://ghtk.vn/), [DHL](https://www.dhl.com/vn-en/home.html), [Protolabs](https://www.protolabs.com/services/cnc-machining/), [Xometry](https://www.xometry.com/capabilities/cnc-machining-service/) | Đưa năng lực, vật liệu, loại lô, thông tin báo giá và kiểm tra giao nhận lên trước nội dung giới thiệu thương hiệu. |
+| Phi lợi nhuận | [Saigonchildren](https://www.saigonchildren.com/), [charity: water](https://www.charitywater.org/) | Tách các cách tham gia, nêu hạng mục tài trợ và cách báo cáo tiến độ. Mẫu minh họa có hướng dẫn thay bằng kênh đơn vị thật. |
+| Cà phê và thương mại | [Highlands Coffee](https://www.highlandscoffee.com.vn/), [Aesop](https://www.aesop.com/) | Cho khách thấy món hoặc nhóm sản phẩm, mức giá, lựa chọn và cách đặt hàng. |
+| SaaS và tài chính | [Getfly](https://getfly.vn/en/features.html), [Linear](https://linear.app/), [Stripe](https://stripe.com/en-my) | Đưa trải nghiệm sản phẩm, chức năng và CTA dùng thử hoặc liên hệ bán hàng lên trước hiệu ứng trang trí. |
+| Quảng cáo ngoài trời | [Hồ sơ Canva CIRCLE M](https://www.canva.com/design/DAHU-tgm1r4/2s_H4_zvQmUziSnhXUYWAg/view?utlId=hebc98a3b29) | Giữ bố cục riêng cho hồ sơ gốc. Dùng ảnh minh họa quảng cáo ngoài trời ở các mẫu LED và roadshow khác. |
 
-### B. Kho 28 mẫu Landing Page mang thương hiệu `DoTo` phủ 21 ngành nghề
-- **Bộ 4 mẫu chuyên biệt bám sát brief Canva `CIRCLE M / CM Media` (ngành Quảng cáo LED – LCD, Roadshow & Fandom Media)**:
-  1. `DoToCircle Media` (*Bento Grid* · Xanh lục bảo `#056839` & Vàng chanh `#EAFF45`): Đầy đủ 10 dịch vụ LED Outdoor/Indoor, LCD TTTM, Bus 2 tầng, Xe mui trần, LED Hàn Quốc, Tàu điện ngầm Seoul, LED & TukTuk Thái Lan; chỉ số `500+`, `100+`, `50+`, `40+`; 4 ưu điểm hợp tác; bộ tương tác chuyển kênh DOOH.
-  2. `DoToStar LED` (*Neubrutalism*): Chuyên cho FC – Fandom chạy project Sinh nhật Idol, Comeback, MV, Phim, Concert, Fanmeeting, Fancon, góc check-in nghệ sĩ tại Việt – Hàn – Thái.
-  3. `DoToRoadshow` (*Glassmorphism*): Chuyên dịch vụ Roadshow Xe buýt 2 tầng, Đoàn xe mui trần luxury và Đoàn TukTuk Bangkok kèm nghiệm thu video 4K/Flycam.
-  4. `DoToOOH Agency` (*Enterprise Trust*): Phiên bản B2B cho Nhãn hàng, Công ty giải trí & Agency đối tác triển khai đủ 8 loại chiến dịch (`01`–`08`).
-- **24 mẫu `DoTo` cho 20 ngành nghề khác**: `DoToForma Studio`, `DoToCare Clinic`, `DoToFlow AI`, `DoToVolt EV`, `DoToSolar Grid`, `DoToCraft Studio`, `DoToAcademy`, `DoToConf 26`, `DoToSolis`, `DoToGlass OS`, `DoToSpa Botanica`, `DoToCargo Global`, `DoToEstates`, `DoToPay Glass`, `DoToDrop Lab`, `DoToSora Bistro`, `DoToArena GG`, `DoToPaw Club`, `DoToShield Cloud`, `DoToVoyage`, `DoToWave Studio`, `DoToFit Lab`, `DoToVault Pay`, `DoToLex LLP`.
+## Kiểm chứng và triển khai
 
-### C. Hệ thống 10 Phong cách UI/UX · 10 Chế độ Đa Nền · 4 Ngôn ngữ
-- **Mặc định không phải Glassmorphism**: Mặc định khởi chạy ở nền **Sáng Tối Giản (`light-clean`)** hiện đại, sạch mắt.
-- **10 phong cách UI/UX độc lập**: *Minimalist Swiss, Bento Grid, Neubrutalism, Neumorphism, Claymorphism 3D, Glassmorphism, Luxury Editorial, Dark Cyber Tech, Aurora Gradient, Enterprise Trust*. Người dùng có thể lọc ngoài thư viện và **đổi nóng trực tiếp cả 10 phong cách** bên trong bảng `Tùy biến UI`.
-- **10 chế độ Đa Nền**: *Sáng Tối Giản, Tối Obsidian, Giấy Kem Tạp Chí, Soft UI & Clay 3D, Kem Pop Brutalist, Lưới Kiến Trúc Tech, Kính Mờ Aurora, Hoàng Hôn Gradient, Đại Dương Sâu, Ngọc Lục Bảo*.
-- **4 Ngôn ngữ tích hợp sâu**: Tiếng Việt (`vi`), English (`en`), 日本語 (`ja`), 한국어 (`ko`) cho toàn bộ giao diện ứng dụng lẫn nội dung của tất cả 28 mẫu Landing Page.
+- `pnpm build` kiểm tra TypeScript và tạo bản dựng `dist/`. Workflow GitHub Actions triển khai Pages sau khi đẩy lên `main`.
+- Đã chạy kiểm tra cho 36 module, 29 ngành, 16 phong cách đang sử dụng, 23 mẫu có ảnh, 36 bản dựng xem trước Phone và 144 bản xuất HTML.
+- Đã kiểm tra bản build dưới đường dẫn con `/DoToPage/` gồm tìm kiếm không dấu, bộ lọc ngành/phong cách, ảnh hero, đặt mẫu, bốn liên kết có đúng người nhận và lời nhắn, thao tác sao chép, liên kết trực tiếp và khung điện thoại 360 px.
+- Vite báo cảnh báo kích thước chunk. Mô-đun xuất HTML tải theo nhu cầu trên Tauri vì có ảnh WebP nhúng.
+- Kiểm tra liên kết nhắn tin dựa trên URL được cấu hình và lời nhắn tạo ra từ mẫu. Khả năng mở ứng dụng còn phụ thuộc vào tài khoản, thiết bị và ứng dụng đích. [Telegram deep links](https://core.telegram.org/api/links#public-username-links), [Meta m.me links](https://developers.facebook.com/documentation/business-messaging/messenger-platform/discovery/m-me-links)
 
-### D. Tối ưu Thanh Xem Trước, Đa Thiết Bị & Hiệu Ứng Chuột/Hover/Click Độc Đáo
-- **Tối ưu thanh công cụ Live Preview (`StudioPreviewModal`)**: Thiết kế lại gọn gàng đúng **1 hàng duy nhất** trên Desktop (trái: quay lại + thương hiệu + badge phong cách; giữa: Desktop/Tablet/Phone; phải: nền + ngôn ngữ + nút `Tùy biến UI`).
-- **Hiệu ứng con trỏ chuột & chuyển động tương tác (`InteractiveCursorFX`)**:
-  - Thay thế con trỏ chuột mặc định trên máy tính (`pointer: fine`), **tự biến hình theo 10 phong cách giao diện** (khung vuông đổ bóng cứng cho Neubrutalism, thấu kính mờ phát sáng cho Glassmorphism, tâm ngắm neon cho Dark Cyber, khối tròn 3D cho Claymorphism, hình thoi vàng cho Luxury Editorial...).
-  - Hiệu ứng nổ hạt / vòng sóng theo phong cách khi click chuột.
-  - Hiệu ứng nghiêng 3D + đèn chiếu spotlight bám chuột khi rê vào thẻ mẫu (`doto-tilt-card`) và hiệu ứng quét sáng shimmer trên nút (`doto-btn-fx`).
-  - Có nút bật/tắt `Hiệu ứng chuột` ngay trên Navbar; tự động tắt trên màn hình cảm ứng điện thoại/tablet.
-- **Tối ưu đa thiết bị thực thụ**: Thư viện tự chuyển lưới 1/2/3/4 cột + Bottom Navigation Bar cho điện thoại; trình xem trước chuyển đổi thật bố cục Desktop / Tablet (768px) / Phone (390px có thanh trạng thái & menu hamburger đóng mở thật).
+## Bộ ảnh minh họa
 
----
+16 khung hình do ImageGen tạo, lưu trong [src/templates/shared/media](../src/templates/shared/media/). Mỗi tệp WebP có bốn ảnh cảnh mẫu. Không dẫn ảnh từ các trang tham chiếu vào template.
 
-## 2. Đang làm tới đâu? (Trạng thái hiện tại)
+<details>
+<summary>Prompt tạo ảnh</summary>
 
-| Hạng mục | Trạng thái | Ghi chú kiểm chứng |
-| :--- | :---: | :--- |
-| Đổi tên toàn bộ sang `DoToPage` & `DoTo*` | Hoàn thành 100% | Đã đồng bộ Frontend, Tauri v2 & 28 mẫu |
-| 4 mẫu theo brief Canva LED – Roadshow – Fandom | Hoàn thành 100% | Đã tạo ngành `dooh-media` + bộ widget tương tác |
-| Ẩn xem/lưu HTML trên bản Web | Hoàn thành 100% | Chỉ bật trong Tauri Desktop (`runtime.isTauri`) |
-| Tối ưu UI thanh xem trước + Hiệu ứng chuột/hover/click | Hoàn thành 100% | 1 hàng gọn đẹp, con trỏ biến hình 10 style |
-| Kiểm thử TypeScript (`pnpm build`) & Rust (`cargo check`) | Đạt 0 lỗi | Biên dịch sạch |
-| Kiểm thử giao diện Desktop / Tablet / Phone | Đạt 0 lỗi console | Không tràn ngang, menu mobile hoạt động tốt |
-| Tài liệu bàn giao (`docs/`) & CI GitHub Pages | Hoàn thành 100% | Sẵn sàng đẩy lên GitHub & kích hoạt Pages |
+- `places.webp` — Create a single 2 by 2 photo contact sheet for a Vietnamese web design template catalog, four landscape photos perfectly divided at exactly 50% horizontal and 50% vertical, straight hard edges, zero margins, no separators, no text, no logos, no collaged objects across quadrants, each quadrant is a complete independent clean editorial landscape photograph. TOP LEFT: boutique resort beside a tropical coastal pool at golden hour, modern timber cabanas and sea. TOP RIGHT: architect-designed modern Vietnamese townhouse interior with timber shelving, limestone and a broad sunny window. BOTTOM LEFT: elegant indoor wedding long table with ivory flowers and slender candles in natural daylight, tasteful. BOTTOM RIGHT: Vietnamese specialty coffee and breakfast in a warm urban café, iced phin coffee and a light brunch plate. Premium authentic commercial interior and lifestyle photography. Overall landscape 3:2. Place main subjects near the center of their own panel.
+- `services.webp` — Create one 2x2 landscape photo contact sheet for website templates, strictly divided at the exact horizontal and vertical midlines with no borders/margins/text/logos. Each quadrant is an independent editorial commercial photograph, keep subjects centered inside their own quadrant and never cross edges. TOP LEFT: bright Vietnamese modern dental clinic chair and equipment with luminous white and desaturated mint interior, no patient. TOP RIGHT: small contemporary auto service garage in Vietnam, silver crossover being inspected, friendly technician uniform, candid professional scene. BOTTOM LEFT: modern industrial parts fabrication shop with clean CNC workstations and unbranded metal components, safe believable lighting. BOTTOM RIGHT: nonprofit community education volunteers at a small Vietnamese community library organizing books in an inviting daylight-filled room, warm and candid. Overall 3:2 landscape.
+- `catalog.webp` — Generate a single 2 by 2 editorial photography contact sheet. Hard boundary at 50% horizontally and vertically. No gutters, rounded corners, typography, text, or logos. Each quadrant independently usable as a full 3:2 website hero photo. TOP LEFT: Vietnamese logistics distribution center, long view through clean warehouse shelving and packing station, warm-blue industrial light. TOP RIGHT: online retail product photo of modern earth-tone personal care products and amber bottles arranged on stone backdrop, clearly unbranded, beautiful daylight. BOTTOM LEFT: professional training classroom in Vietnam, a small group of adult students learning together with laptops, friendly daylight. BOTTOM RIGHT: evening outdoor digital billboard and double decker roadshow bus at a bright Vietnamese downtown intersection, screen with abstract purple graphics, no legible text or trademarks. Show each main subject centered within its respective quadrant, high-end natural editorial photography. Overall landscape 3:2.
+- `special.webp` — Generate one 2 by 2 landscape contact sheet for an original website template library. At exactly the 50% width and 50% height boundaries put hard rectangular joins with no gutters, margins or borders. Four separate full-bleed realistic photographs, centered subjects in each quadrant, no text or logos. TOP LEFT: premium unbranded electric crossover in deep moss green on a winding coast road at dawn, automotive editorial photo. TOP RIGHT: contemporary strength training gym with dark rubber floor, warm practical lights, trainer helping an adult with a dumbbell in mid-ground, athlete fully dressed, editorial fitness. BOTTOM LEFT: an intimate podcast production studio, black metal microphones in sharp focus on warm walnut table, softly lit colorful acoustic panels behind, no people. BOTTOM RIGHT: fashion e-commerce header photo of two adult Vietnamese models wearing minimalist contemporary sand and charcoal streetwear in soft natural daylight against concrete architectural backdrop, authentic textile. Overall landscape 3:2.
 
----
-
-## 3. Nên làm gì tiếp theo? (Đề xuất Roadmap)
-
-### Ngắn hạn (1–2 tuần tới)
-1. **Thay ảnh dự án thực tế cho bộ 4 mẫu LED / Roadshow (`DoToCircle Media`, `DoToStar LED`, `DoToRoadshow`, `DoToOOH Agency`)**: Chèn hình ảnh/video thật các màn LED Outdoor, LED Indoor, Bus 2 tầng, Xe mui trần, nghệ sĩ check-in, LED Hàn Quốc & Thái Lan vào mục Showcase & Testimonials (giống slide 6–18 trong bộ Canva).
-2. **Tích hợp Form nhận báo giá trực tiếp**: Kết nối nút CTA trên các mẫu `DoTo*` (hoặc trang giới thiệu DoToPage) với form gửi tin nhắn Zalo / Messenger (`FB.com/shop.circleM`), Email hoặc Webhook Google Sheets / Telegram.
-3. **Code-splitting dữ liệu mẫu**: Tách các file dữ liệu mẫu (`templates*.ts`) bằng dynamic `import()` theo ngành nghề để giảm kích thước bundle JS ban đầu xuống dưới 300KB.
-
-### Trung hạn (1–2 tháng tới)
-4. **Trình chỉnh sửa nội dung trực tiếp (Inline Content Editor)**: Cho phép người dùng bấm trực tiếp vào tiêu đề, mô tả, bảng giá trên trang xem trước để sửa chữ tại chỗ (bên cạnh sửa tên thương hiệu, màu sắc và phong cách hiện có).
-5. **Tạo bộ cài đặt Desktop chính thức (`.exe` / `.msi` / `.dmg`)**: Chạy `pnpm tauri build` (hoặc thêm GitHub Actions Release workflow) để phát hành bản Tauri v2 Desktop cho khách hàng nội bộ sử dụng tính năng xuất file `.html`.
-6. **Thêm biến thể trang phụ (Subpages)**: Bổ sung tab xem thử trang **Bảng giá chi tiết**, **Chi tiết dự án (Case Study)** và **Trang Liên hệ** cho từng mẫu DoTo.
-
-### Dài hạn
-7. **Đồng bộ Cloud & Chia sẻ Link cấu hình**: Mã hóa cấu hình `(templateId, style, theme, lang, brandName, accent)` lên URL query params để gửi link xem trước tùy biến riêng cho từng khách hàng chỉ bằng 1 đường dẫn.
+</details>
