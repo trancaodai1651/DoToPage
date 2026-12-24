@@ -214,6 +214,18 @@ export const DESIGN_STYLES: DesignStyleMeta[] = [
     shortDesc: t('Ảnh tỷ lệ rộng, nền có độ tương phản cao và CTA dễ nhận ra.', 'Wide imagery, strong contrast and clear calls to action.', 'ワイドな写真と高いコントラストを活用。', '넓은 사진과 선명한 대비, 뚜렷한 버튼을 사용합니다.'),
     accent: '#a16207', previewBadge: 'CINEMA',
   },
+  {
+    id: 'creator-links',
+    label: t('Hồ sơ & liên kết cá nhân', 'Creator Links', 'プロフィール・リンク', '프로필·링크'),
+    shortDesc: t('Tên, giới thiệu và các kênh liên hệ gọn trên điện thoại.', 'A mobile-first profile, bio and social links.', 'スマホ向けの自己紹介とリンク集。', '모바일 중심 프로필, 소개, 소셜 링크.'),
+    accent: '#6a3b64', previewBadge: 'PROFILE',
+  },
+  {
+    id: 'creator-shop',
+    label: t('Gian hàng & gợi ý mua', 'Creator Storefront', 'ストア・商品紹介', '크리에이터 스토어'),
+    shortDesc: t('Thẻ sản phẩm, lựa chọn sàn và ghi chú affiliate.', 'Product cards, platform links and affiliate disclosures.', '商品カード・販売先リンク・広告表記。', '상품 카드, 플랫폼 링크와 제휴 고지.'),
+    accent: '#9a3412', previewBadge: 'SHOP',
+  },
 ];
 
 export const DESIGN_STYLE_MAP = Object.fromEntries(

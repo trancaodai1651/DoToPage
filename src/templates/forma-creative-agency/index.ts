@@ -5,6 +5,7 @@ export const template: StudioTemplate = {
   slug: 'forma-creative-agency',
   brandName: 'DoToForma Studio',
   industry: 'agency',
+  collection: 'portfolio',
   designStyle: 'studio-portfolio',
   layout: 'agency-studio',
   defaultTheme: 'light-clean',

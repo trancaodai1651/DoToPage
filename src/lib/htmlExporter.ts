@@ -15,8 +15,10 @@ import places from '../templates/shared/media/places.webp?inline';
 import services from '../templates/shared/media/services.webp?inline';
 import catalog from '../templates/shared/media/catalog.webp?inline';
 import special from '../templates/shared/media/special.webp?inline';
+import creatorProducts from '../templates/shared/media/creator-products.webp?inline';
+import creatorPortfolio from '../templates/shared/media/creator-portfolio.webp?inline';
 
-const embeddedPhotos = { places, services, catalog, special };
+const embeddedPhotos = { places, services, catalog, special, creatorProducts, creatorPortfolio };
 
 function escapeHtml(text: string): string {
   return text
@@ -91,7 +93,7 @@ export function generateStandaloneHtml(
   const page = getTemplateModule(template.id)?.page;
   if (page) {
     const title = escapeHtml(customizer.brandNameOverride.trim() || page.title);
-    const markup = renderToStaticMarkup(createElement(page.Component, { template, lang, theme, customizer }));
+    const markup = renderToStaticMarkup(createElement(page.Component, { template, lang, theme, customizer, photoSources: embeddedPhotos }));
     return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -113,7 +115,7 @@ export function generateStandaloneHtml(
   const isSerif = ['luxury-serif', 'studio-portfolio', 'hospitality-editorial'].includes(activeStyle);
   const photo = template.photo ? TEMPLATE_PHOTOS[template.photo] : undefined;
   const photoHtml = photo
-    ? `<div class="hero-photo" role="img" aria-label="${escapeHtml(photo.alt[lang])}" style="background-image:url('${embeddedPhotos[photo.group]}');background-position:${photo.position}"></div>`
+    ? `<div class="hero-photo" role="img" aria-label="${escapeHtml(photo.alt[lang])}" style="background-image:url('${embeddedPhotos[photo.group]}');background-position:${photo.position};background-size:${photo.size}"></div>`
     : '';
 
   const navLinks = template.navItems

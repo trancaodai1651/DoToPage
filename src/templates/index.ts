@@ -1,4 +1,19 @@
 import type { LandingTemplateModule } from './shared/types';
+import dotoBioLinks from './doto-bio-links';
+import dotoCreatorMedia from './doto-creator-media';
+import dotoTiktokPicks from './doto-tiktok-picks';
+import dotoShopeeHome from './doto-shopee-home';
+import dotoAffReview from './doto-aff-review';
+import dotoAffCompare from './doto-aff-compare';
+import dotoLensPortfolio from './doto-lens-portfolio';
+import dotoDevCases from './doto-dev-cases';
+import dotoBrandDesign from './doto-brand-design';
+import dotoArchWork from './doto-arch-work';
+import dotoVideoReel from './doto-video-reel';
+import dotoLedNetwork from './doto-led-network';
+import dotoFanNight from './doto-fan-night';
+import dotoDoohStories from './doto-dooh-stories';
+import dotoFanPlanner from './doto-fan-planner';
 import * as dotoCircleLed from './doto-circle-led';
 import * as dotoStarFandom from './doto-star-fandom';
 import * as dotoRoadshowPro from './doto-roadshow-pro';
@@ -41,6 +56,21 @@ export const CIRCLE_MEDIA_TEMPLATE = dotoCircleLed.template;
 
 const modules: LandingTemplateModule[] = [
   dotoCircleLed,
+  dotoBioLinks,
+  dotoTiktokPicks,
+  dotoLensPortfolio,
+  dotoLedNetwork,
+  dotoCreatorMedia,
+  dotoShopeeHome,
+  dotoAffReview,
+  dotoDevCases,
+  dotoFanNight,
+  dotoBrandDesign,
+  dotoAffCompare,
+  dotoArchWork,
+  dotoDoohStories,
+  dotoVideoReel,
+  dotoFanPlanner,
   dotoCoastResort,
   dotoSpaceInteriors,
   dotoVowWeddings,
@@ -81,6 +111,12 @@ const modules: LandingTemplateModule[] = [
 const modulesById = new Map(modules.map((entry) => [entry.template.id, entry]));
 
 export const STUDIO_TEMPLATES = modules.map(({ template }) => template);
+
+export const FEATURED_TEMPLATES = [
+  dotoLedNetwork.template, dotoBioLinks.template, dotoTiktokPicks.template,
+  dotoShopeeHome.template, dotoAffReview.template, dotoLensPortfolio.template,
+  dotoDevCases.template, dotoFanNight.template, dotoCoastResort.template,
+];
 
 export function getTemplateModule(id: string): LandingTemplateModule | undefined {
   return modulesById.get(id);

@@ -31,7 +31,7 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | `src-tauri/capabilities/default.json` | Quy định quyền bảo mật theo mô hình Capability của Tauri v2 cho cửa sổ `main` (`core:default`, `opener:default`). |
 | `src-tauri/src/main.rs` | Điểm vào chương trình Desktop (ẩn console Windows ở bản release) và gọi `dotopage_lib::run()`. |
 | `src-tauri/src/lib.rs` | Triển khai 5 lệnh native Tauri: `get_runtime_info` (nhận diện Desktop & hệ điều hành), `export_landing_html` (lưu file `.html` vào `Documents/DoToPageExports`), `list_exported_files`, `save_custom_collection` và `load_custom_collection`. |
-| `src-tauri/icons/*` | Bộ biểu tượng ứng dụng Desktop chuẩn PNG (`32x32`, `136x136`, `136x136@2x`) và Windows ICO (`icon.ico`). |
+| `src-tauri/icons/*` | Bộ biểu tượng ứng dụng Desktop chuẩn PNG (`32x32`, `128x128`, `128x128@2x`) và Windows ICO (`icon.ico`). |
 
 ---
 
@@ -42,7 +42,7 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | `src/main.tsx` | Khởi tạo React Root và gắn component `<App />` cùng stylesheet `index.css` vào `#root`. |
 | `src/index.css` | Nạp Tailwind CSS v4; định nghĩa 10 lớp nền đa chủ đề (`.theme-bg-*`), lớp bề mặt cho các trường phái UI (`.style-neubrutalism-*`, `.style-neumorphism-*`, `.style-claymorphism-*`, `.style-luxury-*`, `.style-cyber-surface`, `.glass-specular`), hiệu ứng nghiêng 3D + glare (`.doto-tilt-card`), quét sáng nút (`.doto-btn-fx`) và vòng phản hồi khi nhấp. |
 | `src/types.ts` | Tập trung toàn bộ kiểu dữ liệu TypeScript cho dự án: `Language`, `ThemeId`, `DesignStyleId`, `IndustryId`, `LayoutVariant`, `DeviceViewport`, `StudioTemplate`, `CustomizerState`, `RuntimeInfo`. |
-| `src/App.tsx` | Bộ điều phối chính của DoToPage: quản lý trạng thái ngôn ngữ, nền mặc định `light-clean`, tìm kiếm có hoặc không dấu, liên kết `?mau=<slug>` / tab (`Tất cả`, `LED & Roadshow`, `Nổi bật`, `Đã lưu`) / 16 phong cách UI / 29 ngành nghề, gắn `ClickFeedback` nếu người dùng bật, truyền cờ `allowHtmlExport={runtime.isTauri}` để ẩn HTML trên Web, và thanh điều hướng đáy cho điện thoại. |
+| `src/App.tsx` | Bộ điều phối chính của DoToPage: quản lý trạng thái ngôn ngữ, nền mặc định `light-clean`, tìm kiếm có hoặc không dấu, liên kết `?mau=<slug>` / tab (`Tất cả`, `LED & Roadshow`, `Nổi bật`, `Đã lưu`) / 18 phong cách UI / 32 ngành nghề, gắn `ClickFeedback` nếu người dùng bật, truyền cờ `allowHtmlExport={runtime.isTauri}` để ẩn HTML trên Web, và thanh điều hướng đáy cho điện thoại. |
 | `src/lib/tauriBridge.ts` | Lớp cầu nối đa môi trường: phát hiện chạy trong Tauri v2 hay trình duyệt Web (`isTauriRuntime`), gọi `invoke` của Tauri để lưu file/yêu thích và tự fallback về `localStorage` khi ở chế độ Web. |
 | `src/lib/htmlExporter.ts` | Sinh file `.html` độc lập hoàn chỉnh (kèm CSS đúng theo phong cách UI, nền, màu nhấn, ngôn ngữ và `@media` tối ưu Desktop/Tablet/Phone). Chỉ được kích hoạt ở bản Tauri v2 Desktop. |
 
@@ -56,8 +56,8 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | `src/data/localized.ts` | Tạo đối tượng văn bản theo bốn ngôn ngữ. |
 | `src/data/i18n.ts` | Từ điển toàn bộ nhãn giao diện DoToPage cho 4 ngôn ngữ: Tiếng Việt (`vi`), English (`en`), 日本語 (`ja`), 한국어 (`ko`). |
 | `src/data/themes.ts` | Cấu hình chi tiết 9 chế độ Đa Nền (màu swatch, lớp nền, lớp bề mặt, màu chữ, nút, style xuất HTML), bắt đầu bằng `light-clean` làm mặc định. |
-| `src/data/designStyles.ts` | Danh mục 16 phong cách UI/UX, gồm các phong cách theo tác vụ như đặt lịch dịch vụ, giới thiệu dự án, danh mục sản phẩm, lưu trú, cộng đồng, báo giá B2B và hình ảnh điện ảnh. |
-| `src/data/industries.ts` | Danh mục 29 ngành nghề đa dạng (bao gồm ngành `dooh-media` cho Quảng cáo LED & Fandom) cùng tên 4 ngôn ngữ và màu nhận diện. |
+| `src/data/designStyles.ts` | Danh mục 18 phong cách UI/UX, gồm các phong cách theo tác vụ như đặt lịch dịch vụ, giới thiệu dự án, danh mục sản phẩm, lưu trú, cộng đồng, báo giá B2B và hình ảnh điện ảnh. |
+| `src/data/industries.ts` | Danh mục 32 ngành nghề đa dạng (bao gồm ngành `dooh-media` cho Quảng cáo LED & Fandom) cùng tên 4 ngôn ngữ và màu nhận diện. |
 
 ---
 
@@ -67,9 +67,10 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | :--- | :--- |
 | `src/components/OrderDialog.tsx` | Gắn mã và liên kết của mẫu vào lời nhắn, mở Messenger, Zalo, Telegram hoặc email, kèm thao tác sao chép. |
 | `src/components/Navbar.tsx` | Thanh header cố định hiển thị thương hiệu `DoToPage`, badge chế độ chạy, nút bật/tắt `Hiệu ứng khi nhấp`, trình chọn 9 chế độ Đa Nền và trình chọn 4 Ngôn ngữ. |
-| `src/components/HeroBanner.tsx` | Khu vực giới thiệu đầu trang với thông số (`36` mẫu, `21` ngành, `10` phong cách, `10` nền), nút mở nhanh mẫu CIRCLE M, dải chọn nền nhanh và bộ lọc phong cách. |
-| `src/components/TemplateCard.tsx` | Thẻ hiển thị từng mẫu `DoTo`: render bản thu nhỏ trực quan theo đúng phong cách UI của mẫu đó, hỗ trợ nghiêng 3D + glare spotlight theo vị trí chuột, nút yêu thích, nút `Xem trực tiếp` (và ẩn nút `HTML` khi ở bản Web). |
-| `src/components/StudioPreviewModal.tsx` | Trình xem trước toàn màn hình được tối ưu thanh công cụ 1 hàng gọn đẹp: chuyển khung hình Desktop / Tablet (768px) / Phone (390px), đổi nền, đổi ngôn ngữ, mở bảng `Tùy biến UI` (đổi tên thương hiệu, đổi nóng 16 phong cách UI, đổi màu nhấn, mở liên hệ cho mẫu đang xem). Chỉ hiện `Mã HTML` và `Lưu .HTML` khi chạy trên Tauri Desktop. |
+| `src/components/HeroBanner.tsx` | Giới thiệu thư viện và điều khiển carousel mẫu theo ngành, phong cách. |
+| `src/components/TemplateCard.tsx` | Thẻ thư viện với thumbnail, lưu yêu thích, xem trực tiếp và đặt mẫu. |
+| `src/components/TemplateMiniature.tsx` | Dựng bản thu nhỏ từ tên, headline, tóm tắt và các mục nổi bật của mẫu. |
+| `src/components/StudioPreviewModal.tsx` | Trình xem trước toàn màn hình được tối ưu thanh công cụ 1 hàng gọn đẹp: chuyển khung hình Desktop / Tablet (768px) / Phone (390px), đổi nền, đổi ngôn ngữ, mở bảng `Tùy biến UI` (đổi tên thương hiệu, đổi nóng 18 phong cách UI, đổi màu nhấn, nhập hồ sơ và liên kết cho mẫu hỗ trợ, mở liên hệ cho mẫu đang xem). Chỉ hiện `Mã HTML` và `Lưu .HTML` khi chạy trên Tauri Desktop. |
 | `src/components/ClickFeedback.tsx` | Hiển thị một vòng phản hồi ngắn khi nhấp nút hoặc liên kết bằng chuột nếu tùy chọn được bật. |
 
 ---
@@ -78,7 +79,7 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 
 | Tệp | Chức năng |
 | :--- | :--- |
-| `src/templates/index.ts` | Đăng ký 36 module, giữ thứ tự hiển thị trong thư viện và tra cứu module theo ID. |
+| `src/templates/index.ts` | Đăng ký 51 module, giữ thứ tự hiển thị trong thư viện và tra cứu module theo ID. |
 | `src/templates/shared/industryTemplate.ts` | Tạo cấu hình mẫu từ dữ liệu ngành, lựa chọn, hạng mục dịch vụ và câu hỏi thường gặp. |
 | `src/templates/shared/photoData.ts` | Ánh xạ mã ảnh đến tệp, vị trí và mô tả bản địa hóa. |
 | `src/templates/shared/TemplatePhoto.tsx` | Hiển thị một ảnh trong bộ ảnh ghép WebP ở thẻ thư viện và hero. |
@@ -87,6 +88,15 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 | `src/templates/shared/media/services.webp` | Ảnh nha khoa, gara, nhà xưởng và tủ sách cộng đồng. |
 | `src/templates/shared/media/catalog.webp` | Ảnh kho hàng, sản phẩm chăm sóc cá nhân, lớp học và DOOH. |
 | `src/templates/shared/media/special.webp` | Ảnh xe điện, phòng tập, phòng thu và thời trang. |
+| `src/templates/shared/ShowcasePage.tsx` | Dựng hồ sơ cá nhân, gian hàng, affiliate, case study và trang chiến dịch theo biến thể. |
+| `src/templates/shared/showcase.css` | Bố cục và kiểu hiển thị cho các biến thể Showcase, dùng trong HTML xuất độc lập. |
+| `src/templates/shared/showcaseTemplate.tsx` | Ghép nội dung từng mẫu thành module, liên kết component và ánh xạ trường nhập liên kết. |
+| `src/templates/shared/showcaseTypes.ts` | Định nghĩa bố cục, nội dung, mục sản phẩm và bước triển khai của Showcase. |
+| `src/templates/shared/showcaseFields.ts` | Khai báo trường mạng xã hội, gian hàng và liên kết từng sản phẩm. |
+| `src/templates/shared/showcaseLinks.ts` | Kiểm tra URL HTTPS, địa chỉ email và tên miền TikTok Shop hoặc Shopee trước khi tạo liên kết. |
+| `src/templates/shared/showcaseDraft.ts` | Đọc, lưu và đặt lại bản nháp theo mã mẫu trên thiết bị. |
+| `src/templates/shared/media/creator-portfolio.webp` | Chín ảnh minh họa chân dung, dự án và sự kiện LED/Fandom. |
+| `src/templates/shared/media/creator-products.webp` | Chín ảnh minh họa sản phẩm cho mẫu TikTok Shop, Shopee và affiliate. |
 | `src/templates/shared/types.ts` | Quy định dữ liệu đầu vào cho renderer và các phần tùy chọn của module gồm trang riêng, hình thu nhỏ và hero tương tác. |
 | `src/templates/shared/LandingPageRenderer.tsx` | Hiển thị trang riêng của module nếu có. Với mẫu dùng bố cục chung, dựng navbar, hero, nội dung, giá, FAQ, CTA và footer theo cấu hình. |
 | `src/templates/shared/HeroVisualShowcase.tsx` | Cung cấp hero dùng chung cho nhóm DOOH, tài chính và chăm sóc sức khỏe, cùng hero mặc định dựa trên dữ liệu từng mẫu. |
@@ -101,17 +111,32 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 | `src/templates/auraglass-spatial-ai/index.ts` | DoToWorkspace |
 | `src/templates/aurelia-real-estate/index.ts` | DoToEstates |
 | `src/templates/cargopulse-logistics/index.ts` | DoToCargo Global |
+| `src/templates/doto-aff-compare/index.ts` | DoToCompare |
+| `src/templates/doto-aff-review/index.ts` | DoToReview Links |
+| `src/templates/doto-arch-work/index.ts` | DoToArch Works |
+| `src/templates/doto-bio-links/index.ts` | DoToBio Links |
+| `src/templates/doto-brand-design/index.ts` | DoToBrand Design |
 | `src/templates/doto-circle-led/index.ts` | DoToCircle Media |
 | `src/templates/doto-coast-resort/index.ts` | DoToCoast Resort |
 | `src/templates/doto-community-books/index.ts` | DoToCommunity |
+| `src/templates/doto-creator-media/index.ts` | DoToCreator Media |
+| `src/templates/doto-dev-cases/index.ts` | DoToDev Cases |
+| `src/templates/doto-dooh-stories/index.ts` | DoToDOOH Stories |
+| `src/templates/doto-fan-night/index.ts` | DoToFan Night |
+| `src/templates/doto-fan-planner/index.ts` | DoToFan Planner |
 | `src/templates/doto-garage-service/index.ts` | DoToGarage |
+| `src/templates/doto-led-network/index.ts` | DoToLED Network |
+| `src/templates/doto-lens-portfolio/index.ts` | DoToLens Portfolio |
 | `src/templates/doto-ooh-agency/index.ts` | DoToOOH Agency |
 | `src/templates/doto-phin-cafe/index.ts` | DoToPhin Café |
 | `src/templates/doto-precision-manufacturing/index.ts` | DoToPrecision |
 | `src/templates/doto-roadshow-pro/index.ts` | DoToRoadshow |
+| `src/templates/doto-shopee-home/index.ts` | DoToShopee Home |
 | `src/templates/doto-smile-dental/index.ts` | DoToSmile Dental |
 | `src/templates/doto-space-interiors/index.ts` | DoToSpace Interiors |
 | `src/templates/doto-star-fandom/index.ts` | DoToStar LED |
+| `src/templates/doto-tiktok-picks/index.ts` | DoToTikTok Shop |
+| `src/templates/doto-video-reel/index.ts` | DoToReel Portfolio |
 | `src/templates/doto-vow-weddings/index.ts` | DoToVow Wedding |
 | `src/templates/forma-creative-agency/index.ts` | DoToForma Studio |
 | `src/templates/heliogrid-solar/index.ts` | DoToSolar Grid |
@@ -141,7 +166,6 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 | `src/templates/doto-circle-led/content.ts` | Định nghĩa các nhóm dịch vụ, chiến dịch, liên kết dự án và nhãn bản địa hóa của CIRCLE M. |
 | `src/templates/doto-circle-led/Landing.tsx` | Dựng trang hồ sơ CIRCLE M và điều hướng trong trang ở chế độ xem trước. Trình xuất HTML dùng cùng component. |
 | `src/templates/doto-circle-led/styles.css` | Định dạng màu sắc, bố cục đáp ứng và biến thể kiểu của CIRCLE M, dùng cho cả xem trước và HTML xuất ra. |
-| `src/templates/doto-circle-led/Thumbnail.tsx` | Dựng hình thu nhỏ CIRCLE M cho thẻ thư viện. |
 | `src/templates/auraglass-spatial-ai/HeroVisual.tsx` | Dựng bảng điều khiển AI của DoToWorkspace. |
 | `src/templates/soundwave-media-creator/HeroVisual.tsx` | Dựng hero dạng trình phát podcast và các nút mô phỏng của DoToWave Studio. |
 | `src/templates/synthconf-events/HeroVisual.tsx` | Dựng vé hội nghị minh họa cho DoToConf 26. |

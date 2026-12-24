@@ -4,7 +4,6 @@ import { CircleMediaLanding } from './Landing';
 import css from './styles.css?raw';
 import './styles.css';
 
-export { Thumbnail } from './Thumbnail';
 
 export const page = { Component: CircleMediaLanding, css, title: 'CIRCLE M / CM Media' };
 

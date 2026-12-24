@@ -20,7 +20,7 @@ import { UI_TEXT } from './data/i18n';
 import { THEMES } from './data/themes';
 import { INDUSTRIES, INDUSTRY_MAP } from './data/industries';
 import { DESIGN_STYLES, DESIGN_STYLE_MAP } from './data/designStyles';
-import { STUDIO_TEMPLATES } from './templates';
+import { FEATURED_TEMPLATES, STUDIO_TEMPLATES } from './templates';
 import { OrderDialog, ORDER_TEXT } from './components/OrderDialog';
 import { localize as t } from './data/localized';
 import {
@@ -34,17 +34,30 @@ import { HeroBanner } from './components/HeroBanner';
 import { TemplateCard } from './components/TemplateCard';
 import { StudioPreviewModal } from './components/StudioPreviewModal';
 import { ClickFeedback } from './components/ClickFeedback';
+import { readShowcaseDraft } from './templates/shared/showcaseDraft';
 
-type ViewTab = 'all' | 'dooh' | 'featured' | 'favorites';
+type ViewTab = 'all' | 'dooh' | 'personal' | 'commerce' | 'portfolio' | 'featured' | 'favorites';
 
 const filterLabels = {
   industry: t('Ngành nghề', 'Industry', '業種', '업종'),
   style: t('Phong cách', 'Style', 'スタイル', '스타일'),
   search: t('Tìm ngành, tên mẫu hoặc phong cách', 'Find an industry, template or style', '業種・テンプレート・スタイルを検索', '업종, 템플릿 또는 스타일 검색'),
   select: t('Chọn một mẫu để xem chi tiết hoặc liên hệ đặt làm.', 'Preview a template or contact us to order it.', 'プレビューで詳細を確認し、制作を相談できます。', '템플릿을 미리 보거나 제작을 문의하세요.'),
+  personal: t('Trang cá nhân', 'Personal Pages', '個人ページ', '개인 페이지'),
+  commerce: t('TikTok Shop, Shopee & Affiliate', 'TikTok Shop, Shopee & Affiliate', 'TikTok Shop・Shopee・アフィリエイト', '틱톡샵·쇼피·어필리에이트'),
+  portfolio: t('Portfolio', 'Portfolio', 'ポートフォリオ', '포트폴리오'),
 };
 
-const featuredTemplate = STUDIO_TEMPLATES.find((template) => template.slug === 'doto-coast-resort') ?? STUDIO_TEMPLATES[0];
+function matchesCollection(template: StudioTemplate, tab: ViewTab) {
+  switch (tab) {
+    case 'dooh': return template.industry === 'dooh-media';
+    case 'personal': return template.collection === 'personal' || template.collection === 'commerce';
+    case 'commerce':
+    case 'portfolio': return template.collection === tab;
+    case 'featured': return Boolean(template.isFeatured);
+    default: return true;
+  }
+}
 
 function normalizeSearch(value: string) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/đ/g, 'd');
@@ -109,8 +122,7 @@ export const App: React.FC = () => {
 
   const filteredTemplates = useMemo(() => {
     return STUDIO_TEMPLATES.filter((t) => {
-      if (activeTab === 'dooh' && t.industry !== 'dooh-media') return false;
-      if (activeTab === 'featured' && !t.isFeatured) return false;
+      if (!matchesCollection(t, activeTab)) return false;
       if (activeTab === 'favorites' && !favorites.includes(t.id)) return false;
       if (selectedStyle !== 'all' && t.designStyle !== selectedStyle) return false;
       if (selectedIndustry !== 'all' && t.industry !== selectedIndustry) return false;
@@ -138,6 +150,7 @@ export const App: React.FC = () => {
       brandNameOverride: '',
       accentOverride: '',
       styleOverride: null,
+      ...readShowcaseDraft(tpl.id),
     });
     const res = await exportHtmlFile(`${tpl.slug}-${tpl.designStyle}-${lang}.html`, html);
     showToast(
@@ -154,16 +167,20 @@ export const App: React.FC = () => {
     setSearchQuery('');
   };
 
-  const tabs: { id: ViewTab; label: string; count: number }[] = [
-    { id: 'all', label: ui.tabAll, count: STUDIO_TEMPLATES.length },
-    { id: 'featured', label: ui.tabFeatured, count: STUDIO_TEMPLATES.filter((t) => t.isFeatured).length },
-    { id: 'dooh', label: ui.tabDooh, count: STUDIO_TEMPLATES.filter((t) => t.industry === 'dooh-media').length },
-    { id: 'favorites', label: ui.tabFavorites, count: favorites.length },
+  const tabs: { id: ViewTab; label: string }[] = [
+    { id: 'all', label: ui.tabAll },
+    { id: 'dooh', label: ui.tabDooh },
+    { id: 'personal', label: filterLabels.personal[lang] },
+    { id: 'commerce', label: filterLabels.commerce[lang] },
+    { id: 'portfolio', label: filterLabels.portfolio[lang] },
+    { id: 'featured', label: ui.tabFeatured },
+    { id: 'favorites', label: ui.tabFavorites },
   ];
 
   const selectTab = (id: ViewTab) => {
     setActiveTab(id);
-    if (id === 'dooh') setSelectedIndustry('all');
+    setSelectedIndustry('all');
+    setSelectedStyle('all');
   };
 
   return (
@@ -187,7 +204,8 @@ export const App: React.FC = () => {
           totalCount={STUDIO_TEMPLATES.length}
           industryCount={industryCount}
           styleCount={DESIGN_STYLES.length - 1}
-          featured={featuredTemplate}
+          featured={FEATURED_TEMPLATES}
+          overlayOpen={Boolean(previewTemplate || order)}
           onPreview={setPreviewTemplate}
           onContact={() => setOrder({})}
         />
@@ -225,11 +243,10 @@ export const App: React.FC = () => {
                     value={selectedIndustry}
                     onChange={(event) => {
                       setSelectedIndustry(event.target.value as IndustryId);
-                      if (activeTab === 'dooh') setActiveTab('all');
                     }}
                     className={`min-h-11 w-full cursor-pointer truncate rounded-xl border px-2.5 text-sm font-semibold ${theme.buttonSecondaryClass}`}
                   >
-                    {INDUSTRIES.map((industry) => <option value={industry.id} key={industry.id}>{industry.label[lang]}</option>)}
+                    {INDUSTRIES.filter((industry) => industry.id === 'all' || STUDIO_TEMPLATES.some((template) => template.industry === industry.id && matchesCollection(template, activeTab))).map((industry) => <option value={industry.id} key={industry.id}>{industry.label[lang]}</option>)}
                   </select>
                 </label>
                 <label className="flex min-w-0 flex-col gap-1 text-xs font-bold">
@@ -239,18 +256,18 @@ export const App: React.FC = () => {
                     onChange={(event) => setSelectedStyle(event.target.value as DesignStyleId)}
                     className={`min-h-11 w-full cursor-pointer truncate rounded-xl border px-2.5 text-sm font-semibold ${theme.buttonSecondaryClass}`}
                   >
-                    {DESIGN_STYLES.map((style) => <option value={style.id} key={style.id}>{style.label[lang]}</option>)}
+                    {DESIGN_STYLES.filter((style) => style.id === 'all' || STUDIO_TEMPLATES.some((template) => template.designStyle === style.id && matchesCollection(template, activeTab))).map((style) => <option value={style.id} key={style.id}>{style.label[lang]}</option>)}
                   </select>
                 </label>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              {tabs.map(({ id, label, count }) => (
+              {tabs.map(({ id, label }) => (
                 <button
                   type="button" key={id} onClick={() => selectTab(id)} aria-pressed={activeTab === id}
                   className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-bold ${activeTab === id ? 'bg-[#193e31] text-white' : 'border '+theme.borderClass+' '+theme.textSecondaryClass}`}
                 >
-                  {label} <span className="opacity-70">{count}</span>
+                  {label} <span className="opacity-70">{id === 'favorites' ? favorites.length : STUDIO_TEMPLATES.filter((template) => matchesCollection(template, id)).length}</span>
                 </button>
               ))}
               {(searchQuery || selectedIndustry !== 'all' || selectedStyle !== 'all') && (
@@ -317,10 +334,10 @@ export const App: React.FC = () => {
       </footer>
 
       <nav aria-label="Mobile quick actions" className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t px-2 py-2 sm:hidden ${theme.surfaceElevatedClass} ${theme.borderClass}`}>
-        <a href="#library-controls" className="flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-xs font-bold">
+        <a href="#library-controls" onClick={() => selectTab('all')} className="flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-xs font-bold">
           <SlidersHorizontal className="size-4" /> {ui.tabAll}
         </a>
-        <a href="#library-controls" onClick={() => setActiveTab('favorites')} className="flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-xs font-bold">
+        <a href="#library-controls" onClick={() => selectTab('favorites')} className="flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-xs font-bold">
           <Heart className="size-4" /> {ui.tabFavorites}
         </a>
         <button type="button" onClick={() => setOrder({})} className="flex cursor-pointer flex-col items-center gap-1 rounded-lg bg-[#193e31] px-4 py-1 text-xs font-bold text-white">
@@ -331,6 +348,7 @@ export const App: React.FC = () => {
       {/* Interactive Live Preview Studio Modal */}
       {previewTemplate && (
         <StudioPreviewModal
+          key={previewTemplate.id}
           template={previewTemplate}
           initialLang={lang}
           initialThemeId={previewTemplate.defaultTheme}

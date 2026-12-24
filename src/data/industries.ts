@@ -142,6 +142,9 @@ export const INDUSTRIES: IndustryMeta[] = [
   { id: 'manufacturing', label: t('Sản xuất & gia công', 'Manufacturing', '製造・加工', '제조·가공'), icon: 'Factory', accent: '#254e83' },
   { id: 'nonprofit', label: t('Phi lợi nhuận', 'Nonprofit', '非営利団体', '비영리 단체'), icon: 'HandHeart', accent: '#166534' },
   { id: 'cafe-bakery', label: t('Cà phê & bánh', 'Cafés & Bakeries', 'カフェ・ベーカリー', '카페·베이커리'), icon: 'Coffee', accent: '#a65026' },
+  { id: 'personal-brand', label: t('Thương hiệu cá nhân', 'Personal Brand', '個人ブランド', '개인 브랜드'), icon: 'UserRound', accent: '#713b67' },
+  { id: 'marketplace-seller', label: t('Bán hàng TikTok Shop & Shopee', 'TikTok Shop & Shopee Sellers', 'TikTok Shop・Shopee 出店', '틱톡샵·쇼피 판매자'), icon: 'Store', accent: '#9a3412' },
+  { id: 'affiliate-commerce', label: t('Affiliate TikTok Shop & Shopee', 'TikTok Shop & Shopee Affiliates', 'TikTok Shop・Shopee アフィリエイト', '틱톡샵·쇼피 어필리에이트'), icon: 'Link2', accent: '#0f766e' },
 ];
 
 export const INDUSTRY_MAP = Object.fromEntries(

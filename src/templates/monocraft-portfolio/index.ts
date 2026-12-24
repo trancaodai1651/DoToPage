@@ -5,6 +5,7 @@ export const template: StudioTemplate = {
   slug: 'monocraft-portfolio',
   brandName: 'DoToCraft Studio',
   industry: 'agency',
+  collection: 'portfolio',
   designStyle: 'minimal-editorial',
   layout: 'agency-studio',
   defaultTheme: 'light-clean',

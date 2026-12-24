@@ -4,7 +4,11 @@ import { localize as t } from '../../data/localized';
 const positions = ['left top', 'right top', 'left bottom', 'right bottom'] as const;
 
 function photo(group: 'places' | 'services' | 'catalog' | 'special', quadrant: number, alt: ReturnType<typeof t>) {
-  return { group, position: positions[quadrant], alt };
+  return { group, position: positions[quadrant], alt, size: '200% 200%' };
+}
+
+function focusPhoto(group: 'creatorProducts' | 'creatorPortfolio', cell: number, alt: ReturnType<typeof t>) {
+  return { group, position: `${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`, alt, size: '300% 300%' };
 }
 
 export const TEMPLATE_PHOTOS = {
@@ -24,4 +28,24 @@ export const TEMPLATE_PHOTOS = {
   fitness: photo('special', 1, t('Buổi tập cùng huấn luyện viên', 'Session with a fitness coach', 'トレーナーとのトレーニング', '트레이너와 함께하는 운동')),
   studio: photo('special', 2, t('Phòng thu podcast', 'Podcast recording studio', 'ポッドキャスト収録スタジオ', '팟캐스트 녹음 스튜디오')),
   fashion: photo('special', 3, t('Bộ sưu tập thời trang trung tính', 'Neutral fashion collection', 'ニュートラルなファッション', '중성 색조 패션 컬렉션')),
-} satisfies Record<TemplatePhotoId, ReturnType<typeof photo>>;
+  'desk-fan': focusPhoto('creatorProducts', 0, t("Quạt bàn nhỏ", "Small desk fan", "小型デスクファン", "미니 탁상 선풍기")),
+  'tumbler': focusPhoto('creatorProducts', 1, t("Ly giữ nhiệt", "Insulated tumbler", "保温タンブラー", "보온 텀블러")),
+  'cable-kit': focusPhoto('creatorProducts', 2, t("Túi đựng cáp", "Cable pouch", "ケーブルポーチ", "케이블 파우치")),
+  'spice-jars': focusPhoto('creatorProducts', 3, t("Hũ gia vị", "Spice jars", "スパイス容器", "향신료 용기")),
+  'containers': focusPhoto('creatorProducts', 4, t("Hộp đựng xếp chồng", "Stackable containers", "積み重ね収納", "적층 보관함")),
+  'travel-pouches': focusPhoto('creatorProducts', 5, t("Túi sắp xếp hành lý", "Travel packing pouches", "旅行用収納ポーチ", "여행용 정리 파우치")),
+  'serum': focusPhoto('creatorProducts', 6, t("Chai serum minh họa", "Illustrative serum bottle", "美容液ボトルのイメージ", "세럼 병 예시")),
+  'planner': focusPhoto('creatorProducts', 7, t("Sổ kế hoạch", "Desk planner", "デスクプランナー", "데스크 플래너")),
+  'tripod': focusPhoto('creatorProducts', 8, t("Chân đỡ điện thoại", "Phone tripod", "スマートフォン三脚", "휴대폰 삼각대")),
+  'creator-portrait': focusPhoto('creatorPortfolio', 0, t("Chân dung nhà sáng tạo minh họa", "Illustrative creator portrait", "クリエイターのイメージ", "크리에이터 이미지")),
+  'developer-portrait': focusPhoto('creatorPortfolio', 1, t("Chân dung lập trình viên minh họa", "Illustrative developer portrait", "開発者のイメージ", "개발자 이미지")),
+  'photographer-portrait': focusPhoto('creatorPortfolio', 2, t("Chân dung nhiếp ảnh gia minh họa", "Illustrative photographer portrait", "写真家のイメージ", "사진가 이미지")),
+  'brand-project': focusPhoto('creatorPortfolio', 3, t("Dự án bao bì minh họa", "Illustrative brand packaging project", "パッケージ制作例", "패키지 프로젝트 예시")),
+  'coast-project': focusPhoto('creatorPortfolio', 4, t("Ảnh phong cảnh ven biển", "Coastal landscape photograph", "海岸の風景写真", "해안 풍경 사진")),
+  'interior-project': focusPhoto('creatorPortfolio', 5, t("Dự án nội thất minh họa", "Illustrative interiors project", "インテリア制作例", "인테리어 프로젝트 예시")),
+  'video-project': focusPhoto('creatorPortfolio', 6, t("Bàn dựng video", "Video editing desk", "映像編集デスク", "영상 편집 작업대")),
+  'city-led': focusPhoto('creatorPortfolio', 7, t("Màn hình LED ngoài trời", "Outdoor LED display", "屋外LEDディスプレイ", "옥외 LED 디스플레이")),
+  'fan-event': focusPhoto('creatorPortfolio', 8, t("Khán giả ở buổi biểu diễn minh họa", "Illustrative live event audience", "ライブ観客のイメージ", "공연 관객 이미지")),
+} satisfies Record<TemplatePhotoId, { group: string; position: string; alt: ReturnType<typeof t>; size: string }>;
+
+export type PhotoSources = Partial<Record<(typeof TEMPLATE_PHOTOS)[TemplatePhotoId]['group'], string>>;

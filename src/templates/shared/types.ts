@@ -3,10 +3,12 @@ import type {
   CustomizerState,
   DeviceViewport,
   Language,
+  LocalizedText,
   StudioTemplate,
   TemplateDesignStyle,
   ThemeConfig,
 } from '../../types';
+import type { PhotoSources } from './photoData';
 
 export interface LandingPageProps {
   template: StudioTemplate;
@@ -14,6 +16,7 @@ export interface LandingPageProps {
   theme: ThemeConfig;
   customizer: CustomizerState;
   viewport?: DeviceViewport;
+  photoSources?: PhotoSources;
 }
 
 export interface HeroVisualProps {
@@ -30,6 +33,14 @@ export interface HeroVisualProps {
 export interface LandingTemplateModule {
   template: StudioTemplate;
   HeroVisual?: ComponentType<HeroVisualProps>;
-  Thumbnail?: ComponentType<Pick<LandingPageProps, 'template' | 'lang'>>;
+  linkFields?: readonly LinkField[];
+  profile?: boolean;
   page?: { Component: ComponentType<LandingPageProps>; css: string; title: string };
+}
+
+export interface LinkField {
+  id: string;
+  label: LocalizedText;
+  marketplace?: 'tiktok' | 'shopee';
+  email?: boolean;
 }

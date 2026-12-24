@@ -32,6 +32,18 @@ import { exportHtmlFile } from '../lib/tauriBridge';
 import { getTemplateModule } from '../templates';
 import { ORDER_TEXT } from './OrderDialog';
 import { LandingPageRenderer } from '../templates/shared/LandingPageRenderer';
+import { resolveShowcaseLink } from '../templates/shared/showcaseLinks';
+import { readShowcaseDraft, saveShowcaseDraft } from '../templates/shared/showcaseDraft';
+import { localize as t } from '../data/localized';
+
+const showcaseFields = {
+  name: t('Tên hiển thị', 'Display name', '表示名', '표시 이름'),
+  handle: t('Tên người dùng', 'Username', 'ユーザー名', '사용자 이름'),
+  bio: t('Giới thiệu cá nhân', 'Profile bio', '自己紹介', '프로필 소개'),
+  links: t('Liên kết và sản phẩm', 'Links and products', 'リンク・商品', '링크와 상품'),
+  invalid: t('Kiểm tra địa chỉ email hoặc liên kết đúng sàn bằng HTTPS.', 'Check the email or use an HTTPS link to the correct platform.', 'メールアドレスまたは正しい販売先のHTTPSリンクをご確認ください。', '이메일 주소 또는 올바른 플랫폼의 HTTPS 링크를 확인하세요.'),
+  saved: t('Thông tin hồ sơ và liên kết được lưu trên thiết bị này.', 'Your profile and links are saved on this device.', 'プロフィールとリンクはこの端末に保存されます。', '프로필과 링크는 이 기기에 저장됩니다.'),
+};
 
 interface StudioPreviewModalProps {
   template: StudioTemplate;
@@ -77,13 +89,12 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
   const [copied, setCopied] = useState(false);
   const [exportHtml, setExportHtml] = useState<typeof generateStandaloneHtml | null>(null);
 
-  const [customizer, setCustomizer] = useState<CustomizerState>({
+  const [customizer, setCustomizer] = useState<CustomizerState>(() => ({
     brandNameOverride: '',
     accentOverride: '',
     styleOverride: null,
-
-
-  });
+    ...readShowcaseDraft(template.id),
+  }));
 
   const ui = UI_TEXT[lang];
   const templateModule = getTemplateModule(template.id);
@@ -91,6 +102,14 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
   const activeStyle: TemplateDesignStyle = customizer.styleOverride || template.designStyle;
   const activeStyleMeta = DESIGN_STYLE_MAP[activeStyle];
   const effectiveAccent = customizer.accentOverride || template.accentHex;
+  const styleOptions = DESIGN_STYLES.filter(({ id }) => id !== 'all');
+  const hasLinkFields = Boolean(templateModule?.linkFields?.length);
+  const hasShowcaseDraft = Boolean(hasLinkFields || templateModule?.profile);
+  const { links, profileName, profileBio, profileHandle } = customizer;
+
+  useEffect(() => {
+    if (hasShowcaseDraft) saveShowcaseDraft(template.id, { links, profileName, profileBio, profileHandle });
+  }, [hasShowcaseDraft, links, profileBio, profileHandle, profileName, template.id]);
 
   useEffect(() => {
     if (!allowHtmlExport) return;
@@ -400,14 +419,56 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
                 />
               </div>
 
-              {/* Live Switch 10 UI/UX Design Styles */}
+              {templateModule?.profile && (
+                <fieldset className="grid gap-2">
+                  {(['profileName', 'profileHandle', 'profileBio'] as const).map((field, index) => (
+                    <label key={field} className="grid gap-1 text-xs font-bold text-slate-300">
+                      {[showcaseFields.name, showcaseFields.handle, showcaseFields.bio][index][lang]}
+                      <input
+                        type="text" maxLength={field === 'profileBio' ? 400 : 90} value={customizer[field] || ''}
+                        onChange={(event) => setCustomizer((current) => ({ ...current, [field]: event.target.value }))}
+                        className="min-h-10 rounded-xl border border-white/15 bg-white/5 px-3 text-sm text-white"
+                      />
+                    </label>
+                  ))}
+                </fieldset>
+              )}
+
+              {hasLinkFields && (
+                <fieldset className="grid gap-2">
+                  <legend className="mb-1 text-xs font-bold text-slate-300">{showcaseFields.links[lang]}</legend>
+                  <p className="text-xs text-slate-400">{showcaseFields.saved[lang]}</p>
+                  {templateModule?.linkFields?.map((field) => {
+                    const value = links?.[field.id] ?? '';
+                    const invalid = Boolean(value.trim() && !resolveShowcaseLink(field, value));
+                    const errorId = `showcase-link-error-${field.id}`;
+                    return (
+                      <label key={field.id} className="grid gap-1 text-xs font-bold text-slate-300">
+                        {field.label[lang]}
+                        <input
+                          type={field.email ? 'email' : 'url'} maxLength={2048} value={value}
+                          placeholder={field.email ? 'name@example.com' : 'https://'}
+                          aria-invalid={invalid || undefined} aria-describedby={invalid ? errorId : undefined}
+                          onChange={(event) => setCustomizer((current) => ({
+                            ...current, links: { ...current.links, [field.id]: event.target.value },
+                          }))}
+                          className="min-h-10 rounded-xl border border-white/15 bg-white/5 px-3 text-sm text-white"
+                        />
+                        {invalid && <span id={errorId} className="text-rose-300">{showcaseFields.invalid[lang]}</span>}
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              )}
+
+              {/* Live style switch */}
               <div>
                 <label className="flex items-center gap-1.5 text-xs font-bold text-slate-300">
                   <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-                  {ui.customizerStyle} (10)
+                  {ui.customizerStyle} ({styleOptions.length})
                 </label>
                 <div className="mt-2 grid grid-cols-2 gap-1.5">
-                  {DESIGN_STYLES.filter((s) => s.id !== 'all').map((st) => {
+                  {styleOptions.map((st) => {
                     const isSelected = activeStyle === st.id;
                     return (
                       <button
@@ -502,8 +563,6 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
                     brandNameOverride: '',
                     accentOverride: '',
                     styleOverride: null,
-
-
                   });
                 }}
                 className="doto-btn-fx cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 py-2.5 text-xs font-bold text-white hover:bg-white/20"

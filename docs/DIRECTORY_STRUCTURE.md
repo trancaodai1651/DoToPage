@@ -14,32 +14,57 @@ DoToPage/
 │   └── favicon.svg                   # Biểu tượng favicon SVG cho trình duyệt & GitHub Pages
 ├── src/                              # Mã nguồn Frontend (React 19 + TypeScript + Tailwind v4)
 │   ├── components/
-│   │   ├── HeroBanner.tsx                 # Giới thiệu thư viện, mẫu nổi bật và nút liên hệ
+│   │   ├── HeroBanner.tsx                 # Giới thiệu, chuyển 9 mẫu nổi bật và mở liên hệ
 │   │   ├── ClickFeedback.tsx              # Vòng phản hồi nhấp tùy chọn, giữ con trỏ hệ thống
 │   │   ├── OrderDialog.tsx                # Luồng đặt mẫu và mở kênh liên hệ
 │   │   ├── Navbar.tsx                     # Thanh điều hướng cố định (Logo, bật/tắt Hiệu ứng chuột, 9 nền, 4 ngôn ngữ)
 │   │   ├── StudioPreviewModal.tsx         # Trình xem trước toàn màn hình (1 hàng gọn, Desktop/Tablet/Phone, Tùy biến UI)
-│   │   └── TemplateCard.tsx               # Thẻ hiển thị mẫu DoTo kèm bản thu nhỏ thật, nghiêng 3D & glare bám chuột
+│   │   ├── TemplateCard.tsx               # Thẻ thư viện, lưu mẫu và đặt mẫu
+│   │   └── TemplateMiniature.tsx          # Thumbnail bố cục dùng cho thư viện và carousel
 │   ├── data/
 │   │   ├── contact.ts                     # Tài khoản công khai và liên kết đặt mẫu
 │   │   ├── localized.ts                   # Hàm tạo dữ liệu cho bốn ngôn ngữ
-│   │   ├── designStyles.ts                # Danh mục 16 phong cách UI/UX (tên 4 ngôn ngữ, mô tả, màu nhấn, badge)
+│   │   ├── designStyles.ts                # Danh mục 18 phong cách UI/UX (tên 4 ngôn ngữ, mô tả, màu nhấn, badge)
 │   │   ├── i18n.ts                        # Từ điển đa ngôn ngữ giao diện hệ thống (vi, en, ja, ko)
-│   │   ├── industries.ts                  # Danh mục 29 ngành nghề (gồm ngành dooh-media từ brief Canva)
+│   │   ├── industries.ts                  # Danh mục 32 ngành nghề (gồm ngành dooh-media từ brief Canva)
 │   │   └── themes.ts                      # Cấu hình 9 chế độ Đa Nền (mặc định light-clean)
 │   ├── templates/                        # Các module landing page
-│   │   ├── index.ts                      # Registry 36 mẫu
+│   │   ├── index.ts                      # Registry 51 mẫu
+│   │   ├── doto-aff-compare/index.ts    # DoToCompare
+│   │   ├── doto-aff-review/index.ts    # DoToReview Links
+│   │   ├── doto-arch-work/index.ts    # DoToArch Works
+│   │   ├── doto-bio-links/index.ts    # DoToBio Links
+│   │   ├── doto-brand-design/index.ts    # DoToBrand Design
+│   │   ├── doto-creator-media/index.ts    # DoToCreator Media
+│   │   ├── doto-dev-cases/index.ts    # DoToDev Cases
+│   │   ├── doto-dooh-stories/index.ts    # DoToDOOH Stories
+│   │   ├── doto-fan-night/index.ts    # DoToFan Night
+│   │   ├── doto-fan-planner/index.ts    # DoToFan Planner
+│   │   ├── doto-led-network/index.ts    # DoToLED Network
+│   │   ├── doto-lens-portfolio/index.ts    # DoToLens Portfolio
+│   │   ├── doto-shopee-home/index.ts    # DoToShopee Home
+│   │   ├── doto-tiktok-picks/index.ts    # DoToTikTok Shop
+│   │   ├── doto-video-reel/index.ts    # DoToReel Portfolio
 │   │   ├── shared/                       # Renderer, helper và ảnh minh họa dùng chung
 │   │   │   ├── HeroVisualShowcase.tsx
 │   │   │   ├── industryTemplate.ts
 │   │   │   ├── LandingPageRenderer.tsx
 │   │   │   ├── media/
 │   │   │   │   ├── catalog.webp
+│   │   │   │   ├── creator-portfolio.webp
+│   │   │   │   ├── creator-products.webp
 │   │   │   │   ├── places.webp
 │   │   │   │   ├── services.webp
 │   │   │   │   └── special.webp
 │   │   │   ├── photoData.ts
 │   │   │   ├── pricing.ts
+│   │   │   ├── ShowcasePage.tsx
+│   │   │   ├── showcase.css
+│   │   │   ├── showcaseDraft.ts
+│   │   │   ├── showcaseFields.ts
+│   │   │   ├── showcaseLinks.ts
+│   │   │   ├── showcaseTemplate.tsx
+│   │   │   ├── showcaseTypes.ts
 │   │   │   ├── TemplatePhoto.tsx
 │   │   │   └── types.ts
 │   │   ├── atelier-noir-ecommerce/index.ts    # DoToSolis
@@ -52,8 +77,7 @@ DoToPage/
 │   │   │   ├── content.ts
 │   │   │   ├── index.ts
 │   │   │   ├── Landing.tsx
-│   │   │   ├── styles.css
-│   │   │   └── Thumbnail.tsx
+│   │   │   └── styles.css
 │   │   ├── doto-coast-resort/index.ts    # DoToCoast Resort
 │   │   ├── doto-community-books/index.ts    # DoToCommunity
 │   │   ├── doto-garage-service/index.ts    # DoToGarage
@@ -95,7 +119,7 @@ DoToPage/
 │   │   ├── htmlExporter.ts                # Trình sinh file HTML độc lập đa thiết bị (chỉ gọi trong Tauri Desktop)
 │   │   └── tauriBridge.ts                 # Cầu nối an toàn giữa React và Rust Tauri v2 (tự fallback cho Web)
 │   ├── App.tsx                            # Component gốc điều phối trạng thái, bộ lọc, yêu thích, phản hồi nhấp & Mobile Bottom Bar
-│   ├── index.css                          # Tailwind CSS v4, 9 nền, class 16 UI Styles, hiệu ứng tilt/click/shimmer
+│   ├── index.css                          # Tailwind CSS v4, 9 nền, class 18 UI Styles, hiệu ứng tilt/click/shimmer
 │   ├── main.tsx                           # Điểm khởi chạy React DOM
 │   └── types.ts                           # Toàn bộ định nghĩa TypeScript (Template, Theme, Style, Industry, Viewport...)
 ├── src-tauri/                        # Mã nguồn Backend Desktop (Rust + Tauri v2)

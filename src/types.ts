@@ -27,6 +27,8 @@ export type DesignStyleId =
   | 'community-impact'
   | 'industrial-spec'
   | 'cinematic'
+  | 'creator-links'
+  | 'creator-shop'
   | 'luxury-serif'
   | 'dark-futuristic'
   | 'aurora-gradient'
@@ -64,7 +66,10 @@ export type IndustryId =
   | 'auto-service'
   | 'manufacturing'
   | 'nonprofit'
-  | 'cafe-bakery';
+  | 'cafe-bakery'
+  | 'personal-brand'
+  | 'marketplace-seller'
+  | 'affiliate-commerce';
 
 export type TemplateIndustry = Exclude<IndustryId, 'all'>;
 
@@ -86,13 +91,18 @@ export type LayoutVariant =
   | 'media-audio'
   | 'circle-media'
   | 'industry-landing'
+  | 'showcase-page'
   | 'dooh-media';
 
 export type TemplatePhotoId =
   | 'resort' | 'interior' | 'wedding' | 'cafe'
   | 'dental' | 'garage' | 'factory' | 'community'
   | 'warehouse' | 'retail' | 'training' | 'roadshow'
-  | 'vehicle' | 'fitness' | 'studio' | 'fashion';
+  | 'vehicle' | 'fitness' | 'studio' | 'fashion' | ShowcasePhotoId;
+export type ShowcasePhotoId =
+  | 'desk-fan' | 'tumbler' | 'cable-kit' | 'spice-jars' | 'containers' | 'travel-pouches'
+  | 'serum' | 'planner' | 'tripod' | 'creator-portrait' | 'developer-portrait' | 'photographer-portrait'
+  | 'brand-project' | 'coast-project' | 'interior-project' | 'video-project' | 'city-led' | 'fan-event';
 
 export type DeviceViewport = 'desktop' | 'tablet' | 'mobile';
 
@@ -188,6 +198,7 @@ export interface StudioTemplate {
   layout: LayoutVariant;
   defaultTheme: ThemeId;
   isFeatured?: boolean;
+  collection?: 'personal' | 'commerce' | 'portfolio';
   accentHex: string;
   secondaryHex: string;
   accentGradient: string;
@@ -222,6 +233,10 @@ export interface CustomizerState {
   brandNameOverride: string;
   accentOverride: string;
   styleOverride: TemplateDesignStyle | null;
+  links?: Record<string, string>;
+  profileName?: string;
+  profileBio?: string;
+  profileHandle?: string;
 }
 
 export interface RuntimeInfo {
