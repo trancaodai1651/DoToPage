@@ -106,7 +106,9 @@ export type ShowcasePhotoId =
   | 'intersection-led' | 'mall-lcd' | 'double-decker' | 'fan-checkin' | 'seoul-subway'
   | 'bangkok-tuktuk' | 'roadshow-convertible' | 'media-proof' | 'premiere-led'
   | 'shop-founder' | 'canvas-tote' | 'property-agent' | 'artisan-baker' | 'makeup-artist'
-  | 'woodworker' | 'desk-setup' | 'adult-teacher' | 'gift-wrap';
+  | 'woodworker' | 'desk-setup' | 'adult-teacher' | 'gift-wrap'
+  | 'fan-birthday-led' | 'fan-kits' | 'fan-comeback-led' | 'bus-avenue' | 'bus-depot'
+  | 'car-portrait' | 'car-photo-crew' | 'bus-activation' | 'launch-kiosk';
 
 export type DeviceViewport = 'desktop' | 'tablet' | 'mobile';
 
@@ -208,6 +210,7 @@ export interface StudioTemplate {
   accentGradient: string;
   tags: string[];
   photo?: TemplatePhotoId;
+  campaignPreview?: { cover: 'mosaic' | 'poster' | 'route' | 'directory' | 'editorial' | 'playbook'; photo: TemplatePhotoId };
   title: LocalizedText;
   subtitle: LocalizedText;
   badge: LocalizedText;

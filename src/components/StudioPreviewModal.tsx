@@ -351,6 +351,7 @@ export const StudioPreviewModal: React.FC<StudioPreviewModalProps> = ({
             )}
 
             <LandingPageRenderer
+               onOrder={onOrder}
               template={template}
               lang={lang}
               theme={theme}

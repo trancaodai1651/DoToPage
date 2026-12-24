@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -35,4 +36,4 @@ export default defineShowcaseTemplate({
       photo: 'mall-lcd',
     },
   ],
-});
+}, campaign);

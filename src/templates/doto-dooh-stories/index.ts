@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference } from '../shared/doohSource';
@@ -29,4 +30,4 @@ export default defineShowcaseTemplate({
       photo: 'fan-checkin',
     },
   ],
-});
+}, campaign);

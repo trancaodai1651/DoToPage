@@ -8,6 +8,7 @@ export type ShowcaseVariant =
   | 'media-network' | 'media-night' | 'media-case' | 'media-planning'
   | 'fan-birthday' | 'vehicle-route' | 'brand-brief' | 'venue-directory' | 'market-compare'
   | 'launch-sequence' | 'proof-ledger' | 'city-network' | 'fan-checkin'
+  | 'fan-hub' | 'comeback-edition' | 'bus-atlas' | 'car-lookbook'
   | 'live-sale' | 'shop-bundles' | 'affiliate-checklist' | 'editor-picks' | 'seller-story'
   | 'property-casebook' | 'beauty-editorial' | 'maker-journal' | 'teacher-curriculum' | 'baker-commission';
 
@@ -21,6 +22,30 @@ export interface ShowcaseItem {
 }
 
 export type ShowcaseSection = 'items' | 'steps' | 'links';
+
+export interface CampaignEntry {
+  title: LocalizedText;
+  description: LocalizedText;
+  photo?: TemplatePhotoId;
+}
+
+export interface CampaignChapter {
+  title: LocalizedText;
+  description: LocalizedText;
+  layout: 'grid' | 'feature' | 'sequence' | 'ledger';
+  entries: readonly CampaignEntry[];
+}
+
+export interface CampaignStory {
+  cover: NonNullable<StudioTemplate['campaignPreview']>['cover'];
+  photos: readonly [TemplatePhotoId, TemplatePhotoId];
+  navLabel: LocalizedText;
+  overview: { title: LocalizedText; description: LocalizedText };
+  before?: CampaignChapter;
+  chapters: readonly CampaignChapter[];
+  faq: readonly CampaignEntry[];
+  brief: { title: LocalizedText; description: LocalizedText; checklist: readonly LocalizedText[] };
+}
 
 export interface ShowcaseContent {
   variant: ShowcaseVariant;

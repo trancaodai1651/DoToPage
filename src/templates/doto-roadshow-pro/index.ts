@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -41,4 +42,4 @@ export default defineShowcaseTemplate({
       description: t("Xác nhận điểm dừng, chiều cao xe và giờ cấm trước khi khóa lịch.", "Confirm permitted stops, vehicle clearance and restricted hours.", "停車場所、高さ制限、運行規制時間を確認します。", "정차 지점, 높이 제한, 통행 제한 시간을 확인합니다."),
     },
   ],
-});
+}, campaign);

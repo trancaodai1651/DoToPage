@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -33,4 +34,4 @@ export default defineShowcaseTemplate({
       description: t("Gom ảnh toàn cảnh và clip ghi hình. Xin đồng ý trước khi đăng ảnh nhận diện thành viên.", "Collect wide shots and clips. Ask before publishing identifiable fan photos.", "全景と映像を集め、人物が分かる写真の掲載には同意を得ます。", "전경 사진과 영상을 모으고 인물이 식별되는 사진은 동의를 받은 뒤 게시합니다."),
     },
   ],
-});
+}, campaign);

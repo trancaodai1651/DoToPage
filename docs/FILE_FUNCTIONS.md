@@ -79,7 +79,10 @@ Bảng dưới đây liệt kê nhiệm vụ cụ thể của **từng file** tr
 
 | Tệp | Chức năng |
 | :--- | :--- |
-| `src/templates/index.ts` | Đăng ký 67 module, tra cứu module theo ID và sắp xếp chín mẫu nổi bật. |
+| `src/templates/index.ts` | Đăng ký 71 module, tra cứu module theo ID và sắp xếp chín mẫu nổi bật. |
+| `src/templates/shared/CampaignSections.tsx` | Dựng chương nội dung, câu hỏi thường gặp và brief, kèm nút đặt mẫu ở chế độ xem trước có luồng liên hệ. |
+| `src/templates/shared/campaign.css` | Bố cục đầu trang, hình ảnh, trình bày chương, cấu trúc hiển thị đáp ứng và định dạng bản HTML độc lập của chiến dịch. |
+| `src/templates/shared/media/fan-roadshow.webp` | Chín ảnh minh họa fan project, hai loại xe roadshow, điểm dừng và màn LCD. |
 | `src/templates/shared/doohSource.ts` | Giữ URL hồ sơ Canva CIRCLE M, tạo liên kết theo trang và thông báo chung về vị trí, lịch minh họa. |
 | `src/templates/shared/industryTemplate.ts` | Tạo cấu hình mẫu từ dữ liệu ngành, lựa chọn, hạng mục dịch vụ và câu hỏi thường gặp. |
 | `src/templates/shared/photoData.ts` | Ánh xạ mã ảnh đến tệp, vị trí và mô tả bản địa hóa. |
@@ -114,6 +117,10 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 | `src/templates/auraglass-spatial-ai/index.ts` | DoToWorkspace |
 | `src/templates/aurelia-real-estate/index.ts` | DoToEstates |
 | `src/templates/cargopulse-logistics/index.ts` | DoToCargo Global |
+| `src/templates/doto-fan-birthday-hub/index.ts` | DoToBirthday Project. Cùng lên đèn cho ngày sinh nhật. |
+| `src/templates/doto-fan-comeback/index.ts` | DoToComeback Edition. Từ đếm ngược đến khung hình đầu tiên. |
+| `src/templates/doto-bus-roadshow/index.ts` | DoToBus Route. Xe buýt hai tầng qua từng điểm chạm. |
+| `src/templates/doto-convertible-showcase/index.ts` | DoToConvertible Studio. Chiếc xe trở thành khung hình ra mắt. |
 | `src/templates/doto-aff-desk/index.ts` | DoToDesk Check. Bảng kiểm theo sản phẩm. |
 | `src/templates/doto-aff-editor/index.ts` | DoToEveryday Edit. Danh sách theo người nhận. |
 | `src/templates/doto-agent-portfolio/index.ts` | DoToProperty Cases. Vì sao mỗi căn được chọn. |
@@ -200,3 +207,25 @@ Mỗi `index.ts` khai báo nội dung bốn ngôn ngữ của mẫu cùng ID, ch
 | `docs/PROJECT_MEMORY.md` | Bộ nhớ dự án ghi lại các quy chuẩn thiết kế, giới hạn nghiệp vụ (Web vs Tauri Desktop) và bối cảnh brief Canva. |
 | `docs/DIRECTORY_STRUCTURE.md` | Cây thư mục tổng thể giúp nắm bắt vị trí tệp tin trong vài giây. |
 | `docs/FILE_FUNCTIONS.md` | Bảng giải thích chức năng của từng file (chính là tài liệu này). |
+
+### Nội dung trang dài LED & Fandom
+
+| Tệp | Chức năng |
+| --- | --- |
+| `src/templates/doto-fan-birthday-hub/campaign.ts` | Nội dung trang dài cho `doto-fan-birthday-hub`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-fan-comeback/campaign.ts` | Nội dung trang dài cho `doto-fan-comeback`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-bus-roadshow/campaign.ts` | Nội dung trang dài cho `doto-bus-roadshow`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-convertible-showcase/campaign.ts` | Nội dung trang dài cho `doto-convertible-showcase`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-star-fandom/campaign.ts` | Nội dung trang dài cho `doto-star-fandom`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-roadshow-pro/campaign.ts` | Nội dung trang dài cho `doto-roadshow-pro`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-fan-planner/campaign.ts` | Nội dung trang dài cho `doto-fan-planner`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-fan-night/campaign.ts` | Nội dung trang dài cho `doto-fan-night`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-fan-checkin/campaign.ts` | Nội dung trang dài cho `doto-fan-checkin`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-mall-lcd/campaign.ts` | Nội dung trang dài cho `doto-mall-lcd`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-overseas-dooh/campaign.ts` | Nội dung trang dài cho `doto-overseas-dooh`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-dooh-premiere/campaign.ts` | Nội dung trang dài cho `doto-dooh-premiere`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-media-proof/campaign.ts` | Nội dung trang dài cho `doto-media-proof`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-led-network/campaign.ts` | Nội dung trang dài cho `doto-led-network`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-city-led-network/campaign.ts` | Nội dung trang dài cho `doto-city-led-network`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-dooh-stories/campaign.ts` | Nội dung trang dài cho `doto-dooh-stories`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |
+| `src/templates/doto-ooh-agency/campaign.ts` | Nội dung trang dài cho `doto-ooh-agency`, gồm tổng quan, các phần chuyên sâu, FAQ và brief. |

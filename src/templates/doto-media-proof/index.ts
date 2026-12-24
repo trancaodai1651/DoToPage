@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference } from '../shared/doohSource';
@@ -37,4 +38,4 @@ export default defineShowcaseTemplate({
       description: t("Tách thư mục gửi nội bộ và bản đã có quyền dùng trên kênh đối tác.", "Separate internal evidence from assets approved for partner publication.", "社内用の資料と提携先が掲載できる素材を分けます。", "내부 검수 자료와 파트너 채널 공개 허가 자료를 구분합니다."),
     },
   ],
-});
+}, campaign);

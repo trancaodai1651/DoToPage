@@ -1,5 +1,31 @@
 # Bàn giao DoToPage
 
+## Landing page đầy đủ cho LED & Fandom
+
+Thư viện hiện có **71 mẫu**, trong đó **18 mẫu LED & Fandom**. Đã mở rộng 13 mẫu DoTo có sẵn thành trang nhiều phần, giữ đường dẫn cũ. CIRCLE M tiếp tục là hồ sơ tham chiếu. Thumbnail của nhóm nay gồm nhận diện, bố cục thu nhỏ, thông tin chính và một ảnh nằm trong khung. Mở **Xem trực tiếp** để xem landing page đầy đủ. [DoToPage](https://trancaodai1651.github.io/DoToPage/) · [Hồ sơ Canva CIRCLE M](https://www.canva.com/design/DAHU-tgm1r4/2s_H4_zvQmUziSnhXUYWAg/view?utlId=hebc98a3b29)
+
+| Mẫu mới | Bố cục và nội dung |
+| --- | --- |
+| [DoToBirthday Project](https://trancaodai1651.github.io/DoToPage/?mau=doto-fan-birthday-hub) | Ảnh ghép giới thiệu, chọn màn LED/LCD, nhật ký sinh nhật, bảng công khai kinh phí, album, câu hỏi và brief. |
+| [DoToComeback Edition](https://trancaodai1651.github.io/DoToPage/?mau=doto-fan-comeback) | Poster ngang, lịch đổi teaser sang nội dung ra mắt, định dạng theo màn, nhóm địa phương, recap và brief theo múi giờ. |
+| [DoToBus Route](https://trancaodai1651.github.io/DoToPage/?mau=doto-bus-roadshow) | Dải ảnh theo hành trình, chuẩn bị xe hai tầng, các điểm dừng, hoạt động tại chỗ và nghiệm thu theo ca. |
+| [DoToConvertible Studio](https://trancaodai1651.github.io/DoToPage/?mau=doto-convertible-showcase) | Lookbook ảnh dẫn đầu, chia cảnh quay, chuẩn bị ánh sáng và phương án mưa, ảnh/clip theo tỷ lệ và kênh sử dụng. |
+
+Các hướng triển khai tham chiếu gồm fandom, phim và MV, màn hình LED/LCD, xe buýt hai tầng, xe mui trần và tư liệu nghiệm thu. Các lịch, vị trí và hình ảnh trên trang DoTo được trình bày dưới dạng minh họa. Trang dài có mục lục, câu hỏi mở rộng và phần chuẩn bị brief. Nút đặt landing page ở phần brief của bản xem trước mở hộp liên hệ DoToPage và kèm đúng mã mẫu. Bản HTML độc lập dùng các liên kết do người dùng cấu hình trong **Tùy biến UI**.
+
+Prompt bộ ảnh `src/templates/shared/media/fan-roadshow.webp` dùng ImageGen tích hợp.
+
+<details>
+<summary>Prompt tạo ảnh fan project và roadshow</summary>
+
+Generate one editorial photo contact sheet for an original Vietnam fan project and roadshow landing-page catalog. Exactly 3 columns and 3 rows, equal landscape 3:2 cells with clean edge-to-edge transitions at the thirds, no outlines or gaps. Each of nine frames has its own coherent scene and a centered subject. Top row left to right: outdoor Vietnamese city LED lit violet with an abstract star and small group of adult music fans in the foreground at dusk; warm overhead view of a fan-club team assembling violet paper event kits around a table; young adult fan group backs with cool lightsticks watching an abstract cyan comeback LED outside a venue. Middle row: Vietnamese lime-green wrapped double-decker bus in a modern city avenue in late-afternoon sunlight, static parked bus at a permitted stop; event crew member with clipboard beside an open double-decker bus parked in a depot; elegant burgundy convertible parked at a stone courtyard for a brand photoshoot, daylight, no recognizable logos. Bottom row: Vietnamese camera operator filming the parked convertible from the sidewalk; double-decker bus photographed wide during an organized small brand activation at a closed event plaza; Vietnamese mall LCD kiosk at an event entrance, saturated blue abstract graphic. Authentic commercial documentary style. No readable typography, trademarks, watermarks, or recognizable artists. Final sheet landscape 3:2.
+
+</details>
+
+Bản dựng kiểm tra 71 mã mẫu, nội dung 18 landing page LED & Fandom và 284 bản HTML độc lập ở bốn ngôn ngữ. Kiểm tra ảnh nhúng, điều hướng nội trang, FAQ, URL đặt mẫu và nút liên hệ trong bản xem trước. Lịch sử triển khai nằm trong [GitHub Actions](https://github.com/trancaodai1651/DoToPage/actions/workflows/deploy-pages.yml).
+
+Đã kiểm tra trong Chrome phần đầu trang sinh nhật, poster comeback, dải ảnh bus roadshow, lookbook xe mui trần và trang LCD. Đã thử mục lục ở khung Phone và xác nhận nút đặt mẫu ở cuối trang sinh nhật mở đúng lời nhắn kèm mã mẫu.
+
 ## Bản cập nhật LED & Fandom, bán hàng và portfolio
 
 Thư viện hiện có **67 mẫu thuộc 32 ngành**. Mỗi mẫu có thư mục và điểm vào `index.ts` riêng. Khối nổi bật luân phiên 9 mẫu, còn thumbnail trình bày bản thu nhỏ của nội dung trang. [Trang công khai](https://trancaodai1651.github.io/DoToPage/) · [Danh sách mã nguồn](FILE_FUNCTIONS.md#điểm-vào-từng-mẫu)

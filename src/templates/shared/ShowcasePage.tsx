@@ -3,8 +3,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { localize as t } from '../../data/localized';
 import { TemplatePhoto } from './TemplatePhoto';
 import type { LandingPageProps, LinkField } from './types';
-import type { ShowcaseContent, ShowcaseItem, ShowcaseSection } from './showcaseTypes';
+import type { CampaignStory, ShowcaseContent, ShowcaseItem, ShowcaseSection } from './showcaseTypes';
 import { resolveShowcaseLink } from './showcaseLinks';
+import { CampaignBrief, CampaignChapterView, CampaignFaq } from './CampaignSections';
 
 const copy = {
   socials: t('Mạng xã hội & liên hệ', 'Social & contact', 'SNS・連絡先', '소셜 및 연락처'),
@@ -14,6 +15,7 @@ const copy = {
   affiliate: t('Liên kết tiếp thị có thể mang lại hoa hồng cho người giới thiệu. Kiểm tra giá và điều kiện trên sàn trước khi mua.', 'The creator may earn a commission from affiliate links. Check current prices and terms on the marketplace.', '広告リンク経由の購入で紹介料が発生する場合があります。最新の価格と条件は販売先でご確認ください。', '제휴 링크 구매 시 소개자가 수수료를 받을 수 있습니다. 현재 가격과 조건은 판매처에서 확인하세요.'),
   caseDetails: t('Chi tiết dự án', 'Project details', 'プロジェクトの詳細', '프로젝트 상세'),
   top: t('Về đầu trang', 'Back to top', 'ページ上部へ', '맨 위로'),
+  contents: t('Nội dung chiến dịch', 'Campaign contents', 'キャンペーン目次', '캠페인 목차'),
 };
 
 function scrollToSection(event: MouseEvent<HTMLElement>) {
@@ -27,8 +29,9 @@ function scrollToSection(event: MouseEvent<HTMLElement>) {
   target.scrollIntoView({ block: 'start' });
 }
 
-export function ShowcasePage({ template, content, lang, theme, customizer, photoSources }: LandingPageProps & {
+export function ShowcasePage({ template, content, lang, theme, customizer, photoSources, campaign, onOrder }: LandingPageProps & {
   content: ShowcaseContent;
+  campaign?: CampaignStory;
 }) {
   const accent = customizer.accentOverride || template.accentHex;
   const style = customizer.styleOverride || template.designStyle;
@@ -79,6 +82,7 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
   function renderSection(section: ShowcaseSection) {
     if (section === 'links') return hasLinks && (
       <section className="focus-wrap focus-section" id="focus-links" tabIndex={-1} key="links">
+        {campaign && <CampaignBrief brief={campaign.brief} lang={lang} onOrder={onOrder} />}
         <div className="focus-link-groups">
           {content.marketplaces?.length ? (
             <div className="focus-link-group"><h2>{copy.stores[lang]}</h2><div>{content.marketplaces.map(link)}</div></div>
@@ -142,11 +146,12 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
   }
 
   return (
-    <article className="focus-page" lang={lang} data-focus-variant={content.variant} data-focus-style={style} style={colors} onClick={scrollToSection}>
+    <article className="focus-page" lang={lang} data-focus-variant={content.variant} data-focus-style={style} data-campaign={campaign?.cover} style={colors} onClick={scrollToSection}>
       <header className="focus-header" id="focus-top" tabIndex={-1}>
         <div className="focus-wrap focus-nav">
           <a href="#focus-top" className="focus-brand"><span aria-hidden="true" />{brand}</a>
           <nav aria-label={brand}>
+            {campaign && <a href="#focus-overview">{campaign.navLabel[lang]}</a>}
             <a href={itemsId}>{content.itemsTitle[lang]}</a>
             {content.steps?.length ? <a href="#focus-steps">{content.stepsTitle?.[lang]}</a> : null}
             {hasLinks && <a href={contactId}>{template.primaryCta[lang]}</a>}
@@ -166,8 +171,31 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
               : hasLinks && <a href={contactId} className="focus-secondary">{template.primaryCta[lang]} <ArrowRight aria-hidden="true" /></a>}
           </div>
         </div>
-        {cover && <TemplatePhoto photo={cover} lang={lang} className={portrait ? 'focus-portrait' : 'focus-cover'} sources={photoSources} />}
+        {cover && (campaign ? (
+          <div className="campaign-visuals">
+            <TemplatePhoto photo={cover} lang={lang} className="campaign-main-photo" sources={photoSources} />
+            {campaign.photos.map((photo) => <TemplatePhoto key={photo} photo={photo} lang={lang} className="campaign-extra-photo" sources={photoSources} />)}
+          </div>
+        ) : <TemplatePhoto photo={cover} lang={lang} className={portrait ? 'focus-portrait' : 'focus-cover'} sources={photoSources} />)}
       </section>
+
+      {campaign && (
+        <section className="campaign-overview" id="focus-overview" tabIndex={-1} aria-labelledby="focus-overview-title">
+          <div className="focus-wrap focus-section">
+            <h2 id="focus-overview-title">{campaign.overview.title[lang]}</h2>
+            <div>
+              <p>{campaign.overview.description[lang]}</p>
+              <nav className="campaign-contents" aria-label={copy.contents[lang]}>
+                {campaign.before && <a href="#focus-preparation">{campaign.before.title[lang]}</a>}
+                {campaign.chapters.map((chapter, index) => (
+                  <a key={chapter.title.en} href={`#focus-chapter-${index + 1}`}>{chapter.title[lang]}</a>
+                ))}
+              </nav>
+              <p className="focus-note">{copy.demo[lang]}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {content.facts.length > 0 && (
         <dl className="focus-wrap focus-facts">
@@ -177,7 +205,13 @@ export function ShowcasePage({ template, content, lang, theme, customizer, photo
         </dl>
       )}
 
-      {(content.sectionOrder ?? ['links', 'items', 'steps']).map(renderSection)}
+      {campaign?.before && <CampaignChapterView chapter={campaign.before} id="focus-preparation" lang={lang} sources={photoSources} />}
+      {(content.sectionOrder ?? ['links', 'items', 'steps']).filter((section) => !campaign || section !== 'links').map(renderSection)}
+      {campaign && <>
+        {campaign.chapters.map((chapter, index) => <CampaignChapterView key={chapter.title.en} chapter={chapter} id={`focus-chapter-${index + 1}`} lang={lang} sources={photoSources} />)}
+        <CampaignFaq campaign={campaign} lang={lang} />
+        {renderSection('links')}
+      </>}
 
       <footer className="focus-wrap focus-footer">
         <strong>{brand}</strong><span>{copy.demo[lang]}</span>

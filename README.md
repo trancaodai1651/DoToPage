@@ -11,7 +11,7 @@
 
 ## Chọn và đặt mẫu
 
-- **67 mẫu** cho **32 ngành**, với bộ chọn **18 phong cách** và bốn ngôn ngữ. Mỗi mẫu nằm trong thư mục riêng theo slug.
+- **71 mẫu** cho **32 ngành**, với bộ chọn **18 phong cách** và bốn ngôn ngữ. Mỗi mẫu nằm trong thư mục riêng theo slug. Nhóm Quảng cáo LED & Fandom có 18 landing page nhiều phần.
 - Tìm theo tên, ngành hoặc phong cách. Mở chế độ Desktop, Tablet hoặc Phone trước khi chọn **Đặt mẫu**.
 - Khám phá các bộ sưu tập LED & Fandom, trang cá nhân, TikTok Shop/Shopee/Affiliate và portfolio. Mẫu hỗ trợ có thể nhập thông tin hồ sơ và liên kết trong Tùy biến UI.
 - Luồng liên hệ hỗ trợ Facebook Messenger, Zalo, Telegram và email. Lời nhắn gắn mã và link của mẫu đã chọn.

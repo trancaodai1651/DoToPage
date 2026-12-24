@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference } from '../shared/doohSource';
@@ -39,4 +40,4 @@ export default defineShowcaseTemplate({
       description: t("Chốt số ảnh, độ dài clip và thời điểm gửi lại cho cộng đồng.", "Agree on photo count, clip length and when fans will receive them.", "写真数、動画の長さ、共有日を決めます。", "사진 수, 영상 길이, 팬 공개 날짜를 정합니다."),
     },
   ],
-});
+}, campaign);

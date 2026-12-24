@@ -24,6 +24,10 @@ import dotoDoohPremiere from './doto-dooh-premiere';
 import dotoMediaProof from './doto-media-proof';
 import dotoCityLedNetwork from './doto-city-led-network';
 import dotoFanCheckin from './doto-fan-checkin';
+import dotoFanBirthdayHub from './doto-fan-birthday-hub';
+import dotoFanComeback from './doto-fan-comeback';
+import dotoBusRoadshow from './doto-bus-roadshow';
+import dotoConvertibleShowcase from './doto-convertible-showcase';
 import dotoLiveShop from './doto-live-shop';
 import dotoShopeeBundles from './doto-shopee-bundles';
 import dotoAffDesk from './doto-aff-desk';
@@ -72,6 +76,10 @@ export const CIRCLE_MEDIA_TEMPLATE = dotoCircleLed.template;
 
 const modules: LandingTemplateModule[] = [
   dotoCircleLed,
+  dotoFanBirthdayHub,
+  dotoBusRoadshow,
+  dotoFanComeback,
+  dotoConvertibleShowcase,
   dotoMallLcd,
   dotoOverseasDooh,
   dotoDoohPremiere,
@@ -145,9 +153,9 @@ const modulesById = new Map(modules.map((entry) => [entry.template.id, entry]));
 export const STUDIO_TEMPLATES = modules.map(({ template }) => template);
 
 export const FEATURED_TEMPLATES = [
-  dotoCircleLed.template, dotoLiveShop.template, dotoAgentPortfolio.template,
-  dotoOverseasDooh.template, dotoShopeeBundles.template, dotoMakeupPortfolio.template,
-  dotoFanCheckin.template, dotoAffDesk.template, dotoWoodworkPortfolio.template,
+  dotoCircleLed.template, dotoFanBirthdayHub.template, dotoAgentPortfolio.template,
+  dotoBusRoadshow.template, dotoShopeeBundles.template, dotoMakeupPortfolio.template,
+  dotoFanComeback.template, dotoAffDesk.template, dotoConvertibleShowcase.template,
 ];
 
 export function getTemplateModule(id: string): LandingTemplateModule | undefined {

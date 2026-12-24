@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -42,4 +43,4 @@ export default defineShowcaseTemplate({
       description: t("Gửi ảnh và tên hiển thị qua kênh cộng đồng đã công bố.", "Send photos and your display name through the announced community channel.", "公開済みのコミュニティ窓口へ写真と表示名を送ります。", "공지된 커뮤니티 채널로 사진과 표시 이름을 보냅니다."),
     },
   ],
-});
+}, campaign);

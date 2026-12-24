@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference } from '../shared/doohSource';
@@ -39,4 +40,4 @@ export default defineShowcaseTemplate({
       description: t("Tách chi phí phát, sản xuất nội dung, ghi hình và quyền dùng tư liệu sau chiến dịch.", "Separate media, production, recording and post-campaign usage rights.", "放映、制作、撮影、終了後の素材利用権を分けて整理します。", "매체, 제작, 촬영, 캠페인 후 자료 사용 권한을 구분합니다."),
     },
   ],
-});
+}, campaign);

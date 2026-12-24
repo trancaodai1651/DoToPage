@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -33,4 +34,4 @@ export default defineShowcaseTemplate({
       description: t("Bàn giao clip tại màn, ảnh toàn cảnh và ghi chú về các khung giờ đã chạy.", "Deliver screen clips, wide shots and a record of the slots aired.", "放映動画、全景写真、実施枠の記録を納品します。", "화면 영상, 전경 사진, 실제 송출 시간 기록을 전달합니다."),
     },
   ],
-});
+}, campaign);

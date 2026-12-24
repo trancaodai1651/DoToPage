@@ -29,7 +29,19 @@ DoToPage/
 │   │   ├── industries.ts                  # Danh mục 32 ngành nghề (gồm ngành dooh-media từ brief Canva)
 │   │   └── themes.ts                      # Cấu hình 9 chế độ Đa Nền (mặc định light-clean)
 │   ├── templates/                        # Các module landing page
-│   │   ├── index.ts                      # Registry 67 mẫu và khối nổi bật
+│   │   ├── index.ts                      # Registry 71 mẫu và khối nổi bật
+│   │   ├── doto-fan-birthday-hub/    # DoToBirthday Project
+│   │   │   ├── index.ts
+│   │   │   └── campaign.ts
+│   │   ├── doto-fan-comeback/    # DoToComeback Edition
+│   │   │   ├── index.ts
+│   │   │   └── campaign.ts
+│   │   ├── doto-bus-roadshow/    # DoToBus Route
+│   │   │   ├── index.ts
+│   │   │   └── campaign.ts
+│   │   ├── doto-convertible-showcase/    # DoToConvertible Studio
+│   │   │   ├── index.ts
+│   │   │   └── campaign.ts
 │   │   ├── doto-aff-desk/index.ts    # DoToDesk Check
 │   │   ├── doto-aff-editor/index.ts    # DoToEveryday Edit
 │   │   ├── doto-agent-portfolio/index.ts    # DoToProperty Cases
@@ -62,6 +74,8 @@ DoToPage/
 │   │   ├── doto-tiktok-picks/index.ts    # DoToTikTok Shop
 │   │   ├── doto-video-reel/index.ts    # DoToReel Portfolio
 │   │   ├── shared/                       # Renderer, helper và ảnh minh họa dùng chung
+│   │   │   ├── CampaignSections.tsx
+│   │   │   ├── campaign.css
 │   │   │   ├── doohSource.ts
 │   │   │   ├── HeroVisualShowcase.tsx
 │   │   │   ├── industryTemplate.ts
@@ -71,6 +85,7 @@ DoToPage/
 │   │   │   │   ├── creator-portfolio.webp
 │   │   │   │   ├── creator-products.webp
 │   │   │   │   ├── dooh-expansion.webp
+│   │   │   │   ├── fan-roadshow.webp
 │   │   │   │   ├── people-expansion.webp
 │   │   │   │   ├── places.webp
 │   │   │   │   ├── services.webp
@@ -165,5 +180,7 @@ DoToPage/
 ## Vị trí lấy mẫu
 
 Mỗi mẫu có một thư mục theo `slug` trong [src/templates](../src/templates/). Mở `index.ts` của thư mục đó để lấy nội dung, cấu hình và các phần giao diện riêng mà mẫu khai báo. Các mẫu có cùng bố cục dùng chung renderer trong `src/templates/shared/`.
+
+13 mẫu LED & Fandom đã có cũng có thêm `campaign.ts` trong chính thư mục của mẫu. [Danh mục nội dung chiến dịch](FILE_FUNCTIONS.md#nội-dung-trang-dài-led--fandom)
 
 Để lấy trọn trang dưới dạng một tệp, mở mẫu trong DoToPage Desktop và chọn **Lưu .HTML**. Bản xuất dùng bố cục và mức tương tác mà tính năng xuất HTML của DoToPage hỗ trợ.

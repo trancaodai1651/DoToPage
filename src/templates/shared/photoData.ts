@@ -7,7 +7,7 @@ function photo(group: 'places' | 'services' | 'catalog' | 'special', quadrant: n
   return { group, position: positions[quadrant], alt, size: '200% 200%' };
 }
 
-function focusPhoto(group: 'creatorProducts' | 'creatorPortfolio' | 'doohExpansion' | 'peopleExpansion', cell: number, alt: ReturnType<typeof t>) {
+function focusPhoto(group: 'creatorProducts' | 'creatorPortfolio' | 'doohExpansion' | 'peopleExpansion' | 'fanRoadshow', cell: number, alt: ReturnType<typeof t>) {
   return { group, position: `${(cell % 3) * 50}% ${Math.floor(cell / 3) * 50}%`, alt, size: '300% 300%' };
 }
 
@@ -64,6 +64,15 @@ export const TEMPLATE_PHOTOS = {
   'desk-setup': focusPhoto('peopleExpansion', 6, t("Phụ kiện góc làm việc", "Desk accessories", "デスクアクセサリー", "책상 액세서리")),
   'adult-teacher': focusPhoto('peopleExpansion', 7, t("Giảng viên lớp người lớn", "Adult-learning instructor", "成人向け講座の講師", "성인 교육 강사")),
   'gift-wrap': focusPhoto('peopleExpansion', 8, t("Hộp quà được gói thủ công", "Hand-wrapped gift", "手包みのギフト", "손으로 포장한 선물")),
+  'fan-birthday-led': focusPhoto('fanRoadshow', 0, t("Màn LED sinh nhật", "Birthday LED screen", "誕生日のLED画面", "생일 LED 화면")),
+  'fan-kits': focusPhoto('fanRoadshow', 1, t("Fanclub chuẩn bị bộ quà", "Fanclub preparing kits", "グッズを用意するファン", "키트를 준비하는 팬클럽")),
+  'fan-comeback-led': focusPhoto('fanRoadshow', 2, t("Fan xem màn comeback", "Fans at a comeback screen", "カムバック映像を見るファン", "컴백 전광판을 보는 팬")),
+  'bus-avenue': focusPhoto('fanRoadshow', 3, t("Xe buýt hai tầng trên đại lộ", "Double-decker on an avenue", "大通りの二階建てバス", "대로의 이층버스")),
+  'bus-depot': focusPhoto('fanRoadshow', 4, t("Đội vận hành kiểm tra xe buýt", "Crew checking the bus", "バスを点検する担当者", "버스 점검 직원")),
+  'car-portrait': focusPhoto('fanRoadshow', 5, t("Xe mui trần ở sân trong", "Convertible in a courtyard", "中庭のオープンカー", "안뜰의 오픈카")),
+  'car-photo-crew': focusPhoto('fanRoadshow', 6, t("Đội quay xe mui trần", "Crew filming a convertible", "オープンカーの撮影", "오픈카 촬영팀")),
+  'bus-activation': focusPhoto('fanRoadshow', 7, t("Xe buýt tại khu sự kiện", "Roadshow bus at an event plaza", "イベント会場のバス", "행사장 로드쇼 버스")),
+  'launch-kiosk': focusPhoto('fanRoadshow', 8, t("Màn LCD tại lối vào", "LCD at the venue entrance", "入口のLCD", "입구의 LCD")),
 } satisfies Record<TemplatePhotoId, { group: string; position: string; alt: ReturnType<typeof t>; size: string }>;
 
 export type PhotoSources = Partial<Record<(typeof TEMPLATE_PHOTOS)[TemplatePhotoId]['group'], string>>;

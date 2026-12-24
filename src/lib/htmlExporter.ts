@@ -21,7 +21,9 @@ import creatorPortfolio from '../templates/shared/media/creator-portfolio.webp?i
 import doohExpansion from '../templates/shared/media/dooh-expansion.webp?inline';
 import peopleExpansion from '../templates/shared/media/people-expansion.webp?inline';
 
-const embeddedPhotos = { places, services, catalog, special, creatorProducts, creatorPortfolio, doohExpansion, peopleExpansion };
+import fanRoadshow from '../templates/shared/media/fan-roadshow.webp?inline';
+
+const embeddedPhotos = { places, services, catalog, special, creatorProducts, creatorPortfolio, doohExpansion, peopleExpansion, fanRoadshow };
 
 function escapeHtml(text: string): string {
   return text

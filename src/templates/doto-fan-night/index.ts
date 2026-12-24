@@ -1,4 +1,5 @@
 import { localize as t } from '../../data/localized';
+import { campaign } from './campaign';
 import { defineShowcaseTemplate } from '../shared/showcaseTemplate';
 import { socials } from '../shared/showcaseFields';
 import { circleReference, sampleSchedule } from '../shared/doohSource';
@@ -33,4 +34,4 @@ export default defineShowcaseTemplate({
       description: t("Hướng dẫn gửi video ngang sau sự kiện và xin phép trước khi công khai hình ảnh.", "Explain how to submit landscape clips and request consent before publishing.", "横型動画の提出方法を案内し、公開前に同意を得ます。", "가로 영상 제출 방법을 안내하고 공개 전 동의를 받습니다."),
     },
   ],
-});
+}, campaign);

@@ -11,7 +11,9 @@ import creatorPortfolio from './media/creator-portfolio.webp';
 import doohExpansion from './media/dooh-expansion.webp';
 import peopleExpansion from './media/people-expansion.webp';
 
-const images = { places, services, catalog, special, creatorProducts, creatorPortfolio, doohExpansion, peopleExpansion };
+import fanRoadshow from './media/fan-roadshow.webp';
+
+const images = { places, services, catalog, special, creatorProducts, creatorPortfolio, doohExpansion, peopleExpansion, fanRoadshow };
 
 export function TemplatePhoto({ photo, lang, className = '', decorative = false, sources }: {
   photo: TemplatePhotoId;

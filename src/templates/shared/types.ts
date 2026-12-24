@@ -17,6 +17,7 @@ export interface LandingPageProps {
   customizer: CustomizerState;
   viewport?: DeviceViewport;
   photoSources?: PhotoSources;
+  onOrder?: () => void;
 }
 
 export interface HeroVisualProps {

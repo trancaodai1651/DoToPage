@@ -14,6 +14,7 @@ export const template: StudioTemplate = {
   industry: 'dooh-media',
   designStyle: 'bento-modern',
   layout: 'circle-media',
+  campaignPreview: { cover: 'mosaic', photo: 'intersection-led' },
   defaultTheme: 'light-clean',
   isFeatured: true,
   accentHex: '#056839',

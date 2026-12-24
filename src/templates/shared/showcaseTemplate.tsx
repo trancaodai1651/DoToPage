@@ -3,22 +3,25 @@ import { INDUSTRY_MAP } from '../../data/industries';
 import { localize as t } from '../../data/localized';
 import { ShowcasePage } from './ShowcasePage';
 import type { LandingPageProps, LandingTemplateModule } from './types';
-import type { ShowcaseContent } from './showcaseTypes';
+import type { CampaignStory, ShowcaseContent } from './showcaseTypes';
 import css from './showcase.css?raw';
+import campaignCss from './campaign.css?raw';
 import './showcase.css';
+import './campaign.css';
 
 type TemplateIdentity = Pick<StudioTemplate,
   'brandName' | 'industry' | 'designStyle' | 'defaultTheme' | 'accentHex' | 'secondaryHex' |
   'collection' | 'tags' | 'heroHeadline' | 'heroSubheadline'
 > & { id: string };
 
-export function defineShowcaseTemplate(identity: TemplateIdentity, content: ShowcaseContent): LandingTemplateModule {
+export function defineShowcaseTemplate(identity: TemplateIdentity, content: ShowcaseContent, campaign?: CampaignStory): LandingTemplateModule {
   const label = INDUSTRY_MAP[identity.industry].label;
   const contact = t('Liên hệ', 'Contact', 'お問い合わせ', '문의');
   const projects = t('Xem chi tiết', 'View details', '詳細を見る', '자세히 보기');
   const template: StudioTemplate = {
     ...identity,
     slug: identity.id,
+    campaignPreview: campaign && content.intro ? { cover: campaign.cover, photo: content.intro } : undefined,
     layout: 'showcase-page',
     isFeatured: true,
     accentGradient: 'from-slate-900 to-slate-500',
@@ -64,8 +67,8 @@ export function defineShowcaseTemplate(identity: TemplateIdentity, content: Show
   ];
 
   function Page(props: LandingPageProps) {
-    return <ShowcasePage {...props} content={content} />;
+    return <ShowcasePage {...props} content={content} campaign={campaign} />;
   }
 
-  return { template, linkFields, profile: Boolean(content.name), page: { Component: Page, css, title: identity.brandName } };
+  return { template, linkFields, profile: Boolean(content.name), page: { Component: Page, css: campaign ? css + campaignCss : css, title: identity.brandName } };
 }
